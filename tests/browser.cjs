@@ -99,6 +99,23 @@ async function main(){
   await page.locator('#teamStrategy').selectOption('balanced');
   assert.equal(await page.locator('#teamComparison').textContent(),'');
   console.log('PASS: quatro estratégias, comparação, métricas de risco e composição');
+  await page.locator('#mcCount').selectOption('1000');
+  await page.locator('#mcSeed').fill('2026');
+  await page.locator('#mcRun').click();await textHas(page,'mcResult','1.000 cenários');
+  assert.equal(await page.locator('#mcResult > div table tbody tr').count(),1);
+  assert.equal(await page.locator('#mcResult svg').count(),1);
+  const firstMC=await page.locator('#mcResult').innerHTML();
+  await page.locator('#mcRun').click();assert.equal(await page.locator('#mcResult').innerHTML(),firstMC);
+  await page.locator('#mcMode').selectOption('club');assert.equal(await page.locator('#mcResult').textContent(),'');
+  await page.locator('#mcCount').selectOption('10000');
+  await page.locator('#mcCompare').click();await textHas(page,'mcResult','10.000 cenários');
+  assert.equal(await page.locator('#mcResult > div table tbody tr').count(),4);
+  assert.equal(await page.locator('#mcResult svg').count(),4);
+  await textHas(page,'mcResult','Bônus médio');await textHas(page,'mcResult','Blocos conjuntos');
+  await page.locator('#mcSeed').fill('-1');await page.locator('#mcRun').click();await textHas(page,'mcResult','semente inteira');
+  await page.locator('#mcSeed').fill('2026');await page.locator('#mcMode').selectOption('independent');
+  console.log('PASS: Monte Carlo, 10 mil cenários, quatro estratégias, sementes, histogramas e parâmetros');
+
   await page.locator('#teamBudget').fill('59');await page.locator('#teamGenerate').click();await textHas(page,'teamResult','Nenhuma escalação completa');
   console.log('PASS: importação, IDs, projeções, ranking, backtest, sete formações e orçamento');
   await page.reload();await textHas(page,'cacheSummary','Mercado: salvo neste navegador');await textHas(page,'identitySummary','220/220');
