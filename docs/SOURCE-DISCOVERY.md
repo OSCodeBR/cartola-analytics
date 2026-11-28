@@ -16,3 +16,5 @@ Em 13/09/2026, jogo CBF 261, foram conferidos os eventos positivos no histórico
 Na lista de eventos do Scoretable havia seis dos sete amarelos da súmula; a ausência do cartão de Samuel Lino demonstra a importância de preservar divergências. Soccerway e xGscore publicaram xG diferentes para a mesma partida. Registrar o provedor e a unidade (equipe ou atleta) em cada série analítica. Não somar nem promediar valores de modelos distintos como uma única medida histórica. As páginas consultadas e seus papéis constam no catálogo.
 
 Nenhuma chamada autenticada foi necessária. Esta verificação documental não habilita extração recorrente, publicação de registros individuais ou promoção de novos campos ao motor. O resultado entre Cartola e CBF não comprova equivalência individual da StrikerAPI.
+
+[Conferência dos nove jogos válidos para o fantasy, com súmulas por partida](R27-CONFERENCIA.md).
