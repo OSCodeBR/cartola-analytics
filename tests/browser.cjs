@@ -15,14 +15,15 @@ async function main(){
  function watch(p){p.on('pageerror',e=>errors.push(e.message))}
  watch(page);
  const origin='https://fixture.example.invalid';
- let mode='ok', marketCalls=0, historyCalls=0, fixture;
+ let mode='ok', marketCalls=0, historyCalls=0, fixture, calendarFixture=null;
  await context.route('**/*',async route=>{
   const u=route.request().url();
   if(u.startsWith(url))return route.continue();
+  if(u===origin+'/calendario.json')return route.fulfill({json:calendarFixture,headers:{'Access-Control-Allow-Origin':'*'}});
   if(u===origin+'/historico.json'){historyCalls++;return route.fulfill({json:fixture.history,headers:{'Access-Control-Allow-Origin':'*'}})}
   if(u===origin+'/mercado.json'){marketCalls++;
    if(mode==='error')return route.fulfill({status:503,body:'indisponivel',headers:{'Access-Control-Allow-Origin':'*'}});
-   const data=structuredClone(fixture.market);data.coletado_em='2026-11-27T14:00:00Z';data.atletas[0].preco=6;
+   const data=structuredClone(fixture.market);data.coletado_em=data.temporada===2027?'2027-03-01T14:00:00Z':'2026-11-27T14:00:00Z';data.atletas[0].preco=6;
    if(mode==='old')data.coletado_em='2026-11-26T12:00:00Z';
    if(mode==='wrong')data.rodada=38;
    return route.fulfill({json:data,headers:{'Access-Control-Allow-Origin':'*'}});
@@ -109,6 +110,43 @@ async function main(){
   await page.locator('#clearCache').click();await confirm;await textHas(page,'cacheSummary','Bases locais removidas');
   await page.reload();await textHas(page,'cacheSummary','Mercado: não carregado');assert.equal(await page.locator('#hist').textContent(),'0');
   assert.equal(await page.locator('#teamGenerate').isDisabled(),true);
+  // Round engine: synthetic calendar for two rounds in 2027 and same player IDs.
+  const matches=await page.evaluate(()=>structuredClone(initialGames));
+  const r7={temporada:2027,rodada:7,coletado_em:'2027-03-01T10:00:00Z',jogos:matches};
+  const r8={temporada:2027,rodada:8,coletado_em:'2027-03-02T10:00:00Z',jogos:matches.slice(3)};
+  calendarFixture={atual:{temporada:2027,rodada:7},rodadas:[r7,r8]};
+  const legacy=fixture.history;
+  const next=legacy.map(x=>({...x,temporada:2027,pontos:2}));
+  fixture.history=[...legacy,...next,{...next[0],rodada:7,pontos:999}];
+  fixture.market={...fixture.market,temporada:2027,rodada:7,coletado_em:'2027-03-01T12:00:00Z'};
+  await page.getByText('Sincronização automática — fonte autorizada',{exact:true}).click();
+  await page.locator('#feedCalendar').fill(origin+'/calendario.json');
+  await page.locator('#feedHistory').fill(origin+'/historico.json');
+  await page.locator('#feedMarket').fill(origin+'/mercado.json');
+  await page.locator('#feedSave').click();await textHas(page,'feedState','mercado: atualizado');
+  await textHas(page,'seasonTitle','2027');await textHas(page,'roundTitle','Rodada 7');
+  await page.locator('#mode').selectOption('calibrated');
+  assert.equal(await page.evaluate(()=>calc(M[0].a,M[0].x[0],roles[0],M[0].b)),2);
+  assert.equal(await page.evaluate(()=>currentHistory().length),1320);
+  assert.equal(await page.locator('#teamGenerate').isDisabled(),false);
+  await page.locator('#seasonSelect').selectOption('2026');await textHas(page,'roundTitle','Rodada 37');
+  assert.equal(await page.locator('#teamGenerate').isDisabled(),true);
+  assert.equal(await page.evaluate(()=>calc(M[0].a,M[0].x[0],roles[0],M[0].b)),3);
+  await page.locator('#followRound').click();await textHas(page,'feedState','mercado: atualizado');
+  await textHas(page,'roundTitle','Rodada 7');
+  calendarFixture={...calendarFixture,atual:{temporada:2027,rodada:8}};
+  fixture.market={...fixture.market,rodada:8};
+  await page.locator('#feedRefresh').click();await textHas(page,'feedState','mercado: atualizado');
+  await textHas(page,'roundTitle','Rodada 8');assert.equal(await page.locator('#grid .pitch').count(),7);
+  await page.locator('#roundSelect').selectOption('7');await textHas(page,'roundState','Navegação manual');
+  assert.equal(await page.locator('#grid .pitch').count(),10);
+  assert.equal(await page.locator('#teamGenerate').isDisabled(),true);
+  await page.reload();await textHas(page,'feedState','mercado: atualizado');await textHas(page,'roundTitle','Rodada 8');
+  assert.equal(await page.locator('#grid .pitch').count(),7);
+  const invalidCalendar=page.waitForEvent('dialog').then(async d=>{assert.match(d.message(),/duplicada/);await d.accept()});
+  await upload(page,'calendarFile',{...calendarFixture,rodadas:[r7,r7,r8]});await invalidCalendar;
+  await textHas(page,'roundTitle','Rodada 8');
+  console.log('PASS: calendário sincronizado, transição entre rodadas e temporadas, isolamento temporal e restauração');
   assert.deepEqual(errors,[]);
   console.log('PASS: limpeza persistente e ausência de erros JavaScript');
  }catch(e){fs.mkdirSync('qa-results',{recursive:true});await page.screenshot({path:'qa-results/failure.png',fullPage:true}).catch(()=>{});throw e}
