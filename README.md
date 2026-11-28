@@ -1,4 +1,4 @@
-# Cartola Analytics V1.0.0 — Cartola Analytics 2027 (lançamento técnico)
+# Cartola Analytics V1.1.0 — Operational Intelligence
 Laboratório independente de análise fantasy. Site: https://oscodebr.github.io/cartola-analytics/
 A interface inicia com o snapshot da rodada 37 de 2026 e aceita calendários multitemporada autorizados. Não é um serviço de dados em tempo real sem fonte configurada.
 
@@ -159,6 +159,10 @@ A interface inicia com o snapshot da rodada 37 de 2026 e aceita calendários mul
 - Versionamento consistente entre interface, runtime, package.json e manifesto de publicação; exportação de previsões usa APP_VERSION e rulesVerified=false, aceita registros V0.9.8/V0.9.9. Mesmo schema IndexedDB, sem migração ou alteração das fórmulas.
 - [Guia de lançamento e entrada em operação](docs/LAUNCH-2027.md) · [Changelog](CHANGELOG.md) · [Operação e rollback](docs/OPERATIONS.md). Sem fontes externas ativadas, armazenamento provisionado, regras oficiais confirmadas ou validação prospectiva real.
 - npm test inclui todas as suítes JS offline. CI exige testes Python, Chromium, auditoria npm e release gate; nenhum dado bruto é distribuído.
+
+## V1.1.0 — preparação da ativação autorizada
+- Preflight privado obrigatório antes do OIDC e novamente no publicador: escopo exato de URLs, validade, direitos de leitura automatizada, armazenamento, análise e distribuição anônima, frequência e destino AWS. Registro declaratório privado via secret, não comprova licença. Sem quota durável, autorizações com limite de frequência não são aceitas. Não foi configurado secret, habilitado flag, provisionado recurso ou coletado dado real.
+- [Guia de autorização e fontes](docs/SOURCE-AUTHORIZATION.md) inclui canais de consulta, critérios de aceitação, exemplo sintético e roteiro de entrada em operação. V1.0.0 permanece compatível para importação de previsões.
 
 ## Publicação e testes
 - As quatro workflows usam ações fixadas por SHA imutável, com versão de referência em comentário. Runtime das ações Node.js 24; aplicação/testes permanecem Node.js 22. upload-pages-artifact v5 atualiza também a dependência transitiva de upload. Não foram alteradas as guardas de autorização; workflows de coleta real permanecem condicionais.

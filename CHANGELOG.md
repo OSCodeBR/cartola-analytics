@@ -1,4 +1,6 @@
 # Changelog
+## V1.1.0 — 2026-11-28 (homologação pendente)
+Preparação operacional: preflight declaratório de autorização, escopo, vigência e destino, testes offline, guia de solicitação de licença. Nenhuma ativação real.
 ## V1.0.0 — 2026-11-28 (homologada e publicada)
 [Run 46112315939](https://github.com/OSCodeBR/cartola-analytics/actions/runs/46112315939) aprovado. Manutenção de infraestrutura: ações Node.js 24 fixadas por SHA; regressão desta manutenção pendente. Sem alteração funcional ou incremento de versão.
 Lançamento técnico: diagnóstico de prontidão, versão consistente, guia de entrada em operação, compatibilidade de previsões e testes. Operação oficial 2027 pendente.

@@ -5,6 +5,7 @@ const os=require('node:os');
 const path=require('node:path');
 const {randomUUID,createHash}=require('node:crypto');
 const {execFileSync}=require('node:child_process');
+const {validateAuthorization}=require('./authorization-preflight.cjs');
 const keys=['calendario','historico','mercado'];
 const sourceFiles=['core/reference.js','core/state.js','data/calendar.js','data/storage.js','data/manifest.js','data/sync.js'];
 const source=sourceFiles.map(p=>fs.readFileSync(path.join(__dirname,'../assets/js',p),'utf8')).join('\n');
@@ -23,6 +24,6 @@ function s3Store({bucket,prefix,region,cli=execFileSync}){if(!/^[a-z0-9][a-z0-9.
  function put(p,bytes,etag,immutable){return temp(file=>{fs.writeFileSync(file,bytes);cmd('put-object',['--bucket',bucket,'--key',key(p),'--body',file,'--content-type','application/json','--cache-control',immutable?'public,max-age=31536000,immutable':'no-store',...(etag?['--if-match',etag]:['--if-none-match','*'])])})}
  return {readPointer:()=>read('latest.json',contract.MANIFEST_LIMIT,true),readFile:(p,n)=>read(p,n).bytes,putImmutable:(p,b)=>put(p,b,null,true),compareAndSwapPointer:(b,etag)=>put('latest.json',b,etag,false)};
 }
-async function main(){if(process.env.CARTOLA_DATA_AUTHORIZED!=='true'||process.env.CARTOLA_STORAGE_AUTHORIZED!=='true')throw Error('Autorizações de fonte e armazenamento/redistribuição obrigatórias');const store=s3Store({bucket:process.env.CARTOLA_S3_BUCKET,prefix:process.env.CARTOLA_S3_PREFIX,region:process.env.AWS_REGION});const records=await fetchSources({calendario:process.env.CARTOLA_CALENDAR_URL,historico:process.env.CARTOLA_HISTORY_URL,mercado:process.env.CARTOLA_MARKET_URL});console.log(JSON.stringify(await publish(store,records)))}
+async function main(){const config=validateAuthorization(process.env);const store=s3Store(config.destination);const records=await fetchSources(config.urls);validateAuthorization(process.env);console.log(JSON.stringify(await publish(store,records)))}
 module.exports={contract,fetchSources,planRelease,loadPrevious,publish,s3Store};
 if(require.main===module)main().catch(e=>{console.error('Publicação interrompida: '+e.message);process.exitCode=1});
