@@ -1,4 +1,4 @@
-# Cartola Analytics V0.9.0e — motor dinâmico de rodadas
+# Cartola Analytics V0.9.0f — inteligência tática
 Laboratório independente de análise fantasy. Site: https://oscodebr.github.io/cartola-analytics/
 A interface inicia com o snapshot da rodada 37 de 2026 e aceita calendários multitemporada autorizados. Não é um serviço de dados em tempo real sem fonte configurada.
 
@@ -16,6 +16,14 @@ A interface inicia com o snapshot da rodada 37 de 2026 e aceita calendários mul
 - Seleção manual permite navegar pelas rodadas cadastradas; o botão Seguir rodada atual da fonte volta ao modo automático. Ao recarregar, o sistema segue a rodada atual do calendário restaurado. A referência externa inicial só se aplica ao snapshot embutido; nas demais rodadas usa-se o histórico disponível.
 - O coletor legado continua limitado a 2026. Não configure URLs sem autorização nem invente escalações para completar a estrutura.
 
+## Inteligência tática (V0.9.0f)
+- Painel Tactical Intelligence: ranking de jogadores dos jogos válidos, filtrável por categoria Cartola e ordenável por ajuste, indicador ou vulnerabilidade.
+- Perfil por ID: média, últimos cinco registros, casa/fora, frequência de pontuação negativa, zeros com scouts vazios. A participação efetiva nem sempre é identificável.
+- Vulnerabilidade: média de pontos registrados por jogadores da mesma categoria e mando contra o rival, menos média da liga na mesma categoria/mando excluindo o rival. Exige 10 registros em 3 partidas do rival e 30 registros em 5 partidas da referência.
+- Indicador tático = média individual + 0,35 × (média últimos cinco − média individual) + 0,35 × vulnerabilidade + 0,15 × (média individual no mando − média individual). Requer 5 registros do atleta e amostra suficiente do rival; ajuste de mando é zero quando faltam 3 registros no mando. Pesos heurísticos, ainda não calibrados.
+- Scouts do atleta, dos adversários posicionais projetados e scouts registrados contra o rival por categoria/mando; valores por registro, não por 90 minutos. Ausência de chave em toda a amostra é exibida como indisponível; quando observada na amostra, omissão em um registro é tratada como zero. Scout cedido positivo não implica sempre vantagem.
+- Não há eventos reais de duelos individuais, coordenadas, dados por corredor ou xG/xA. O Smart Team continua usando a média histórica por ID; a calibração e eventual integração do indicador tático ficam para a V0.9.0g.
+
 ## Publicação e testes
 GitHub Pages usa .github/workflows/static.yml. O deploy exige testes de regressão Node, compilação Python e homologação Playwright em Chromium; publica apenas index.html.
 Teste local: node tests/smoke.cjs. Usa dados sintéticos, DOM simulado, sete formações, identificação, projeção, duplicidades, backtest, orçamento. Complementado pelo teste de navegador: npm install --no-save --no-package-lock playwright@1.56.1; npx playwright install chromium; node tests/browser.cjs. Testa UI, IndexedDB após recarga e nova aba, importações inválidas, ranking, backtest, sete formações, orçamento e fontes simuladas com respostas HTTP 503, snapshot antigo e rodada divergente. A rede externa é interceptada; nenhuma API real é consultada. Em falha, o CI tenta guardar screenshot como artefato qa-browser-failure.
@@ -31,4 +39,4 @@ Os workflows coletar.yml e mercado.yml agora exigem variável CARTOLA_DATA_AUTHO
 - Backtest descritivo por ID usa apenas rodadas anteriores; a avaliação anterior por nome não valida os novos vínculos. Recalibrar com holdout temporal e minutos/titularidade.
 - Histórico genérico por categoria; não há duelos individuais observados, xG/xA ou posições táticas históricas.
 - Não há banco SQLite integrado à aplicação publicada; IndexedDB é o banco operacional local.
-- V0.9.0c: homologação Chromium e publicação aprovadas no run 46099030947. V0.9.0d: homologação e publicação aprovadas no run 46099316664. V0.9.0e: smoke tests aprovados com transição entre temporadas; homologação Chromium de novos cenários pendente. Falta fonte real autorizada, armazenamento permanente externo, persistência após reinício completo do navegador e calendário oficial automatizado. Fotos, escudos, reservas, risco, valorização e integração de fontes complementares estão pendentes.
+- V0.9.0c: homologação Chromium e publicação aprovadas no run 46099030947. V0.9.0d: homologação e publicação aprovadas no run 46099316664. V0.9.0e: homologação e publicação aprovadas no run 46099638001. V0.9.0f: smoke tests aprovados com fórmula tática, separação do rival/mando e amostras mínimas; novos testes Chromium pendentes. Falta fonte real autorizada, armazenamento permanente externo, persistência após reinício completo do navegador e calendário oficial automatizado. Fotos, escudos, reservas, risco, valorização e integração de fontes complementares estão pendentes.
