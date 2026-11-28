@@ -1,4 +1,4 @@
-# Cartola Analytics V0.9.0c — homologação automatizada
+# Cartola Analytics V0.9.0d — sincronização e recuperação
 Laboratório independente de análise fantasy. Site: https://oscodebr.github.io/cartola-analytics/
 A interface é um snapshot da rodada 37 de 2026; não é um serviço de dados em tempo real.
 
@@ -6,7 +6,7 @@ A interface é um snapshot da rodada 37 de 2026; não é um serviço de dados em
 1. Abra o site. Importe os arquivos JSON de histórico e mercado que você tem autorização para utilizar. As bases ficam no IndexedDB do navegador.
 2. Escolha o modo de pontuação, clique nos jogadores para ver comparações e use a auditoria de IDs para identificar pendências.
 3. No Smart Team Builder, informe orçamento, formação e disponibilidade. O otimizador maximiza a soma das médias históricas, com técnico estimado pela média oficial e capitão 1,5x. Não considera banco, risco ou ajustes táticos.
-4. Para sincronização automática, configure URLs HTTPS de JSON de fonte autorizada, com CORS. Não inclua credenciais. O site consulta ao abrir ou ao clicar em sincronizar. Não há fonte pré-configurada.
+4. Para sincronização automática, configure URLs HTTPS de JSON de fonte autorizada, com CORS. Não inclua credenciais. O site consulta ao abrir, manualmente ou a cada 15 minutos enquanto visível (verificação a cada minuto e retorno à aba/conexão quando vencido o intervalo). Exibe último sucesso por fonte, falhas e alerta para mercado com mais de 24 horas. Guarda a versão anterior local de cada base em IndexedDB; recuperar desativa a sincronização. Não há fonte pré-configurada nem armazenamento permanente em servidor. Para uso permanente, mantenha backup externo autorizado.
 
 ## Publicação e testes
 GitHub Pages usa .github/workflows/static.yml. O deploy exige testes de regressão Node, compilação Python e homologação Playwright em Chromium; publica apenas index.html.
@@ -23,4 +23,4 @@ Os workflows coletar.yml e mercado.yml agora exigem variável CARTOLA_DATA_AUTHO
 - Backtest descritivo por ID usa apenas rodadas anteriores; a avaliação anterior por nome não valida os novos vínculos. Recalibrar com holdout temporal e minutos/titularidade.
 - Histórico genérico por categoria; não há duelos individuais observados, xG/xA ou posições táticas históricas.
 - Não há banco SQLite integrado à aplicação publicada; IndexedDB é o banco operacional local.
-- Falta confirmar a execução do novo workflow, testar a fonte real autorizada, validar persistência após reinício completo do navegador e atualizar a rodada dinamicamente. Fotos, escudos, reservas, risco, valorização e integração de fontes complementares estão pendentes.
+- V0.9.0c: homologação Chromium e publicação aprovadas no run 46099030947. V0.9.0d: novos testes de sincronização e backup ainda precisam ser aprovados no CI. Falta fonte real autorizada, armazenamento permanente externo, persistência após reinício completo do navegador e rodada dinâmica. Fotos, escudos, reservas, risco, valorização e integração de fontes complementares estão pendentes.
