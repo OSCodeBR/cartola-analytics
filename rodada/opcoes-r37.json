@@ -1,0 +1,646 @@
+[
+ {
+  "form": "4-3-3",
+  "cost": 140.23,
+  "cap": "94583",
+  "utility": 115.03456793138022,
+  "team": [
+   {
+    "id": "71631",
+    "pos": "GOL",
+    "name": "Weverton",
+    "club": "GRE",
+    "price": 10.19
+   },
+   {
+    "id": "107093",
+    "pos": "LAT",
+    "name": "Luciano Juba",
+    "club": "BAH",
+    "price": 10.69
+   },
+   {
+    "id": "116065",
+    "pos": "LAT",
+    "name": "Cuiabano",
+    "club": "VAS",
+    "price": 12.38
+   },
+   {
+    "id": "78248",
+    "pos": "ZAG",
+    "name": "Gustavo Henrique",
+    "club": "COR",
+    "price": 9.05
+   },
+   {
+    "id": "130307",
+    "pos": "ZAG",
+    "name": "Wallace",
+    "club": "GRE",
+    "price": 8.85
+   },
+   {
+    "id": "124552",
+    "pos": "MEI",
+    "name": "Lescano",
+    "club": "VAS",
+    "price": 9.92
+   },
+   {
+    "id": "63007",
+    "pos": "MEI",
+    "name": "Neymar",
+    "club": "SAN",
+    "price": 18.46
+   },
+   {
+    "id": "107231",
+    "pos": "MEI",
+    "name": "Danilo",
+    "club": "BOT",
+    "price": 12.79
+   },
+   {
+    "id": "114323",
+    "pos": "ATA",
+    "name": "Colidio",
+    "club": "VAS",
+    "price": 9.58
+   },
+   {
+    "id": "94583",
+    "pos": "ATA",
+    "name": "Pedro",
+    "club": "FLA",
+    "price": 15.02
+   },
+   {
+    "id": "130209",
+    "pos": "ATA",
+    "name": "Renê",
+    "club": "VIT",
+    "price": 11.35
+   },
+   {
+    "id": "86787",
+    "pos": "TEC",
+    "name": "Clarence Seedorf",
+    "club": "COR",
+    "price": 11.95
+   }
+  ]
+ },
+ {
+  "form": "4-4-2",
+  "cost": 141.07,
+  "cap": "94583",
+  "utility": 113.32091713772944,
+  "team": [
+   {
+    "id": "71631",
+    "pos": "GOL",
+    "name": "Weverton",
+    "club": "GRE",
+    "price": 10.19
+   },
+   {
+    "id": "107093",
+    "pos": "LAT",
+    "name": "Luciano Juba",
+    "club": "BAH",
+    "price": 10.69
+   },
+   {
+    "id": "116065",
+    "pos": "LAT",
+    "name": "Cuiabano",
+    "club": "VAS",
+    "price": 12.38
+   },
+   {
+    "id": "78248",
+    "pos": "ZAG",
+    "name": "Gustavo Henrique",
+    "club": "COR",
+    "price": 9.05
+   },
+   {
+    "id": "130307",
+    "pos": "ZAG",
+    "name": "Wallace",
+    "club": "GRE",
+    "price": 8.85
+   },
+   {
+    "id": "124552",
+    "pos": "MEI",
+    "name": "Lescano",
+    "club": "VAS",
+    "price": 9.92
+   },
+   {
+    "id": "63007",
+    "pos": "MEI",
+    "name": "Neymar",
+    "club": "SAN",
+    "price": 18.46
+   },
+   {
+    "id": "107231",
+    "pos": "MEI",
+    "name": "Danilo",
+    "club": "BOT",
+    "price": 12.79
+   },
+   {
+    "id": "99440",
+    "pos": "MEI",
+    "name": "Baralhas",
+    "club": "VIT",
+    "price": 10.42
+   },
+   {
+    "id": "94583",
+    "pos": "ATA",
+    "name": "Pedro",
+    "club": "FLA",
+    "price": 15.02
+   },
+   {
+    "id": "130209",
+    "pos": "ATA",
+    "name": "Renê",
+    "club": "VIT",
+    "price": 11.35
+   },
+   {
+    "id": "86787",
+    "pos": "TEC",
+    "name": "Clarence Seedorf",
+    "club": "COR",
+    "price": 11.95
+   }
+  ]
+ },
+ {
+  "form": "5-3-2",
+  "cost": 136.56,
+  "cap": "94583",
+  "utility": 112.21251435995165,
+  "team": [
+   {
+    "id": "71631",
+    "pos": "GOL",
+    "name": "Weverton",
+    "club": "GRE",
+    "price": 10.19
+   },
+   {
+    "id": "107093",
+    "pos": "LAT",
+    "name": "Luciano Juba",
+    "club": "BAH",
+    "price": 10.69
+   },
+   {
+    "id": "116065",
+    "pos": "LAT",
+    "name": "Cuiabano",
+    "club": "VAS",
+    "price": 12.38
+   },
+   {
+    "id": "78248",
+    "pos": "ZAG",
+    "name": "Gustavo Henrique",
+    "club": "COR",
+    "price": 9.05
+   },
+   {
+    "id": "92182",
+    "pos": "ZAG",
+    "name": "Juninho",
+    "club": "INT",
+    "price": 5.91
+   },
+   {
+    "id": "130307",
+    "pos": "ZAG",
+    "name": "Wallace",
+    "club": "GRE",
+    "price": 8.85
+   },
+   {
+    "id": "124552",
+    "pos": "MEI",
+    "name": "Lescano",
+    "club": "VAS",
+    "price": 9.92
+   },
+   {
+    "id": "63007",
+    "pos": "MEI",
+    "name": "Neymar",
+    "club": "SAN",
+    "price": 18.46
+   },
+   {
+    "id": "107231",
+    "pos": "MEI",
+    "name": "Danilo",
+    "club": "BOT",
+    "price": 12.79
+   },
+   {
+    "id": "94583",
+    "pos": "ATA",
+    "name": "Pedro",
+    "club": "FLA",
+    "price": 15.02
+   },
+   {
+    "id": "130209",
+    "pos": "ATA",
+    "name": "Renê",
+    "club": "VIT",
+    "price": 11.35
+   },
+   {
+    "id": "86787",
+    "pos": "TEC",
+    "name": "Clarence Seedorf",
+    "club": "COR",
+    "price": 11.95
+   }
+  ]
+ },
+ {
+  "form": "4-5-1",
+  "cost": 136.92,
+  "cap": "94583",
+  "utility": 110.08305999487229,
+  "team": [
+   {
+    "id": "71631",
+    "pos": "GOL",
+    "name": "Weverton",
+    "club": "GRE",
+    "price": 10.19
+   },
+   {
+    "id": "107093",
+    "pos": "LAT",
+    "name": "Luciano Juba",
+    "club": "BAH",
+    "price": 10.69
+   },
+   {
+    "id": "116065",
+    "pos": "LAT",
+    "name": "Cuiabano",
+    "club": "VAS",
+    "price": 12.38
+   },
+   {
+    "id": "78248",
+    "pos": "ZAG",
+    "name": "Gustavo Henrique",
+    "club": "COR",
+    "price": 9.05
+   },
+   {
+    "id": "130307",
+    "pos": "ZAG",
+    "name": "Wallace",
+    "club": "GRE",
+    "price": 8.85
+   },
+   {
+    "id": "124552",
+    "pos": "MEI",
+    "name": "Lescano",
+    "club": "VAS",
+    "price": 9.92
+   },
+   {
+    "id": "68685",
+    "pos": "MEI",
+    "name": "Alan Patrick",
+    "club": "INT",
+    "price": 7.2
+   },
+   {
+    "id": "63007",
+    "pos": "MEI",
+    "name": "Neymar",
+    "club": "SAN",
+    "price": 18.46
+   },
+   {
+    "id": "107231",
+    "pos": "MEI",
+    "name": "Danilo",
+    "club": "BOT",
+    "price": 12.79
+   },
+   {
+    "id": "99440",
+    "pos": "MEI",
+    "name": "Baralhas",
+    "club": "VIT",
+    "price": 10.42
+   },
+   {
+    "id": "94583",
+    "pos": "ATA",
+    "name": "Pedro",
+    "club": "FLA",
+    "price": 15.02
+   },
+   {
+    "id": "86787",
+    "pos": "TEC",
+    "name": "Clarence Seedorf",
+    "club": "COR",
+    "price": 11.95
+   }
+  ]
+ },
+ {
+  "form": "3-4-3",
+  "cost": 133.49,
+  "cap": "94583",
+  "utility": 109.81203320915802,
+  "team": [
+   {
+    "id": "71631",
+    "pos": "GOL",
+    "name": "Weverton",
+    "club": "GRE",
+    "price": 10.19
+   },
+   {
+    "id": "78248",
+    "pos": "ZAG",
+    "name": "Gustavo Henrique",
+    "club": "COR",
+    "price": 9.05
+   },
+   {
+    "id": "92182",
+    "pos": "ZAG",
+    "name": "Juninho",
+    "club": "INT",
+    "price": 5.91
+   },
+   {
+    "id": "130307",
+    "pos": "ZAG",
+    "name": "Wallace",
+    "club": "GRE",
+    "price": 8.85
+   },
+   {
+    "id": "124552",
+    "pos": "MEI",
+    "name": "Lescano",
+    "club": "VAS",
+    "price": 9.92
+   },
+   {
+    "id": "63007",
+    "pos": "MEI",
+    "name": "Neymar",
+    "club": "SAN",
+    "price": 18.46
+   },
+   {
+    "id": "107231",
+    "pos": "MEI",
+    "name": "Danilo",
+    "club": "BOT",
+    "price": 12.79
+   },
+   {
+    "id": "99440",
+    "pos": "MEI",
+    "name": "Baralhas",
+    "club": "VIT",
+    "price": 10.42
+   },
+   {
+    "id": "114323",
+    "pos": "ATA",
+    "name": "Colidio",
+    "club": "VAS",
+    "price": 9.58
+   },
+   {
+    "id": "94583",
+    "pos": "ATA",
+    "name": "Pedro",
+    "club": "FLA",
+    "price": 15.02
+   },
+   {
+    "id": "130209",
+    "pos": "ATA",
+    "name": "Renê",
+    "club": "VIT",
+    "price": 11.35
+   },
+   {
+    "id": "86787",
+    "pos": "TEC",
+    "name": "Clarence Seedorf",
+    "club": "COR",
+    "price": 11.95
+   }
+  ]
+ },
+ {
+  "form": "5-4-1",
+  "cost": 135.63,
+  "cap": "94583",
+  "utility": 109.46029213772943,
+  "team": [
+   {
+    "id": "71631",
+    "pos": "GOL",
+    "name": "Weverton",
+    "club": "GRE",
+    "price": 10.19
+   },
+   {
+    "id": "107093",
+    "pos": "LAT",
+    "name": "Luciano Juba",
+    "club": "BAH",
+    "price": 10.69
+   },
+   {
+    "id": "116065",
+    "pos": "LAT",
+    "name": "Cuiabano",
+    "club": "VAS",
+    "price": 12.38
+   },
+   {
+    "id": "78248",
+    "pos": "ZAG",
+    "name": "Gustavo Henrique",
+    "club": "COR",
+    "price": 9.05
+   },
+   {
+    "id": "92182",
+    "pos": "ZAG",
+    "name": "Juninho",
+    "club": "INT",
+    "price": 5.91
+   },
+   {
+    "id": "130307",
+    "pos": "ZAG",
+    "name": "Wallace",
+    "club": "GRE",
+    "price": 8.85
+   },
+   {
+    "id": "124552",
+    "pos": "MEI",
+    "name": "Lescano",
+    "club": "VAS",
+    "price": 9.92
+   },
+   {
+    "id": "63007",
+    "pos": "MEI",
+    "name": "Neymar",
+    "club": "SAN",
+    "price": 18.46
+   },
+   {
+    "id": "107231",
+    "pos": "MEI",
+    "name": "Danilo",
+    "club": "BOT",
+    "price": 12.79
+   },
+   {
+    "id": "99440",
+    "pos": "MEI",
+    "name": "Baralhas",
+    "club": "VIT",
+    "price": 10.42
+   },
+   {
+    "id": "94583",
+    "pos": "ATA",
+    "name": "Pedro",
+    "club": "FLA",
+    "price": 15.02
+   },
+   {
+    "id": "86787",
+    "pos": "TEC",
+    "name": "Clarence Seedorf",
+    "club": "COR",
+    "price": 11.95
+   }
+  ]
+ },
+ {
+  "form": "3-5-2",
+  "cost": 131.11,
+  "cap": "94583",
+  "utility": 107.61274749487228,
+  "team": [
+   {
+    "id": "71631",
+    "pos": "GOL",
+    "name": "Weverton",
+    "club": "GRE",
+    "price": 10.19
+   },
+   {
+    "id": "78248",
+    "pos": "ZAG",
+    "name": "Gustavo Henrique",
+    "club": "COR",
+    "price": 9.05
+   },
+   {
+    "id": "92182",
+    "pos": "ZAG",
+    "name": "Juninho",
+    "club": "INT",
+    "price": 5.91
+   },
+   {
+    "id": "130307",
+    "pos": "ZAG",
+    "name": "Wallace",
+    "club": "GRE",
+    "price": 8.85
+   },
+   {
+    "id": "124552",
+    "pos": "MEI",
+    "name": "Lescano",
+    "club": "VAS",
+    "price": 9.92
+   },
+   {
+    "id": "68685",
+    "pos": "MEI",
+    "name": "Alan Patrick",
+    "club": "INT",
+    "price": 7.2
+   },
+   {
+    "id": "63007",
+    "pos": "MEI",
+    "name": "Neymar",
+    "club": "SAN",
+    "price": 18.46
+   },
+   {
+    "id": "107231",
+    "pos": "MEI",
+    "name": "Danilo",
+    "club": "BOT",
+    "price": 12.79
+   },
+   {
+    "id": "99440",
+    "pos": "MEI",
+    "name": "Baralhas",
+    "club": "VIT",
+    "price": 10.42
+   },
+   {
+    "id": "94583",
+    "pos": "ATA",
+    "name": "Pedro",
+    "club": "FLA",
+    "price": 15.02
+   },
+   {
+    "id": "130209",
+    "pos": "ATA",
+    "name": "Renê",
+    "club": "VIT",
+    "price": 11.35
+   },
+   {
+    "id": "86787",
+    "pos": "TEC",
+    "name": "Clarence Seedorf",
+    "club": "COR",
+    "price": 11.95
+   }
+  ]
+ }
+]
