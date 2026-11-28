@@ -1,0 +1,22 @@
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const source=fs.readFileSync('assets/js/engines/transition.js','utf8');
+const report=new Function('assert',`const avg=a=>a.reduce((s,v)=>s+v,0)/a.length;const broad=r=>({LD:'LAT',LE:'LAT',PD:'ATA',PE:'ATA',CA:'ATA'}[r]||r);`+source+`
+const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-9);
+const athlete=(id,club='AAA',pos='ATA',name='Atleta '+id)=>({id:String(id),nome:name,clube:club,posicao:pos,preco:5,status:7});
+const prior=Array.from({length:12},(_,i)=>({rodada:i+1,atleta_id:'1',jogador:'Atleta 1',clube:'AAA',posicao:'PD',pontos:8}));
+const current=Array.from({length:12},(_,i)=>({temporada:2027,rodada:i+1,atleta_id:'1',jogador:'Atleta 1',clube:'AAA',posicao:'ATA',pontos:4}));
+const market=(round,a=athlete(1))=>({temporada:2027,rodada:round,atletas:[a]});
+const run=(round,a=athlete(1),data=[...prior,...current])=>seasonTransition(data,market(round,a),2027,round,['AAA','BBB']).rows[0];
+const r1=run(1);near(r1.score,8);assert.equal(r1.priorN,10);assert.equal(r1.priorWeight,8);assert.equal(r1.currentN,0);
+const r6=run(6);near(r6.priorWeight,4);near(r6.score,(8*4+4*5)/9);
+const r11=run(11);near(r11.score,4);assert.equal(r11.priorWeight,0);
+const moved=run(1,athlete(1,'BBB'));assert.equal(moved.priorWeight,4);assert.equal(moved.reason,'Mudança de clube');assert.equal(moved.clubWithoutPrior,true);
+assert.equal(run(1,athlete(1,'AAA','MEI')).score,null);assert.equal(run(1,athlete(1,'AAA','ATA','Outra pessoa')).score,null);assert.equal(run(1,athlete(2)).score,null);
+assert.equal(run(1,athlete(1),prior.slice(0,4)).score,null);assert.equal(run(6,athlete(1),current).score,4);
+assert.equal(run(6,athlete(1),[...prior,...current.map(r=>({...r,jogador:'Pessoa diferente'}))]).score,null);
+assert.deepEqual(run(6),run(6,athlete(1),[...prior,...current.map(r=>r.rodada>=6?{...r,pontos:999}:r),...prior.map(r=>({...r,temporada:2028,pontos:999}))]));
+assert.equal(seasonTransition(prior,market(2),2027,1,['AAA']).compatible,false);assert.equal(seasonTransition(prior,market(1),2027,1,['BBB']).rows.length,0);
+assert.equal(seasonTransition(prior,market(1,athlete(1,'AAA','TEC')),2027,1,['AAA']).rows.length,0);
+return {fixture:'sintética',checks:['R1','limite de dez registros','decadência','mudança de clube','posição/nome divergente','novo atleta','amostra mínima','corte temporal','mercado incompatível','técnico excluído'],sameClub:r1,midSeason:r6,transfer:moved,currentOnly:r11};
+`)(assert);
+fs.mkdirSync('qa-results',{recursive:true});fs.writeFileSync('qa-results/quality-season-transition.json',JSON.stringify(report,null,2));console.log('PASS: Season Transition, dez grupos de verificações sintéticas');

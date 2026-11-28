@@ -37,7 +37,7 @@ async function main(){
   const missingAssets=[];page.on('response',r=>{if(r.url().startsWith(url+'assets/')&&r.status()!==200)missingAssets.push(r.url())});
   await page.goto(url);
   assert.deepEqual(missingAssets,[]);
-  assert.equal(await page.locator('script[src]').count(),23);
+  assert.equal(await page.locator('script[src]').count(),25);
   assert.equal(await page.locator('link[rel=stylesheet]').count(),3);
   assert.ok(await page.evaluate(()=>typeof optimize==='function'&&typeof simulateTeam==='function'&&typeof calibrateModels==='function'));
   console.log('PASS: arquitetura modular, carregamento dos ativos e APIs dos motores');
@@ -498,6 +498,17 @@ async function main(){
   console.log('PASS: registro local de previsão, hash, adulteração e conferência de meta estrita');
   await page.locator('#roundSelect').selectOption('7');await textHas(page,'predictiveState','M01 Média histórica');assert.equal(await page.locator('#probExport').isDisabled(),true);await page.locator('#probRun').click();await textHas(page,'probReport','Amostra insuficiente');assert.equal(await page.locator('#statExport').isDisabled(),true);await page.locator('#statRun').click();await textHas(page,'statReport','Amostra insuficiente');
   console.log('PASS: seis modelos, promoção temporal, integração do modelo ao Smart Team e fallback em rodada anterior');
+  const firstRound={...r7,rodada:1,coletado_em:'2027-01-01T10:00:00Z'};
+  await upload(page,'calendarFile',{atual:{temporada:2027,rodada:1},rodadas:[firstRound,r7,r8,r37]});await page.locator('#followRound').click();await textHas(page,'roundTitle','Rodada 1');
+  await upload(page,'file',[...legacy,...learning]);await upload(page,'marketFile',{...fixture.market,temporada:2027,rodada:1,coletado_em:'2027-01-01T12:00:00Z'});
+  await textHas(page,'transitionRuleState','não verificado');await textHas(page,'transitionReport','Com peso anterior');
+  assert.equal(await page.evaluate(()=>currentHistory().length),0);assert.equal(await page.locator('#teamGenerate').isDisabled(),true);
+  assert.equal(await page.evaluate(()=>transitionById.get(String(MARKET.atletas[0].id)).score),3);
+  await page.locator('#mode').selectOption('transition');assert.equal(await page.evaluate(()=>calc(M[0].a,M[0].x[0],roles[0],M[0].b)),3);
+  await page.locator('#transitionPreview').click();assert.equal(await page.locator('#transitionTeamRows tr').count(),11);await textHas(page,'transitionResult','sem técnico');
+  await visualShot(page,'#transitionCenter','visual-season-transition.png');
+  await page.locator('#seasonSelect').selectOption('2026');assert.equal(await page.locator('#mode').inputValue(),'calibrated');assert.equal(await page.locator('#transitionPreview').isDisabled(),true);
+  console.log('PASS: transição R1, isolamento de temporadas, indicador experimental, onze atletas e retorno a 2026');
   assert.deepEqual(errors,[]);
   console.log('PASS: limpeza persistente e ausência de erros JavaScript');
   const profile=fs.mkdtempSync(require('node:path').join(require('node:os').tmpdir(),'cartola-qa-'));
