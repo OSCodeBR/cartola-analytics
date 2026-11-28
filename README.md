@@ -1,6 +1,8 @@
-# Cartola Analytics V1.1.1 — Data Source Discovery
+# Cartola Analytics V1.1.2 — Análise multifontes
 Laboratório independente de análise fantasy. Site: https://oscodebr.github.io/cartola-analytics/
 A interface inicia com o snapshot da rodada 37 de 2026 e aceita calendários multitemporada autorizados. Não é um serviço de dados em tempo real sem fonte configurada.
+
+Na interface, abra **Dados → Fontes** para consultar a validação da rodada 27 e o relatório por jogo. Para escalar na sua rodada, carregue calendário, histórico e mercado compatíveis e abra o Smart Team.
 
 ## Uso
 1. Abra o site. Importe os arquivos JSON de calendário, histórico e mercado que você tem autorização para utilizar. As bases ficam no IndexedDB do navegador.
