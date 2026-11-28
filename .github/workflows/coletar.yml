@@ -10,6 +10,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   coletar:
+    # Ative somente após autorização expressa do titular da fonte.
+    if: ${{ vars.CARTOLA_DATA_AUTHORIZED == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
