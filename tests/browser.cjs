@@ -115,6 +115,22 @@ async function main(){
   await page.locator('#mcSeed').fill('-1');await page.locator('#mcRun').click();await textHas(page,'mcResult','semente inteira');
   await page.locator('#mcSeed').fill('2026');await page.locator('#mcMode').selectOption('independent');
   console.log('PASS: Monte Carlo, 10 mil cenários, quatro estratégias, sementes, histogramas e parâmetros');
+  await page.locator('#captainRun').click();await textHas(page,'captainResult','Recomendação:');
+  assert.equal(await page.locator('#captainResult tbody tr').count(),11);
+  assert.equal(await page.locator('#captainManual option').count(),11);
+  await textHas(page,'captainDetail','Diferença média');
+  const originalCaptain=await page.evaluate(()=>captainState.ans.captain);
+  await page.locator('#captainManual').selectOption(originalCaptain);
+  await textHas(page,'captainDetail','Empata: 100,00%');
+  await page.locator('#captainObjective').selectOption('target');
+  assert.equal(await page.locator('#captainManual').isDisabled(),true);
+  await page.locator('#captainTarget').selectOption('80');
+  await page.locator('#captainRun').click();await textHas(page,'captainResult','Maior chance de superar meta 80');
+  await textHas(page,'captainDetail','Chance de superar 80');
+  await page.locator('#captainObjective').selectOption('strategy');
+  assert.equal(await page.locator('#captainResult').textContent(),'');
+  console.log('PASS: Smart Captain, onze candidatos, cenários pareados, objetivos e comparação manual');
+
 
   await page.locator('#teamBudget').fill('59');await page.locator('#teamGenerate').click();await textHas(page,'teamResult','Nenhuma escalação completa');
   console.log('PASS: importação, IDs, projeções, ranking, backtest, sete formações e orçamento');
