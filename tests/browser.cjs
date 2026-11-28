@@ -422,6 +422,7 @@ async function main(){
   assert.equal(await page.evaluate(()=>currentReadiness().checks.find(c=>c.id==='feeds').status),'attention');
   await page.locator('#feedRefresh').click();
   await textHas(page,'managedStatus','aaaaaaaaaaaa');
+  await page.getByText('Sincronização automática — fonte autorizada',{exact:true}).click();
   const clearManaged=page.waitForEvent('dialog').then(d=>d.accept());await page.locator('#clearCache').click();await clearManaged;await textHas(page,'cacheSummary','Bases locais removidas');await textHas(page,'managedStatus','Nenhum lote gerenciado');
   console.log('PASS: manifesto gerenciado, hashes de bytes, rejeição de replay, persistência e limpeza');
   // Round engine: synthetic calendar for two rounds in 2027 and same player IDs.
