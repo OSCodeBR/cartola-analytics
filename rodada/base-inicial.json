@@ -1,0 +1,4219 @@
+{
+ "season": 2026,
+ "sources": {
+  "openfootball": {
+   "url": "https://raw.githubusercontent.com/openfootball/football.json/master/2026/br.1.json",
+   "checked": "2026-11-28T06:34:18+00:00",
+   "state": "consultada",
+   "records": {
+    "CAM-PAL": {
+     "round": 1,
+     "date": "2026-01-28",
+     "score": [
+      2,
+      2
+     ]
+    },
+    "CFC-RBB": {
+     "round": 1,
+     "date": "2026-01-28",
+     "score": [
+      0,
+      1
+     ]
+    },
+    "INT-CAP": {
+     "round": 1,
+     "date": "2026-01-28",
+     "score": [
+      0,
+      1
+     ]
+    },
+    "VIT-REM": {
+     "round": 1,
+     "date": "2026-01-28",
+     "score": [
+      2,
+      0
+     ]
+    },
+    "FLU-GRE": {
+     "round": 1,
+     "date": "2026-01-28",
+     "score": [
+      2,
+      1
+     ]
+    },
+    "CHA-SAN": {
+     "round": 1,
+     "date": "2026-01-28",
+     "score": [
+      4,
+      2
+     ]
+    },
+    "COR-BAH": {
+     "round": 1,
+     "date": "2026-01-28",
+     "score": [
+      1,
+      2
+     ]
+    },
+    "SAO-FLA": {
+     "round": 1,
+     "date": "2026-01-28",
+     "score": [
+      2,
+      1
+     ]
+    },
+    "MIR-VAS": {
+     "round": 1,
+     "date": "2026-01-29",
+     "score": [
+      2,
+      1
+     ]
+    },
+    "BOT-CRU": {
+     "round": 1,
+     "date": "2026-01-29",
+     "score": [
+      4,
+      0
+     ]
+    },
+    "RBB-CAM": {
+     "round": 2,
+     "date": "2026-02-04",
+     "score": [
+      1,
+      0
+     ]
+    },
+    "FLA-INT": {
+     "round": 2,
+     "date": "2026-02-04",
+     "score": [
+      1,
+      1
+     ]
+    },
+    "REM-MIR": {
+     "round": 2,
+     "date": "2026-02-04",
+     "score": [
+      2,
+      2
+     ]
+    },
+    "SAN-SAO": {
+     "round": 2,
+     "date": "2026-02-04",
+     "score": [
+      1,
+      1
+     ]
+    },
+    "GRE-BOT": {
+     "round": 2,
+     "date": "2026-02-04",
+     "score": [
+      5,
+      3
+     ]
+    },
+    "PAL-VIT": {
+     "round": 2,
+     "date": "2026-02-04",
+     "score": [
+      5,
+      1
+     ]
+    },
+    "BAH-FLU": {
+     "round": 2,
+     "date": "2026-02-05",
+     "score": [
+      1,
+      1
+     ]
+    },
+    "VAS-CHA": {
+     "round": 2,
+     "date": "2026-02-05",
+     "score": [
+      1,
+      1
+     ]
+    },
+    "CRU-CFC": {
+     "round": 2,
+     "date": "2026-02-05",
+     "score": [
+      1,
+      2
+     ]
+    },
+    "VIT-FLA": {
+     "round": 3,
+     "date": "2026-02-10",
+     "score": [
+      1,
+      2
+     ]
+    },
+    "CHA-CFC": {
+     "round": 3,
+     "date": "2026-02-11",
+     "score": [
+      3,
+      3
+     ]
+    },
+    "MIR-CRU": {
+     "round": 3,
+     "date": "2026-02-11",
+     "score": [
+      2,
+      2
+     ]
+    },
+    "CAM-REM": {
+     "round": 3,
+     "date": "2026-02-11",
+     "score": [
+      3,
+      3
+     ]
+    },
+    "SAO-GRE": {
+     "round": 3,
+     "date": "2026-02-11",
+     "score": [
+      2,
+      0
+     ]
+    },
+    "VAS-BAH": {
+     "round": 3,
+     "date": "2026-02-11",
+     "score": [
+      0,
+      1
+     ]
+    },
+    "CAP-SAN": {
+     "round": 3,
+     "date": "2026-02-12",
+     "score": [
+      2,
+      1
+     ]
+    },
+    "FLU-BOT": {
+     "round": 3,
+     "date": "2026-02-12",
+     "score": [
+      1,
+      0
+     ]
+    },
+    "COR-RBB": {
+     "round": 3,
+     "date": "2026-02-12",
+     "score": [
+      2,
+      0
+     ]
+    },
+    "INT-PAL": {
+     "round": 3,
+     "date": "2026-02-12",
+     "score": [
+      1,
+      3
+     ]
+    },
+    "CAP-COR": {
+     "round": 2,
+     "date": "2026-02-19",
+     "score": [
+      0,
+      1
+     ]
+    },
+    "RBB-CAP": {
+     "round": 4,
+     "date": "2026-02-25",
+     "score": [
+      1,
+      1
+     ]
+    },
+    "REM-INT": {
+     "round": 4,
+     "date": "2026-02-25",
+     "score": [
+      1,
+      1
+     ]
+    },
+    "CFC-SAO": {
+     "round": 4,
+     "date": "2026-02-25",
+     "score": [
+      0,
+      1
+     ]
+    },
+    "CRU-COR": {
+     "round": 4,
+     "date": "2026-02-25",
+     "score": [
+      1,
+      1
+     ]
+    },
+    "GRE-CAM": {
+     "round": 4,
+     "date": "2026-02-25",
+     "score": [
+      2,
+      1
+     ]
+    },
+    "PAL-FLU": {
+     "round": 4,
+     "date": "2026-02-25",
+     "score": [
+      2,
+      1
+     ]
+    },
+    "SAN-VAS": {
+     "round": 4,
+     "date": "2026-02-26",
+     "score": [
+      2,
+      1
+     ]
+    },
+    "MIR-SAN": {
+     "round": 5,
+     "date": "2026-03-10",
+     "score": [
+      2,
+      2
+     ]
+    },
+    "CAM-INT": {
+     "round": 5,
+     "date": "2026-03-11",
+     "score": [
+      1,
+      0
+     ]
+    },
+    "BAH-VIT": {
+     "round": 5,
+     "date": "2026-03-11",
+     "score": [
+      1,
+      1
+     ]
+    },
+    "COR-CFC": {
+     "round": 5,
+     "date": "2026-03-11",
+     "score": [
+      0,
+      2
+     ]
+    },
+    "FLA-CRU": {
+     "round": 5,
+     "date": "2026-03-11",
+     "score": [
+      2,
+      0
+     ]
+    },
+    "REM-FLU": {
+     "round": 5,
+     "date": "2026-03-12",
+     "score": [
+      0,
+      2
+     ]
+    },
+    "VAS-PAL": {
+     "round": 5,
+     "date": "2026-03-12",
+     "score": [
+      2,
+      1
+     ]
+    },
+    "SAO-CHA": {
+     "round": 5,
+     "date": "2026-03-12",
+     "score": [
+      2,
+      0
+     ]
+    },
+    "GRE-RBB": {
+     "round": 5,
+     "date": "2026-03-12",
+     "score": [
+      1,
+      1
+     ]
+    },
+    "VIT-CAM": {
+     "round": 6,
+     "date": "2026-03-14",
+     "score": [
+      2,
+      0
+     ]
+    },
+    "BOT-FLA": {
+     "round": 6,
+     "date": "2026-03-14",
+     "score": [
+      0,
+      3
+     ]
+    },
+    "FLU-CAP": {
+     "round": 6,
+     "date": "2026-03-15",
+     "score": [
+      3,
+      2
+     ]
+    },
+    "INT-BAH": {
+     "round": 6,
+     "date": "2026-03-15",
+     "score": [
+      0,
+      1
+     ]
+    },
+    "SAN-COR": {
+     "round": 6,
+     "date": "2026-03-15",
+     "score": [
+      1,
+      1
+     ]
+    },
+    "CFC-REM": {
+     "round": 6,
+     "date": "2026-03-15",
+     "score": [
+      1,
+      0
+     ]
+    },
+    "PAL-MIR": {
+     "round": 6,
+     "date": "2026-03-15",
+     "score": [
+      1,
+      0
+     ]
+    },
+    "RBB-SAO": {
+     "round": 6,
+     "date": "2026-03-15",
+     "score": [
+      1,
+      2
+     ]
+    },
+    "CRU-VAS": {
+     "round": 6,
+     "date": "2026-03-15",
+     "score": [
+      3,
+      3
+     ]
+    },
+    "CHA-GRE": {
+     "round": 6,
+     "date": "2026-03-16",
+     "score": [
+      1,
+      1
+     ]
+    },
+    "BAH-RBB": {
+     "round": 7,
+     "date": "2026-03-18",
+     "score": [
+      2,
+      0
+     ]
+    },
+    "PAL-BOT": {
+     "round": 7,
+     "date": "2026-03-18",
+     "score": [
+      2,
+      1
+     ]
+    },
+    "CAP-CRU": {
+     "round": 7,
+     "date": "2026-03-18",
+     "score": [
+      2,
+      1
+     ]
+    },
+    "CAM-SAO": {
+     "round": 7,
+     "date": "2026-03-18",
+     "score": [
+      1,
+      0
+     ]
+    },
+    "MIR-CFC": {
+     "round": 7,
+     "date": "2026-03-18",
+     "score": [
+      0,
+      1
+     ]
+    },
+    "SAN-INT": {
+     "round": 7,
+     "date": "2026-03-18",
+     "score": [
+      1,
+      2
+     ]
+    },
+    "VAS-FLU": {
+     "round": 7,
+     "date": "2026-03-18",
+     "score": [
+      3,
+      2
+     ]
+    },
+    "GRE-VIT": {
+     "round": 7,
+     "date": "2026-03-19",
+     "score": [
+      2,
+      0
+     ]
+    },
+    "FLA-REM": {
+     "round": 7,
+     "date": "2026-03-19",
+     "score": [
+      3,
+      0
+     ]
+    },
+    "CHA-COR": {
+     "round": 7,
+     "date": "2026-03-19",
+     "score": [
+      0,
+      0
+     ]
+    },
+    "RBB-BOT": {
+     "round": 8,
+     "date": "2026-03-21",
+     "score": [
+      1,
+      2
+     ]
+    },
+    "FLU-CAM": {
+     "round": 8,
+     "date": "2026-03-21",
+     "score": [
+      1,
+      0
+     ]
+    },
+    "SAO-PAL": {
+     "round": 8,
+     "date": "2026-03-21",
+     "score": [
+      0,
+      1
+     ]
+    },
+    "CAP-CFC": {
+     "round": 8,
+     "date": "2026-03-22",
+     "score": [
+      2,
+      0
+     ]
+    },
+    "CRU-SAN": {
+     "round": 8,
+     "date": "2026-03-22",
+     "score": [
+      0,
+      0
+     ]
+    },
+    "REM-BAH": {
+     "round": 8,
+     "date": "2026-03-22",
+     "score": [
+      4,
+      1
+     ]
+    },
+    "VAS-GRE": {
+     "round": 8,
+     "date": "2026-03-22",
+     "score": [
+      2,
+      1
+     ]
+    },
+    "INT-CHA": {
+     "round": 8,
+     "date": "2026-03-22",
+     "score": [
+      2,
+      0
+     ]
+    },
+    "VIT-MIR": {
+     "round": 8,
+     "date": "2026-03-22",
+     "score": [
+      1,
+      0
+     ]
+    },
+    "COR-FLA": {
+     "round": 8,
+     "date": "2026-03-22",
+     "score": [
+      1,
+      1
+     ]
+    },
+    "CAP-BOT": {
+     "round": 5,
+     "date": "2026-03-29",
+     "score": [
+      4,
+      1
+     ]
+    },
+    "BOT-MIR": {
+     "round": 9,
+     "date": "2026-04-01",
+     "score": [
+      3,
+      2
+     ]
+    },
+    "INT-SAO": {
+     "round": 9,
+     "date": "2026-04-01",
+     "score": [
+      1,
+      1
+     ]
+    },
+    "BAH-CAP": {
+     "round": 9,
+     "date": "2026-04-01",
+     "score": [
+      3,
+      0
+     ]
+    },
+    "CRU-VIT": {
+     "round": 9,
+     "date": "2026-04-01",
+     "score": [
+      3,
+      0
+     ]
+    },
+    "CFC-VAS": {
+     "round": 9,
+     "date": "2026-04-01",
+     "score": [
+      1,
+      1
+     ]
+    },
+    "FLU-COR": {
+     "round": 9,
+     "date": "2026-04-01",
+     "score": [
+      3,
+      1
+     ]
+    },
+    "CHA-CAM": {
+     "round": 9,
+     "date": "2026-04-02",
+     "score": [
+      0,
+      4
+     ]
+    },
+    "SAN-REM": {
+     "round": 9,
+     "date": "2026-04-02",
+     "score": [
+      2,
+      0
+     ]
+    },
+    "RBB-FLA": {
+     "round": 9,
+     "date": "2026-04-02",
+     "score": [
+      3,
+      0
+     ]
+    },
+    "PAL-GRE": {
+     "round": 9,
+     "date": "2026-04-02",
+     "score": [
+      2,
+      1
+     ]
+    },
+    "SAO-CRU": {
+     "round": 10,
+     "date": "2026-04-04",
+     "score": [
+      4,
+      1
+     ]
+    },
+    "CFC-FLU": {
+     "round": 10,
+     "date": "2026-04-04",
+     "score": [
+      1,
+      1
+     ]
+    },
+    "VAS-BOT": {
+     "round": 10,
+     "date": "2026-04-04",
+     "score": [
+      1,
+      2
+     ]
+    },
+    "CHA-VIT": {
+     "round": 10,
+     "date": "2026-04-05",
+     "score": [
+      1,
+      1
+     ]
+    },
+    "CAM-CAP": {
+     "round": 10,
+     "date": "2026-04-05",
+     "score": [
+      2,
+      1
+     ]
+    },
+    "FLA-SAN": {
+     "round": 10,
+     "date": "2026-04-05",
+     "score": [
+      3,
+      1
+     ]
+    },
+    "BAH-PAL": {
+     "round": 10,
+     "date": "2026-04-05",
+     "score": [
+      1,
+      2
+     ]
+    },
+    "COR-INT": {
+     "round": 10,
+     "date": "2026-04-05",
+     "score": [
+      0,
+      1
+     ]
+    },
+    "MIR-RBB": {
+     "round": 10,
+     "date": "2026-04-05",
+     "score": [
+      0,
+      1
+     ]
+    },
+    "GRE-REM": {
+     "round": 10,
+     "date": "2026-04-05",
+     "score": [
+      0,
+      0
+     ]
+    },
+    "REM-VAS": {
+     "round": 11,
+     "date": "2026-04-11",
+     "score": [
+      1,
+      1
+     ]
+    },
+    "VIT-SAO": {
+     "round": 11,
+     "date": "2026-04-11",
+     "score": [
+      2,
+      0
+     ]
+    },
+    "MIR-BAH": {
+     "round": 11,
+     "date": "2026-04-11",
+     "score": [
+      1,
+      2
+     ]
+    },
+    "SAN-CAM": {
+     "round": 11,
+     "date": "2026-04-11",
+     "score": [
+      1,
+      0
+     ]
+    },
+    "INT-GRE": {
+     "round": 11,
+     "date": "2026-04-11",
+     "score": [
+      0,
+      0
+     ]
+    },
+    "CAP-CHA": {
+     "round": 11,
+     "date": "2026-04-12",
+     "score": [
+      2,
+      0
+     ]
+    },
+    "BOT-CFC": {
+     "round": 11,
+     "date": "2026-04-12",
+     "score": [
+      2,
+      2
+     ]
+    },
+    "FLU-FLA": {
+     "round": 11,
+     "date": "2026-04-12",
+     "score": [
+      1,
+      2
+     ]
+    },
+    "COR-PAL": {
+     "round": 11,
+     "date": "2026-04-12",
+     "score": [
+      0,
+      0
+     ]
+    },
+    "CRU-RBB": {
+     "round": 11,
+     "date": "2026-04-12",
+     "score": [
+      2,
+      1
+     ]
+    },
+    "CHA-BOT": {
+     "round": 12,
+     "date": "2026-04-18",
+     "score": [
+      1,
+      4
+     ]
+    },
+    "VAS-SAO": {
+     "round": 12,
+     "date": "2026-04-18",
+     "score": [
+      2,
+      1
+     ]
+    },
+    "VIT-COR": {
+     "round": 12,
+     "date": "2026-04-18",
+     "score": [
+      0,
+      0
+     ]
+    },
+    "CRU-GRE": {
+     "round": 12,
+     "date": "2026-04-18",
+     "score": [
+      2,
+      0
+     ]
+    },
+    "INT-MIR": {
+     "round": 12,
+     "date": "2026-04-19",
+     "score": [
+      1,
+      2
+     ]
+    },
+    "CFC-CAM": {
+     "round": 12,
+     "date": "2026-04-19",
+     "score": [
+      2,
+      0
+     ]
+    },
+    "SAN-FLU": {
+     "round": 12,
+     "date": "2026-04-19",
+     "score": [
+      2,
+      3
+     ]
+    },
+    "RBB-REM": {
+     "round": 12,
+     "date": "2026-04-19",
+     "score": [
+      4,
+      2
+     ]
+    },
+    "PAL-CAP": {
+     "round": 12,
+     "date": "2026-04-19",
+     "score": [
+      1,
+      0
+     ]
+    },
+    "FLA-BAH": {
+     "round": 12,
+     "date": "2026-04-19",
+     "score": [
+      2,
+      0
+     ]
+    },
+    "BAH-SAN": {
+     "round": 13,
+     "date": "2026-04-25",
+     "score": [
+      2,
+      2
+     ]
+    },
+    "BOT-INT": {
+     "round": 13,
+     "date": "2026-04-25",
+     "score": [
+      2,
+      2
+     ]
+    },
+    "REM-CRU": {
+     "round": 13,
+     "date": "2026-04-25",
+     "score": [
+      0,
+      1
+     ]
+    },
+    "SAO-MIR": {
+     "round": 13,
+     "date": "2026-04-25",
+     "score": [
+      1,
+      0
+     ]
+    },
+    "COR-VAS": {
+     "round": 13,
+     "date": "2026-04-26",
+     "score": [
+      1,
+      0
+     ]
+    },
+    "GRE-CFC": {
+     "round": 13,
+     "date": "2026-04-26",
+     "score": [
+      1,
+      0
+     ]
+    },
+    "CAP-VIT": {
+     "round": 13,
+     "date": "2026-04-26",
+     "score": [
+      3,
+      1
+     ]
+    },
+    "RBB-PAL": {
+     "round": 13,
+     "date": "2026-04-26",
+     "score": [
+      0,
+      1
+     ]
+    },
+    "CAM-FLA": {
+     "round": 13,
+     "date": "2026-04-26",
+     "score": [
+      0,
+      4
+     ]
+    },
+    "FLU-CHA": {
+     "round": 13,
+     "date": "2026-04-26",
+     "score": [
+      2,
+      1
+     ]
+    },
+    "BOT-REM": {
+     "round": 14,
+     "date": "2026-05-02",
+     "score": [
+      1,
+      2
+     ]
+    },
+    "PAL-SAN": {
+     "round": 14,
+     "date": "2026-05-02",
+     "score": [
+      1,
+      1
+     ]
+    },
+    "VIT-CFC": {
+     "round": 14,
+     "date": "2026-05-02",
+     "score": [
+      4,
+      1
+     ]
+    },
+    "CAP-GRE": {
+     "round": 14,
+     "date": "2026-05-02",
+     "score": [
+      0,
+      0
+     ]
+    },
+    "CRU-CAM": {
+     "round": 14,
+     "date": "2026-05-02",
+     "score": [
+      1,
+      3
+     ]
+    },
+    "FLA-VAS": {
+     "round": 14,
+     "date": "2026-05-03",
+     "score": [
+      2,
+      2
+     ]
+    },
+    "SAO-BAH": {
+     "round": 14,
+     "date": "2026-05-03",
+     "score": [
+      2,
+      2
+     ]
+    },
+    "CHA-RBB": {
+     "round": 14,
+     "date": "2026-05-03",
+     "score": [
+      1,
+      2
+     ]
+    },
+    "INT-FLU": {
+     "round": 14,
+     "date": "2026-05-03",
+     "score": [
+      2,
+      0
+     ]
+    },
+    "MIR-COR": {
+     "round": 14,
+     "date": "2026-05-03",
+     "score": [
+      2,
+      1
+     ]
+    },
+    "CFC-INT": {
+     "round": 15,
+     "date": "2026-05-09",
+     "score": [
+      2,
+      2
+     ]
+    },
+    "FLU-VIT": {
+     "round": 15,
+     "date": "2026-05-09",
+     "score": [
+      2,
+      2
+     ]
+    },
+    "BAH-CRU": {
+     "round": 15,
+     "date": "2026-05-09",
+     "score": [
+      1,
+      2
+     ]
+    },
+    "CAM-BOT": {
+     "round": 15,
+     "date": "2026-05-10",
+     "score": [
+      1,
+      1
+     ]
+    },
+    "REM-PAL": {
+     "round": 15,
+     "date": "2026-05-10",
+     "score": [
+      1,
+      1
+     ]
+    },
+    "COR-SAO": {
+     "round": 15,
+     "date": "2026-05-10",
+     "score": [
+      3,
+      2
+     ]
+    },
+    "MIR-CHA": {
+     "round": 15,
+     "date": "2026-05-10",
+     "score": [
+      1,
+      1
+     ]
+    },
+    "SAN-RBB": {
+     "round": 15,
+     "date": "2026-05-10",
+     "score": [
+      2,
+      0
+     ]
+    },
+    "GRE-FLA": {
+     "round": 15,
+     "date": "2026-05-10",
+     "score": [
+      0,
+      1
+     ]
+    },
+    "VAS-CAP": {
+     "round": 15,
+     "date": "2026-05-10",
+     "score": [
+      1,
+      0
+     ]
+    },
+    "CAM-MIR": {
+     "round": 16,
+     "date": "2026-05-16",
+     "score": [
+      3,
+      1
+     ]
+    },
+    "INT-VAS": {
+     "round": 16,
+     "date": "2026-05-16",
+     "score": [
+      4,
+      1
+     ]
+    },
+    "FLU-SAO": {
+     "round": 16,
+     "date": "2026-05-16",
+     "score": [
+      2,
+      1
+     ]
+    },
+    "PAL-CRU": {
+     "round": 16,
+     "date": "2026-05-16",
+     "score": [
+      1,
+      1
+     ]
+    },
+    "SAN-CFC": {
+     "round": 16,
+     "date": "2026-05-17",
+     "score": [
+      0,
+      3
+     ]
+    },
+    "BAH-GRE": {
+     "round": 16,
+     "date": "2026-05-17",
+     "score": [
+      1,
+      1
+     ]
+    },
+    "BOT-COR": {
+     "round": 16,
+     "date": "2026-05-17",
+     "score": [
+      3,
+      1
+     ]
+    },
+    "RBB-VIT": {
+     "round": 16,
+     "date": "2026-05-17",
+     "score": [
+      2,
+      0
+     ]
+    },
+    "CHA-REM": {
+     "round": 16,
+     "date": "2026-05-17",
+     "score": [
+      2,
+      3
+     ]
+    },
+    "CAP-FLA": {
+     "round": 16,
+     "date": "2026-05-17",
+     "score": [
+      1,
+      1
+     ]
+    },
+    "SAO-BOT": {
+     "round": 17,
+     "date": "2026-05-23",
+     "score": [
+      1,
+      1
+     ]
+    },
+    "VIT-INT": {
+     "round": 17,
+     "date": "2026-05-23",
+     "score": [
+      2,
+      0
+     ]
+    },
+    "GRE-SAN": {
+     "round": 17,
+     "date": "2026-05-23",
+     "score": [
+      3,
+      2
+     ]
+    },
+    "MIR-FLU": {
+     "round": 17,
+     "date": "2026-05-23",
+     "score": [
+      1,
+      0
+     ]
+    },
+    "FLA-PAL": {
+     "round": 17,
+     "date": "2026-05-23",
+     "score": [
+      0,
+      3
+     ]
+    },
+    "CRU-CHA": {
+     "round": 17,
+     "date": "2026-05-24",
+     "score": [
+      2,
+      1
+     ]
+    },
+    "REM-CAP": {
+     "round": 17,
+     "date": "2026-05-24",
+     "score": [
+      1,
+      2
+     ]
+    },
+    "COR-CAM": {
+     "round": 17,
+     "date": "2026-05-24",
+     "score": [
+      1,
+      0
+     ]
+    },
+    "VAS-RBB": {
+     "round": 17,
+     "date": "2026-05-24",
+     "score": [
+      0,
+      3
+     ]
+    },
+    "CFC-BAH": {
+     "round": 17,
+     "date": "2026-05-25",
+     "score": [
+      3,
+      2
+     ]
+    },
+    "CAP-MIR": {
+     "round": 18,
+     "date": "2026-05-30",
+     "score": [
+      1,
+      0
+     ]
+    },
+    "FLA-CFC": {
+     "round": 18,
+     "date": "2026-05-30",
+     "score": [
+      3,
+      0
+     ]
+    },
+    "BAH-BOT": {
+     "round": 18,
+     "date": "2026-05-30",
+     "score": [
+      2,
+      1
+     ]
+    },
+    "GRE-COR": {
+     "round": 18,
+     "date": "2026-05-30",
+     "score": [
+      1,
+      3
+     ]
+    },
+    "SAN-VIT": {
+     "round": 18,
+     "date": "2026-05-30",
+     "score": [
+      3,
+      1
+     ]
+    },
+    "RBB-INT": {
+     "round": 18,
+     "date": "2026-05-31",
+     "score": [
+      3,
+      1
+     ]
+    },
+    "PAL-CHA": {
+     "round": 18,
+     "date": "2026-05-31",
+     "score": [
+      1,
+      0
+     ]
+    },
+    "VAS-CAM": {
+     "round": 18,
+     "date": "2026-05-31",
+     "score": [
+      0,
+      1
+     ]
+    },
+    "CRU-FLU": {
+     "round": 18,
+     "date": "2026-05-31",
+     "score": [
+      1,
+      1
+     ]
+    },
+    "REM-SAO": {
+     "round": 18,
+     "date": "2026-05-31",
+     "score": [
+      1,
+      0
+     ]
+    },
+    "BOT-SAN": {
+     "round": 19,
+     "date": "2026-07-16",
+     "score": [
+      2,
+      1
+     ]
+    },
+    "VIT-VAS": {
+     "round": 19,
+     "date": "2026-07-16",
+     "score": [
+      1,
+      0
+     ]
+    },
+    "BAH-CHA": {
+     "round": 4,
+     "date": "2026-07-17",
+     "score": [
+      2,
+      0
+     ]
+    },
+    "FLU-RBB": {
+     "round": 19,
+     "date": "2026-07-17",
+     "score": [
+      1,
+      1
+     ]
+    },
+    "MIR-GRE": {
+     "round": 19,
+     "date": "2026-07-17",
+     "score": [
+      2,
+      1
+     ]
+    },
+    "CAM-BAH": {
+     "round": 19,
+     "date": "2026-07-21",
+     "score": [
+      1,
+      1
+     ]
+    },
+    "CFC-PAL": {
+     "round": 19,
+     "date": "2026-07-22",
+     "score": [
+      1,
+      3
+     ]
+    },
+    "CHA-FLA": {
+     "round": 19,
+     "date": "2026-07-22",
+     "score": [
+      0,
+      4
+     ]
+    },
+    "INT-CRU": {
+     "round": 19,
+     "date": "2026-07-22",
+     "score": [
+      1,
+      2
+     ]
+    },
+    "SAO-CAP": {
+     "round": 19,
+     "date": "2026-07-22",
+     "score": [
+      1,
+      2
+     ]
+    },
+    "BOT-VIT": {
+     "round": 4,
+     "date": "2026-07-23",
+     "score": [
+      0,
+      0
+     ]
+    },
+    "COR-REM": {
+     "round": 19,
+     "date": "2026-07-23",
+     "score": [
+      3,
+      0
+     ]
+    },
+    "CAP-INT": {
+     "round": 20,
+     "date": "2026-07-25",
+     "score": [
+      2,
+      0
+     ]
+    },
+    "SAN-CHA": {
+     "round": 20,
+     "date": "2026-07-25",
+     "score": [
+      2,
+      2
+     ]
+    },
+    "VAS-MIR": {
+     "round": 20,
+     "date": "2026-07-25",
+     "score": [
+      1,
+      1
+     ]
+    },
+    "BAH-COR": {
+     "round": 20,
+     "date": "2026-07-26",
+     "score": [
+      1,
+      1
+     ]
+    },
+    "CRU-BOT": {
+     "round": 20,
+     "date": "2026-07-26",
+     "score": [
+      0,
+      1
+     ]
+    },
+    "RBB-CFC": {
+     "round": 20,
+     "date": "2026-07-26",
+     "score": [
+      0,
+      0
+     ]
+    },
+    "FLA-SAO": {
+     "round": 20,
+     "date": "2026-07-26",
+     "score": [
+      1,
+      1
+     ]
+    },
+    "GRE-FLU": {
+     "round": 20,
+     "date": "2026-07-26",
+     "score": [
+      1,
+      1
+     ]
+    },
+    "PAL-CAM": {
+     "round": 20,
+     "date": "2026-07-26",
+     "score": [
+      1,
+      2
+     ]
+    },
+    "REM-VIT": {
+     "round": 20,
+     "date": "2026-07-26",
+     "score": [
+      2,
+      0
+     ]
+    },
+    "CHA-VAS": {
+     "round": 21,
+     "date": "2026-07-29",
+     "score": null
+    },
+    "INT-FLA": {
+     "round": 21,
+     "date": "2026-07-29",
+     "score": [
+      1,
+      1
+     ]
+    },
+    "MIR-REM": {
+     "round": 21,
+     "date": "2026-07-29",
+     "score": [
+      2,
+      1
+     ]
+    },
+    "FLU-BAH": {
+     "round": 21,
+     "date": "2026-07-29",
+     "score": [
+      0,
+      0
+     ]
+    },
+    "VIT-PAL": {
+     "round": 21,
+     "date": "2026-07-29",
+     "score": [
+      0,
+      4
+     ]
+    },
+    "COR-CAP": {
+     "round": 21,
+     "date": "2026-07-30",
+     "score": [
+      0,
+      0
+     ]
+    },
+    "CFC-CRU": {
+     "round": 21,
+     "date": "2026-07-30",
+     "score": [
+      0,
+      1
+     ]
+    },
+    "GRE-SAO": {
+     "round": 22,
+     "date": "2026-08-08",
+     "score": [
+      2,
+      1
+     ]
+    },
+    "REM-CAM": {
+     "round": 22,
+     "date": "2026-08-08",
+     "score": [
+      2,
+      2
+     ]
+    },
+    "CFC-CHA": {
+     "round": 22,
+     "date": "2026-08-08",
+     "score": [
+      2,
+      1
+     ]
+    },
+    "BOT-FLU": {
+     "round": 22,
+     "date": "2026-08-08",
+     "score": [
+      1,
+      1
+     ]
+    },
+    "CRU-MIR": {
+     "round": 22,
+     "date": "2026-08-09",
+     "score": [
+      3,
+      1
+     ]
+    },
+    "BAH-VAS": {
+     "round": 22,
+     "date": "2026-08-09",
+     "score": [
+      0,
+      0
+     ]
+    },
+    "PAL-INT": {
+     "round": 22,
+     "date": "2026-08-09",
+     "score": [
+      0,
+      0
+     ]
+    },
+    "RBB-COR": {
+     "round": 22,
+     "date": "2026-08-09",
+     "score": [
+      0,
+      2
+     ]
+    },
+    "SAN-CAP": {
+     "round": 22,
+     "date": "2026-08-09",
+     "score": [
+      0,
+      2
+     ]
+    },
+    "FLA-VIT": {
+     "round": 22,
+     "date": "2026-08-09",
+     "score": [
+      2,
+      0
+     ]
+    },
+    "FLU-PAL": {
+     "round": 23,
+     "date": "2026-08-15",
+     "score": [
+      3,
+      2
+     ]
+    },
+    "CAP-RBB": {
+     "round": 23,
+     "date": "2026-08-15",
+     "score": [
+      1,
+      1
+     ]
+    },
+    "SAO-CFC": {
+     "round": 23,
+     "date": "2026-08-15",
+     "score": [
+      1,
+      1
+     ]
+    },
+    "CHA-BAH": {
+     "round": 23,
+     "date": "2026-08-16",
+     "score": [
+      3,
+      3
+     ]
+    },
+    "CAM-GRE": {
+     "round": 23,
+     "date": "2026-08-16",
+     "score": [
+      3,
+      0
+     ]
+    },
+    "VAS-SAN": {
+     "round": 23,
+     "date": "2026-08-16",
+     "score": [
+      0,
+      3
+     ]
+    },
+    "MIR-FLA": {
+     "round": 23,
+     "date": "2026-08-16",
+     "score": [
+      1,
+      5
+     ]
+    },
+    "VIT-BOT": {
+     "round": 23,
+     "date": "2026-08-16",
+     "score": [
+      1,
+      0
+     ]
+    },
+    "COR-CRU": {
+     "round": 23,
+     "date": "2026-08-16",
+     "score": [
+      1,
+      2
+     ]
+    },
+    "INT-REM": {
+     "round": 23,
+     "date": "2026-08-17",
+     "score": [
+      1,
+      1
+     ]
+    },
+    "FLU-REM": {
+     "round": 24,
+     "date": "2026-08-22",
+     "score": [
+      2,
+      1
+     ]
+    },
+    "INT-CAM": {
+     "round": 24,
+     "date": "2026-08-22",
+     "score": [
+      0,
+      0
+     ]
+    },
+    "CRU-FLA": {
+     "round": 24,
+     "date": "2026-08-22",
+     "score": [
+      2,
+      1
+     ]
+    },
+    "RBB-GRE": {
+     "round": 24,
+     "date": "2026-08-23",
+     "score": [
+      1,
+      0
+     ]
+    },
+    "PAL-VAS": {
+     "round": 24,
+     "date": "2026-08-23",
+     "score": [
+      4,
+      1
+     ]
+    },
+    "VIT-BAH": {
+     "round": 24,
+     "date": "2026-08-23",
+     "score": [
+      0,
+      2
+     ]
+    },
+    "CHA-SAO": {
+     "round": 24,
+     "date": "2026-08-23",
+     "score": [
+      1,
+      0
+     ]
+    },
+    "SAN-MIR": {
+     "round": 24,
+     "date": "2026-08-23",
+     "score": [
+      1,
+      1
+     ]
+    },
+    "CFC-COR": {
+     "round": 24,
+     "date": "2026-08-23",
+     "score": [
+      2,
+      1
+     ]
+    },
+    "BOT-CAP": {
+     "round": 24,
+     "date": "2026-08-24",
+     "score": [
+      2,
+      3
+     ]
+    },
+    "CAM-VIT": {
+     "round": 25,
+     "date": "2026-08-29",
+     "score": [
+      2,
+      1
+     ]
+    },
+    "SAO-RBB": {
+     "round": 25,
+     "date": "2026-08-29",
+     "score": [
+      2,
+      1
+     ]
+    },
+    "VAS-CRU": {
+     "round": 25,
+     "date": "2026-08-29",
+     "score": [
+      3,
+      1
+     ]
+    },
+    "CAP-FLU": {
+     "round": 25,
+     "date": "2026-08-30",
+     "score": [
+      3,
+      3
+     ]
+    },
+    "COR-SAN": {
+     "round": 25,
+     "date": "2026-08-30",
+     "score": [
+      0,
+      1
+     ]
+    },
+    "FLA-BOT": {
+     "round": 25,
+     "date": "2026-08-30",
+     "score": [
+      3,
+      0
+     ]
+    },
+    "GRE-CHA": {
+     "round": 25,
+     "date": "2026-08-30",
+     "score": [
+      3,
+      1
+     ]
+    },
+    "MIR-PAL": {
+     "round": 25,
+     "date": "2026-08-30",
+     "score": [
+      1,
+      1
+     ]
+    },
+    "BAH-INT": {
+     "round": 25,
+     "date": "2026-08-30",
+     "score": [
+      3,
+      2
+     ]
+    },
+    "REM-CFC": {
+     "round": 25,
+     "date": "2026-08-31",
+     "score": [
+      2,
+      3
+     ]
+    },
+    "FLA-MIR": {
+     "round": 4,
+     "date": "2026-09-02",
+     "score": [
+      2,
+      0
+     ]
+    },
+    "RBB-BAH": {
+     "round": 26,
+     "date": "2026-09-05",
+     "score": [
+      2,
+      3
+     ]
+    },
+    "SAO-CAM": {
+     "round": 26,
+     "date": "2026-09-05",
+     "score": [
+      2,
+      0
+     ]
+    },
+    "FLU-VAS": {
+     "round": 26,
+     "date": "2026-09-05",
+     "score": [
+      1,
+      0
+     ]
+    },
+    "CFC-MIR": {
+     "round": 26,
+     "date": "2026-09-06",
+     "score": [
+      1,
+      2
+     ]
+    },
+    "CRU-CAP": {
+     "round": 26,
+     "date": "2026-09-06",
+     "score": [
+      3,
+      1
+     ]
+    },
+    "INT-SAN": {
+     "round": 26,
+     "date": "2026-09-06",
+     "score": [
+      2,
+      3
+     ]
+    },
+    "REM-FLA": {
+     "round": 26,
+     "date": "2026-09-06",
+     "score": [
+      0,
+      1
+     ]
+    },
+    "BOT-PAL": {
+     "round": 26,
+     "date": "2026-09-06",
+     "score": [
+      0,
+      0
+     ]
+    },
+    "COR-CHA": {
+     "round": 26,
+     "date": "2026-09-06",
+     "score": [
+      1,
+      2
+     ]
+    },
+    "VIT-GRE": {
+     "round": 26,
+     "date": "2026-09-07",
+     "score": [
+      1,
+      0
+     ]
+    },
+    "CFC-CAP": {
+     "round": 27,
+     "date": "2026-09-11",
+     "score": [
+      3,
+      3
+     ]
+    },
+    "CAM-FLU": {
+     "round": 27,
+     "date": "2026-09-12",
+     "score": [
+      3,
+      1
+     ]
+    },
+    "GRE-VAS": {
+     "round": 27,
+     "date": "2026-09-12",
+     "score": [
+      1,
+      2
+     ]
+    },
+    "CHA-INT": {
+     "round": 27,
+     "date": "2026-09-12",
+     "score": [
+      1,
+      2
+     ]
+    },
+    "PAL-SAO": {
+     "round": 27,
+     "date": "2026-09-12",
+     "score": [
+      2,
+      0
+     ]
+    },
+    "BOT-RBB": {
+     "round": 27,
+     "date": "2026-09-12",
+     "score": [
+      1,
+      1
+     ]
+    },
+    "SAN-CRU": {
+     "round": 27,
+     "date": "2026-09-12",
+     "score": [
+      2,
+      1
+     ]
+    },
+    "MIR-VIT": {
+     "round": 27,
+     "date": "2026-09-13",
+     "score": [
+      2,
+      2
+     ]
+    },
+    "FLA-COR": {
+     "round": 27,
+     "date": "2026-09-13",
+     "score": [
+      2,
+      1
+     ]
+    },
+    "BAH-REM": {
+     "round": 27,
+     "date": "2026-09-14",
+     "score": [
+      2,
+      1
+     ]
+    },
+    "BOT-GRE": {
+     "round": 21,
+     "date": "2026-09-16",
+     "score": [
+      3,
+      2
+     ]
+    },
+    "CAM-CHA": {
+     "round": 28,
+     "date": "2026-09-19",
+     "score": [
+      1,
+      1
+     ]
+    },
+    "MIR-BOT": {
+     "round": 28,
+     "date": "2026-09-19",
+     "score": [
+      2,
+      0
+     ]
+    },
+    "REM-SAN": {
+     "round": 28,
+     "date": "2026-09-19",
+     "score": [
+      1,
+      2
+     ]
+    },
+    "VAS-CFC": {
+     "round": 28,
+     "date": "2026-09-19",
+     "score": [
+      5,
+      0
+     ]
+    },
+    "SAO-INT": {
+     "round": 28,
+     "date": "2026-09-19",
+     "score": [
+      1,
+      0
+     ]
+    },
+    "GRE-PAL": {
+     "round": 28,
+     "date": "2026-09-20",
+     "score": [
+      0,
+      0
+     ]
+    },
+    "COR-FLU": {
+     "round": 28,
+     "date": "2026-09-20",
+     "score": [
+      1,
+      3
+     ]
+    },
+    "VIT-CRU": {
+     "round": 28,
+     "date": "2026-09-20",
+     "score": [
+      1,
+      3
+     ]
+    },
+    "FLA-RBB": {
+     "round": 28,
+     "date": "2026-09-20",
+     "score": [
+      2,
+      1
+     ]
+    },
+    "CAP-BAH": {
+     "round": 28,
+     "date": "2026-09-20",
+     "score": [
+      2,
+      1
+     ]
+    },
+    "SAO-SAN": {
+     "round": 21,
+     "date": "2026-10-02",
+     "score": null
+    },
+    "CAM-RBB": {
+     "round": 21,
+     "date": "2026-10-03",
+     "score": null
+    },
+    "RBB-MIR": {
+     "round": 29,
+     "date": "2026-10-07",
+     "score": null
+    },
+    "INT-COR": {
+     "round": 29,
+     "date": "2026-10-07",
+     "score": null
+    },
+    "REM-GRE": {
+     "round": 29,
+     "date": "2026-10-07",
+     "score": null
+    },
+    "VIT-CHA": {
+     "round": 29,
+     "date": "2026-10-07",
+     "score": null
+    },
+    "BOT-VAS": {
+     "round": 29,
+     "date": "2026-10-07",
+     "score": null
+    },
+    "CRU-SAO": {
+     "round": 29,
+     "date": "2026-10-07",
+     "score": null
+    },
+    "SAN-FLA": {
+     "round": 29,
+     "date": "2026-10-08",
+     "score": null
+    },
+    "CAP-CAM": {
+     "round": 29,
+     "date": "2026-10-08",
+     "score": null
+    },
+    "FLU-CFC": {
+     "round": 29,
+     "date": "2026-10-08",
+     "score": null
+    },
+    "PAL-BAH": {
+     "round": 29,
+     "date": "2026-10-08",
+     "score": null
+    },
+    "VAS-REM": {
+     "round": 30,
+     "date": "2026-10-10",
+     "score": null
+    },
+    "SAO-VIT": {
+     "round": 30,
+     "date": "2026-10-10",
+     "score": null
+    },
+    "CAM-SAN": {
+     "round": 30,
+     "date": "2026-10-11",
+     "score": null
+    },
+    "FLA-FLU": {
+     "round": 30,
+     "date": "2026-10-11",
+     "score": null
+    },
+    "GRE-INT": {
+     "round": 30,
+     "date": "2026-10-11",
+     "score": null
+    },
+    "PAL-COR": {
+     "round": 30,
+     "date": "2026-10-11",
+     "score": null
+    },
+    "BAH-MIR": {
+     "round": 30,
+     "date": "2026-10-11",
+     "score": null
+    },
+    "CFC-BOT": {
+     "round": 30,
+     "date": "2026-10-11",
+     "score": null
+    },
+    "CHA-CAP": {
+     "round": 30,
+     "date": "2026-10-12",
+     "score": null
+    },
+    "RBB-CRU": {
+     "round": 30,
+     "date": "2026-10-12",
+     "score": null
+    },
+    "CAP-PAL": {
+     "round": 31,
+     "date": "2026-10-17",
+     "score": null
+    },
+    "CAM-CFC": {
+     "round": 31,
+     "date": "2026-10-17",
+     "score": null
+    },
+    "BAH-FLA": {
+     "round": 31,
+     "date": "2026-10-17",
+     "score": null
+    },
+    "BOT-CHA": {
+     "round": 31,
+     "date": "2026-10-17",
+     "score": null
+    },
+    "COR-VIT": {
+     "round": 31,
+     "date": "2026-10-17",
+     "score": null
+    },
+    "FLU-SAN": {
+     "round": 31,
+     "date": "2026-10-17",
+     "score": null
+    },
+    "GRE-CRU": {
+     "round": 31,
+     "date": "2026-10-17",
+     "score": null
+    },
+    "MIR-INT": {
+     "round": 31,
+     "date": "2026-10-17",
+     "score": null
+    },
+    "REM-RBB": {
+     "round": 31,
+     "date": "2026-10-17",
+     "score": null
+    },
+    "SAO-VAS": {
+     "round": 31,
+     "date": "2026-10-17",
+     "score": null
+    },
+    "CHA-FLU": {
+     "round": 32,
+     "date": "2026-10-24",
+     "score": null
+    },
+    "CFC-GRE": {
+     "round": 32,
+     "date": "2026-10-24",
+     "score": null
+    },
+    "CRU-REM": {
+     "round": 32,
+     "date": "2026-10-24",
+     "score": null
+    },
+    "FLA-CAM": {
+     "round": 32,
+     "date": "2026-10-24",
+     "score": null
+    },
+    "INT-BOT": {
+     "round": 32,
+     "date": "2026-10-24",
+     "score": null
+    },
+    "MIR-SAO": {
+     "round": 32,
+     "date": "2026-10-24",
+     "score": null
+    },
+    "PAL-RBB": {
+     "round": 32,
+     "date": "2026-10-24",
+     "score": null
+    },
+    "SAN-BAH": {
+     "round": 32,
+     "date": "2026-10-24",
+     "score": null
+    },
+    "VAS-COR": {
+     "round": 32,
+     "date": "2026-10-24",
+     "score": null
+    },
+    "VIT-CAP": {
+     "round": 32,
+     "date": "2026-10-24",
+     "score": null
+    },
+    "CAM-CRU": {
+     "round": 33,
+     "date": "2026-10-28",
+     "score": null
+    },
+    "BAH-SAO": {
+     "round": 33,
+     "date": "2026-10-28",
+     "score": null
+    },
+    "RBB-CHA": {
+     "round": 33,
+     "date": "2026-10-28",
+     "score": null
+    },
+    "COR-MIR": {
+     "round": 33,
+     "date": "2026-10-28",
+     "score": null
+    },
+    "CFC-VIT": {
+     "round": 33,
+     "date": "2026-10-28",
+     "score": null
+    },
+    "FLU-INT": {
+     "round": 33,
+     "date": "2026-10-28",
+     "score": null
+    },
+    "GRE-CAP": {
+     "round": 33,
+     "date": "2026-10-28",
+     "score": null
+    },
+    "REM-BOT": {
+     "round": 33,
+     "date": "2026-10-28",
+     "score": null
+    },
+    "SAN-PAL": {
+     "round": 33,
+     "date": "2026-10-28",
+     "score": null
+    },
+    "VAS-FLA": {
+     "round": 33,
+     "date": "2026-10-28",
+     "score": null
+    },
+    "CAP-VAS": {
+     "round": 34,
+     "date": "2026-11-04",
+     "score": null
+    },
+    "BOT-CAM": {
+     "round": 34,
+     "date": "2026-11-04",
+     "score": null
+    },
+    "RBB-SAN": {
+     "round": 34,
+     "date": "2026-11-04",
+     "score": null
+    },
+    "CHA-MIR": {
+     "round": 34,
+     "date": "2026-11-04",
+     "score": null
+    },
+    "CRU-BAH": {
+     "round": 34,
+     "date": "2026-11-04",
+     "score": null
+    },
+    "FLA-GRE": {
+     "round": 34,
+     "date": "2026-11-04",
+     "score": null
+    },
+    "INT-CFC": {
+     "round": 34,
+     "date": "2026-11-04",
+     "score": null
+    },
+    "PAL-REM": {
+     "round": 34,
+     "date": "2026-11-04",
+     "score": null
+    },
+    "SAO-COR": {
+     "round": 34,
+     "date": "2026-11-04",
+     "score": null
+    },
+    "VIT-FLU": {
+     "round": 34,
+     "date": "2026-11-04",
+     "score": null
+    },
+    "COR-BOT": {
+     "round": 35,
+     "date": "2026-11-18",
+     "score": null
+    },
+    "CFC-SAN": {
+     "round": 35,
+     "date": "2026-11-18",
+     "score": null
+    },
+    "CRU-PAL": {
+     "round": 35,
+     "date": "2026-11-18",
+     "score": null
+    },
+    "FLA-CAP": {
+     "round": 35,
+     "date": "2026-11-18",
+     "score": null
+    },
+    "GRE-BAH": {
+     "round": 35,
+     "date": "2026-11-18",
+     "score": null
+    },
+    "MIR-CAM": {
+     "round": 35,
+     "date": "2026-11-18",
+     "score": null
+    },
+    "REM-CHA": {
+     "round": 35,
+     "date": "2026-11-18",
+     "score": null
+    },
+    "SAO-FLU": {
+     "round": 35,
+     "date": "2026-11-18",
+     "score": null
+    },
+    "VAS-INT": {
+     "round": 35,
+     "date": "2026-11-18",
+     "score": null
+    },
+    "VIT-RBB": {
+     "round": 35,
+     "date": "2026-11-18",
+     "score": null
+    },
+    "CAP-REM": {
+     "round": 36,
+     "date": "2026-11-21",
+     "score": null
+    },
+    "CAM-COR": {
+     "round": 36,
+     "date": "2026-11-21",
+     "score": null
+    },
+    "BAH-CFC": {
+     "round": 36,
+     "date": "2026-11-21",
+     "score": null
+    },
+    "BOT-SAO": {
+     "round": 36,
+     "date": "2026-11-21",
+     "score": null
+    },
+    "RBB-VAS": {
+     "round": 36,
+     "date": "2026-11-21",
+     "score": null
+    },
+    "CHA-CRU": {
+     "round": 36,
+     "date": "2026-11-21",
+     "score": null
+    },
+    "FLU-MIR": {
+     "round": 36,
+     "date": "2026-11-21",
+     "score": null
+    },
+    "INT-VIT": {
+     "round": 36,
+     "date": "2026-11-21",
+     "score": null
+    },
+    "PAL-FLA": {
+     "round": 36,
+     "date": "2026-11-21",
+     "score": null
+    },
+    "SAN-GRE": {
+     "round": 36,
+     "date": "2026-11-21",
+     "score": null
+    },
+    "CAM-VAS": {
+     "round": 37,
+     "date": "2026-11-28",
+     "score": null
+    },
+    "BOT-BAH": {
+     "round": 37,
+     "date": "2026-11-28",
+     "score": null
+    },
+    "CHA-PAL": {
+     "round": 37,
+     "date": "2026-11-28",
+     "score": null
+    },
+    "COR-GRE": {
+     "round": 37,
+     "date": "2026-11-28",
+     "score": null
+    },
+    "CFC-FLA": {
+     "round": 37,
+     "date": "2026-11-28",
+     "score": null
+    },
+    "FLU-CRU": {
+     "round": 37,
+     "date": "2026-11-28",
+     "score": null
+    },
+    "INT-RBB": {
+     "round": 37,
+     "date": "2026-11-28",
+     "score": null
+    },
+    "MIR-CAP": {
+     "round": 37,
+     "date": "2026-11-28",
+     "score": null
+    },
+    "SAO-REM": {
+     "round": 37,
+     "date": "2026-11-28",
+     "score": null
+    },
+    "VIT-SAN": {
+     "round": 37,
+     "date": "2026-11-28",
+     "score": null
+    },
+    "CAP-SAO": {
+     "round": 38,
+     "date": "2026-12-02",
+     "score": null
+    },
+    "BAH-CAM": {
+     "round": 38,
+     "date": "2026-12-02",
+     "score": null
+    },
+    "RBB-FLU": {
+     "round": 38,
+     "date": "2026-12-02",
+     "score": null
+    },
+    "CRU-INT": {
+     "round": 38,
+     "date": "2026-12-02",
+     "score": null
+    },
+    "FLA-CHA": {
+     "round": 38,
+     "date": "2026-12-02",
+     "score": null
+    },
+    "GRE-MIR": {
+     "round": 38,
+     "date": "2026-12-02",
+     "score": null
+    },
+    "PAL-CFC": {
+     "round": 38,
+     "date": "2026-12-02",
+     "score": null
+    },
+    "REM-COR": {
+     "round": 38,
+     "date": "2026-12-02",
+     "score": null
+    },
+    "SAN-BOT": {
+     "round": 38,
+     "date": "2026-12-02",
+     "score": null
+    },
+    "VAS-VIT": {
+     "round": 38,
+     "date": "2026-12-02",
+     "score": null
+    }
+   }
+  },
+  "wikipedia": {
+   "url": "https://en.wikipedia.org/wiki/2026_Campeonato_Brasileiro_S%C3%A9rie_A",
+   "checked": "2026-11-28T06:34:18+00:00",
+   "state": "consultada",
+   "records": {
+    "CAP-CAM": [
+     2,
+     2
+    ],
+    "CAP-BAH": [
+     2,
+     1
+    ],
+    "CAP-BOT": [
+     4,
+     1
+    ],
+    "CAP-CHA": [
+     2,
+     0
+    ],
+    "CAP-COR": [
+     0,
+     1
+    ],
+    "CAP-CFC": [
+     2,
+     0
+    ],
+    "CAP-CRU": [
+     2,
+     1
+    ],
+    "CAP-FLA": [
+     1,
+     1
+    ],
+    "CAP-FLU": [
+     3,
+     3
+    ],
+    "CAP-GRE": [
+     0,
+     0
+    ],
+    "CAP-INT": [
+     2,
+     0
+    ],
+    "CAP-MIR": [
+     1,
+     0
+    ],
+    "CAP-PAL": [
+     0,
+     2
+    ],
+    "CAP-RBB": [
+     1,
+     1
+    ],
+    "CAP-REM": [
+     4,
+     2
+    ],
+    "CAP-SAN": [
+     2,
+     1
+    ],
+    "CAP-SAO": null,
+    "CAP-VAS": [
+     1,
+     3
+    ],
+    "CAP-VIT": [
+     3,
+     1
+    ],
+    "CAM-CAP": [
+     2,
+     1
+    ],
+    "CAM-BAH": [
+     1,
+     1
+    ],
+    "CAM-BOT": [
+     1,
+     1
+    ],
+    "CAM-CHA": [
+     1,
+     1
+    ],
+    "CAM-COR": [
+     1,
+     1
+    ],
+    "CAM-CFC": [
+     1,
+     0
+    ],
+    "CAM-CRU": [
+     0,
+     1
+    ],
+    "CAM-FLA": [
+     0,
+     4
+    ],
+    "CAM-FLU": [
+     3,
+     1
+    ],
+    "CAM-GRE": [
+     3,
+     0
+    ],
+    "CAM-INT": [
+     1,
+     0
+    ],
+    "CAM-MIR": [
+     3,
+     1
+    ],
+    "CAM-PAL": [
+     2,
+     2
+    ],
+    "CAM-RBB": [
+     1,
+     0
+    ],
+    "CAM-REM": [
+     3,
+     3
+    ],
+    "CAM-SAN": [
+     2,
+     1
+    ],
+    "CAM-SAO": [
+     1,
+     0
+    ],
+    "CAM-VAS": null,
+    "CAM-VIT": [
+     2,
+     1
+    ],
+    "BAH-CAP": [
+     3,
+     0
+    ],
+    "BAH-CAM": null,
+    "BAH-BOT": [
+     2,
+     1
+    ],
+    "BAH-CHA": [
+     2,
+     0
+    ],
+    "BAH-COR": [
+     1,
+     1
+    ],
+    "BAH-CFC": [
+     0,
+     1
+    ],
+    "BAH-CRU": [
+     1,
+     2
+    ],
+    "BAH-FLA": [
+     0,
+     3
+    ],
+    "BAH-FLU": [
+     1,
+     1
+    ],
+    "BAH-GRE": [
+     1,
+     1
+    ],
+    "BAH-INT": [
+     3,
+     2
+    ],
+    "BAH-MIR": [
+     1,
+     0
+    ],
+    "BAH-PAL": [
+     1,
+     2
+    ],
+    "BAH-RBB": [
+     2,
+     0
+    ],
+    "BAH-REM": [
+     2,
+     1
+    ],
+    "BAH-SAN": [
+     2,
+     2
+    ],
+    "BAH-SAO": [
+     3,
+     2
+    ],
+    "BAH-VAS": [
+     0,
+     0
+    ],
+    "BAH-VIT": [
+     1,
+     1
+    ],
+    "BOT-CAP": [
+     2,
+     3
+    ],
+    "BOT-CAM": [
+     1,
+     0
+    ],
+    "BOT-BAH": null,
+    "BOT-CHA": [
+     1,
+     0
+    ],
+    "BOT-COR": [
+     3,
+     1
+    ],
+    "BOT-CFC": [
+     2,
+     2
+    ],
+    "BOT-CRU": [
+     4,
+     0
+    ],
+    "BOT-FLA": [
+     0,
+     3
+    ],
+    "BOT-FLU": [
+     1,
+     1
+    ],
+    "BOT-GRE": [
+     3,
+     2
+    ],
+    "BOT-INT": [
+     2,
+     2
+    ],
+    "BOT-MIR": [
+     3,
+     2
+    ],
+    "BOT-PAL": [
+     0,
+     0
+    ],
+    "BOT-RBB": [
+     1,
+     1
+    ],
+    "BOT-REM": [
+     1,
+     2
+    ],
+    "BOT-SAN": [
+     2,
+     1
+    ],
+    "BOT-SAO": [
+     1,
+     1
+    ],
+    "BOT-VAS": [
+     1,
+     2
+    ],
+    "BOT-VIT": [
+     0,
+     0
+    ],
+    "CHA-CAP": [
+     1,
+     4
+    ],
+    "CHA-CAM": [
+     0,
+     4
+    ],
+    "CHA-BAH": [
+     3,
+     3
+    ],
+    "CHA-BOT": [
+     1,
+     4
+    ],
+    "CHA-COR": [
+     0,
+     0
+    ],
+    "CHA-CFC": [
+     3,
+     3
+    ],
+    "CHA-CRU": [
+     1,
+     2
+    ],
+    "CHA-FLA": [
+     0,
+     4
+    ],
+    "CHA-FLU": [
+     2,
+     1
+    ],
+    "CHA-GRE": [
+     1,
+     1
+    ],
+    "CHA-INT": [
+     1,
+     2
+    ],
+    "CHA-MIR": [
+     1,
+     2
+    ],
+    "CHA-PAL": [
+     3,
+     0
+    ],
+    "CHA-RBB": [
+     1,
+     2
+    ],
+    "CHA-REM": [
+     2,
+     3
+    ],
+    "CHA-SAN": [
+     4,
+     2
+    ],
+    "CHA-SAO": [
+     1,
+     0
+    ],
+    "CHA-VAS": [
+     0,
+     2
+    ],
+    "CHA-VIT": [
+     1,
+     1
+    ],
+    "COR-CAP": [
+     0,
+     0
+    ],
+    "COR-CAM": [
+     1,
+     0
+    ],
+    "COR-BAH": [
+     1,
+     2
+    ],
+    "COR-BOT": [
+     4,
+     0
+    ],
+    "COR-CHA": [
+     1,
+     2
+    ],
+    "COR-CFC": [
+     0,
+     2
+    ],
+    "COR-CRU": [
+     1,
+     2
+    ],
+    "COR-FLA": [
+     1,
+     1
+    ],
+    "COR-FLU": [
+     1,
+     3
+    ],
+    "COR-GRE": null,
+    "COR-INT": [
+     0,
+     1
+    ],
+    "COR-MIR": [
+     2,
+     0
+    ],
+    "COR-PAL": [
+     0,
+     0
+    ],
+    "COR-RBB": [
+     2,
+     0
+    ],
+    "COR-REM": [
+     3,
+     0
+    ],
+    "COR-SAN": [
+     0,
+     1
+    ],
+    "COR-SAO": [
+     3,
+     2
+    ],
+    "COR-VAS": [
+     1,
+     0
+    ],
+    "COR-VIT": [
+     1,
+     1
+    ],
+    "CFC-CAP": [
+     3,
+     3
+    ],
+    "CFC-CAM": [
+     2,
+     0
+    ],
+    "CFC-BAH": [
+     3,
+     2
+    ],
+    "CFC-BOT": [
+     1,
+     1
+    ],
+    "CFC-CHA": [
+     2,
+     1
+    ],
+    "CFC-COR": [
+     2,
+     1
+    ],
+    "CFC-CRU": [
+     0,
+     1
+    ],
+    "CFC-FLA": null,
+    "CFC-FLU": [
+     1,
+     1
+    ],
+    "CFC-GRE": [
+     0,
+     1
+    ],
+    "CFC-INT": [
+     2,
+     2
+    ],
+    "CFC-MIR": [
+     1,
+     2
+    ],
+    "CFC-PAL": [
+     1,
+     3
+    ],
+    "CFC-RBB": [
+     0,
+     1
+    ],
+    "CFC-REM": [
+     1,
+     0
+    ],
+    "CFC-SAN": [
+     0,
+     1
+    ],
+    "CFC-SAO": [
+     0,
+     1
+    ],
+    "CFC-VAS": [
+     1,
+     1
+    ],
+    "CFC-VIT": [
+     2,
+     0
+    ],
+    "CRU-CAP": [
+     3,
+     1
+    ],
+    "CRU-CAM": [
+     1,
+     3
+    ],
+    "CRU-BAH": [
+     3,
+     2
+    ],
+    "CRU-BOT": [
+     0,
+     1
+    ],
+    "CRU-CHA": [
+     2,
+     1
+    ],
+    "CRU-COR": [
+     1,
+     1
+    ],
+    "CRU-CFC": [
+     1,
+     2
+    ],
+    "CRU-FLA": [
+     2,
+     1
+    ],
+    "CRU-FLU": [
+     1,
+     1
+    ],
+    "CRU-GRE": [
+     2,
+     0
+    ],
+    "CRU-INT": null,
+    "CRU-MIR": [
+     3,
+     1
+    ],
+    "CRU-PAL": [
+     2,
+     1
+    ],
+    "CRU-RBB": [
+     2,
+     1
+    ],
+    "CRU-REM": [
+     1,
+     0
+    ],
+    "CRU-SAN": [
+     0,
+     0
+    ],
+    "CRU-SAO": [
+     2,
+     0
+    ],
+    "CRU-VAS": [
+     3,
+     3
+    ],
+    "CRU-VIT": [
+     3,
+     0
+    ],
+    "FLA-CAP": [
+     2,
+     1
+    ],
+    "FLA-CAM": [
+     3,
+     2
+    ],
+    "FLA-BAH": [
+     2,
+     0
+    ],
+    "FLA-BOT": [
+     3,
+     0
+    ],
+    "FLA-CHA": null,
+    "FLA-COR": [
+     2,
+     1
+    ],
+    "FLA-CFC": [
+     3,
+     0
+    ],
+    "FLA-CRU": [
+     2,
+     0
+    ],
+    "FLA-FLU": [
+     1,
+     0
+    ],
+    "FLA-GRE": [
+     3,
+     1
+    ],
+    "FLA-INT": [
+     1,
+     1
+    ],
+    "FLA-MIR": [
+     2,
+     0
+    ],
+    "FLA-PAL": [
+     0,
+     3
+    ],
+    "FLA-RBB": [
+     2,
+     1
+    ],
+    "FLA-REM": [
+     3,
+     0
+    ],
+    "FLA-SAN": [
+     3,
+     1
+    ],
+    "FLA-SAO": [
+     1,
+     1
+    ],
+    "FLA-VAS": [
+     2,
+     2
+    ],
+    "FLA-VIT": [
+     2,
+     0
+    ],
+    "FLU-CAP": [
+     3,
+     2
+    ],
+    "FLU-CAM": [
+     1,
+     0
+    ],
+    "FLU-BAH": [
+     0,
+     0
+    ],
+    "FLU-BOT": [
+     1,
+     0
+    ],
+    "FLU-CHA": [
+     2,
+     1
+    ],
+    "FLU-COR": [
+     3,
+     1
+    ],
+    "FLU-CFC": [
+     4,
+     0
+    ],
+    "FLU-CRU": [
+     0,
+     1
+    ],
+    "FLU-FLA": [
+     1,
+     2
+    ],
+    "FLU-GRE": [
+     2,
+     1
+    ],
+    "FLU-INT": [
+     2,
+     1
+    ],
+    "FLU-MIR": [
+     1,
+     0
+    ],
+    "FLU-PAL": [
+     3,
+     2
+    ],
+    "FLU-RBB": [
+     1,
+     1
+    ],
+    "FLU-REM": [
+     2,
+     1
+    ],
+    "FLU-SAN": [
+     1,
+     2
+    ],
+    "FLU-SAO": [
+     2,
+     1
+    ],
+    "FLU-VAS": [
+     1,
+     0
+    ],
+    "FLU-VIT": [
+     2,
+     2
+    ],
+    "GRE-CAP": [
+     2,
+     0
+    ],
+    "GRE-CAM": [
+     2,
+     1
+    ],
+    "GRE-BAH": [
+     0,
+     0
+    ],
+    "GRE-BOT": [
+     5,
+     3
+    ],
+    "GRE-CHA": [
+     3,
+     1
+    ],
+    "GRE-COR": [
+     1,
+     3
+    ],
+    "GRE-CFC": [
+     1,
+     0
+    ],
+    "GRE-CRU": [
+     2,
+     4
+    ],
+    "GRE-FLA": [
+     0,
+     1
+    ],
+    "GRE-FLU": [
+     1,
+     1
+    ],
+    "GRE-INT": [
+     1,
+     1
+    ],
+    "GRE-MIR": null,
+    "GRE-PAL": [
+     0,
+     0
+    ],
+    "GRE-RBB": [
+     1,
+     1
+    ],
+    "GRE-REM": [
+     0,
+     0
+    ],
+    "GRE-SAN": [
+     3,
+     2
+    ],
+    "GRE-SAO": [
+     2,
+     1
+    ],
+    "GRE-VAS": [
+     1,
+     2
+    ],
+    "GRE-VIT": [
+     2,
+     0
+    ],
+    "INT-CAP": [
+     0,
+     1
+    ],
+    "INT-CAM": [
+     0,
+     0
+    ],
+    "INT-BAH": [
+     0,
+     1
+    ],
+    "INT-BOT": [
+     3,
+     0
+    ],
+    "INT-CHA": [
+     2,
+     0
+    ],
+    "INT-COR": [
+     2,
+     1
+    ],
+    "INT-CFC": [
+     1,
+     0
+    ],
+    "INT-CRU": [
+     1,
+     2
+    ],
+    "INT-FLA": [
+     1,
+     1
+    ],
+    "INT-FLU": [
+     2,
+     0
+    ],
+    "INT-GRE": [
+     0,
+     0
+    ],
+    "INT-MIR": [
+     1,
+     2
+    ],
+    "INT-PAL": [
+     1,
+     3
+    ],
+    "INT-RBB": null,
+    "INT-REM": [
+     1,
+     1
+    ],
+    "INT-SAN": [
+     2,
+     3
+    ],
+    "INT-SAO": [
+     1,
+     1
+    ],
+    "INT-VAS": [
+     4,
+     1
+    ],
+    "INT-VIT": [
+     2,
+     5
+    ],
+    "MIR-CAP": null,
+    "MIR-CAM": [
+     0,
+     0
+    ],
+    "MIR-BAH": [
+     1,
+     2
+    ],
+    "MIR-BOT": [
+     2,
+     0
+    ],
+    "MIR-CHA": [
+     1,
+     1
+    ],
+    "MIR-COR": [
+     2,
+     1
+    ],
+    "MIR-CFC": [
+     0,
+     1
+    ],
+    "MIR-CRU": [
+     2,
+     2
+    ],
+    "MIR-FLA": [
+     1,
+     5
+    ],
+    "MIR-FLU": [
+     1,
+     0
+    ],
+    "MIR-GRE": [
+     2,
+     1
+    ],
+    "MIR-INT": [
+     2,
+     0
+    ],
+    "MIR-PAL": [
+     1,
+     1
+    ],
+    "MIR-RBB": [
+     0,
+     1
+    ],
+    "MIR-REM": [
+     2,
+     1
+    ],
+    "MIR-SAN": [
+     2,
+     2
+    ],
+    "MIR-SAO": [
+     1,
+     1
+    ],
+    "MIR-VAS": [
+     2,
+     1
+    ],
+    "MIR-VIT": [
+     2,
+     2
+    ],
+    "PAL-CAP": [
+     1,
+     0
+    ],
+    "PAL-CAM": [
+     1,
+     2
+    ],
+    "PAL-BAH": [
+     1,
+     0
+    ],
+    "PAL-BOT": [
+     2,
+     1
+    ],
+    "PAL-CHA": [
+     1,
+     0
+    ],
+    "PAL-COR": [
+     4,
+     1
+    ],
+    "PAL-CFC": null,
+    "PAL-CRU": [
+     1,
+     1
+    ],
+    "PAL-FLA": [
+     1,
+     1
+    ],
+    "PAL-FLU": [
+     2,
+     1
+    ],
+    "PAL-GRE": [
+     2,
+     1
+    ],
+    "PAL-INT": [
+     0,
+     0
+    ],
+    "PAL-MIR": [
+     1,
+     0
+    ],
+    "PAL-RBB": [
+     2,
+     0
+    ],
+    "PAL-REM": [
+     6,
+     1
+    ],
+    "PAL-SAN": [
+     1,
+     1
+    ],
+    "PAL-SAO": [
+     2,
+     0
+    ],
+    "PAL-VAS": [
+     4,
+     1
+    ],
+    "PAL-VIT": [
+     5,
+     1
+    ],
+    "RBB-CAP": [
+     1,
+     1
+    ],
+    "RBB-CAM": [
+     1,
+     0
+    ],
+    "RBB-BAH": [
+     2,
+     3
+    ],
+    "RBB-BOT": [
+     1,
+     2
+    ],
+    "RBB-CHA": [
+     3,
+     0
+    ],
+    "RBB-COR": [
+     0,
+     2
+    ],
+    "RBB-CFC": [
+     0,
+     0
+    ],
+    "RBB-CRU": [
+     4,
+     2
+    ],
+    "RBB-FLA": [
+     3,
+     0
+    ],
+    "RBB-FLU": null,
+    "RBB-GRE": [
+     1,
+     0
+    ],
+    "RBB-INT": [
+     3,
+     1
+    ],
+    "RBB-MIR": [
+     1,
+     1
+    ],
+    "RBB-PAL": [
+     0,
+     1
+    ],
+    "RBB-REM": [
+     4,
+     2
+    ],
+    "RBB-SAN": [
+     2,
+     1
+    ],
+    "RBB-SAO": [
+     1,
+     2
+    ],
+    "RBB-VAS": [
+     1,
+     0
+    ],
+    "RBB-VIT": [
+     2,
+     0
+    ],
+    "REM-CAP": [
+     1,
+     2
+    ],
+    "REM-CAM": [
+     2,
+     2
+    ],
+    "REM-BAH": [
+     4,
+     1
+    ],
+    "REM-BOT": [
+     2,
+     1
+    ],
+    "REM-CHA": [
+     2,
+     0
+    ],
+    "REM-COR": null,
+    "REM-CFC": [
+     2,
+     3
+    ],
+    "REM-CRU": [
+     0,
+     1
+    ],
+    "REM-FLA": [
+     0,
+     1
+    ],
+    "REM-FLU": [
+     0,
+     2
+    ],
+    "REM-GRE": [
+     1,
+     1
+    ],
+    "REM-INT": [
+     1,
+     1
+    ],
+    "REM-MIR": [
+     2,
+     2
+    ],
+    "REM-PAL": [
+     1,
+     1
+    ],
+    "REM-RBB": [
+     1,
+     1
+    ],
+    "REM-SAN": [
+     1,
+     2
+    ],
+    "REM-SAO": [
+     1,
+     0
+    ],
+    "REM-VAS": [
+     1,
+     1
+    ],
+    "REM-VIT": [
+     2,
+     0
+    ],
+    "SAN-CAP": [
+     0,
+     2
+    ],
+    "SAN-CAM": [
+     1,
+     0
+    ],
+    "SAN-BAH": [
+     1,
+     1
+    ],
+    "SAN-BOT": null,
+    "SAN-CHA": [
+     2,
+     2
+    ],
+    "SAN-COR": [
+     1,
+     1
+    ],
+    "SAN-CFC": [
+     0,
+     3
+    ],
+    "SAN-CRU": [
+     2,
+     1
+    ],
+    "SAN-FLA": [
+     2,
+     2
+    ],
+    "SAN-FLU": [
+     2,
+     3
+    ],
+    "SAN-GRE": [
+     0,
+     2
+    ],
+    "SAN-INT": [
+     1,
+     2
+    ],
+    "SAN-MIR": [
+     1,
+     1
+    ],
+    "SAN-PAL": [
+     0,
+     0
+    ],
+    "SAN-RBB": [
+     2,
+     0
+    ],
+    "SAN-REM": [
+     2,
+     0
+    ],
+    "SAN-SAO": [
+     1,
+     1
+    ],
+    "SAN-VAS": [
+     2,
+     1
+    ],
+    "SAN-VIT": [
+     3,
+     1
+    ],
+    "SAO-CAP": [
+     1,
+     2
+    ],
+    "SAO-CAM": [
+     2,
+     0
+    ],
+    "SAO-BAH": [
+     2,
+     2
+    ],
+    "SAO-BOT": [
+     1,
+     1
+    ],
+    "SAO-CHA": [
+     2,
+     0
+    ],
+    "SAO-COR": [
+     0,
+     0
+    ],
+    "SAO-CFC": [
+     1,
+     1
+    ],
+    "SAO-CRU": [
+     4,
+     1
+    ],
+    "SAO-FLA": [
+     2,
+     1
+    ],
+    "SAO-FLU": [
+     0,
+     1
+    ],
+    "SAO-GRE": [
+     2,
+     0
+    ],
+    "SAO-INT": [
+     1,
+     0
+    ],
+    "SAO-MIR": [
+     1,
+     0
+    ],
+    "SAO-PAL": [
+     0,
+     1
+    ],
+    "SAO-RBB": [
+     2,
+     1
+    ],
+    "SAO-REM": [
+     3,
+     1
+    ],
+    "SAO-SAN": [
+     1,
+     2
+    ],
+    "SAO-VAS": [
+     1,
+     0
+    ],
+    "SAO-VIT": [
+     2,
+     1
+    ],
+    "VAS-CAP": [
+     1,
+     0
+    ],
+    "VAS-CAM": [
+     0,
+     1
+    ],
+    "VAS-BAH": [
+     0,
+     1
+    ],
+    "VAS-BOT": [
+     1,
+     2
+    ],
+    "VAS-CHA": [
+     1,
+     1
+    ],
+    "VAS-COR": [
+     3,
+     2
+    ],
+    "VAS-CFC": [
+     5,
+     0
+    ],
+    "VAS-CRU": [
+     3,
+     1
+    ],
+    "VAS-FLA": [
+     1,
+     4
+    ],
+    "VAS-FLU": [
+     3,
+     2
+    ],
+    "VAS-GRE": [
+     2,
+     1
+    ],
+    "VAS-INT": [
+     2,
+     1
+    ],
+    "VAS-MIR": [
+     1,
+     1
+    ],
+    "VAS-PAL": [
+     2,
+     1
+    ],
+    "VAS-RBB": [
+     0,
+     3
+    ],
+    "VAS-REM": [
+     0,
+     0
+    ],
+    "VAS-SAN": [
+     0,
+     3
+    ],
+    "VAS-SAO": [
+     2,
+     1
+    ],
+    "VAS-VIT": null,
+    "VIT-CAP": [
+     1,
+     1
+    ],
+    "VIT-CAM": [
+     2,
+     0
+    ],
+    "VIT-BAH": [
+     0,
+     2
+    ],
+    "VIT-BOT": [
+     1,
+     0
+    ],
+    "VIT-CHA": [
+     4,
+     0
+    ],
+    "VIT-COR": [
+     0,
+     0
+    ],
+    "VIT-CFC": [
+     4,
+     1
+    ],
+    "VIT-CRU": [
+     1,
+     3
+    ],
+    "VIT-FLA": [
+     1,
+     2
+    ],
+    "VIT-FLU": [
+     0,
+     3
+    ],
+    "VIT-GRE": [
+     1,
+     0
+    ],
+    "VIT-INT": [
+     2,
+     0
+    ],
+    "VIT-MIR": [
+     1,
+     0
+    ],
+    "VIT-PAL": [
+     0,
+     4
+    ],
+    "VIT-RBB": [
+     2,
+     1
+    ],
+    "VIT-REM": [
+     2,
+     0
+    ],
+    "VIT-SAN": null,
+    "VIT-SAO": [
+     2,
+     0
+    ],
+    "VIT-VAS": [
+     1,
+     0
+    ]
+   }
+  }
+ }
+}

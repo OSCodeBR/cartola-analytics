@@ -7,6 +7,8 @@ on:
     branches: ["main"]
 
   # Allows you to run this workflow manually from the Actions tab
+  schedule:
+    - cron: '20 8,20 * * *'
   workflow_dispatch:
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
@@ -103,6 +105,8 @@ jobs:
           test -f _site/assets/css/design-system.css
       - name: Verificar pacote de release
         run: node tests/release.cjs
+      - name: Atualizar dados abertos e gerar página da rodada
+        run: python3 tools/open-season.py _site/rodada
       - name: Guardar relatório de qualidade
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
