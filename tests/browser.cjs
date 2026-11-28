@@ -332,7 +332,14 @@ async function main(){
   const downloadPromise=page.waitForEvent('download');await page.locator('#backupExport').click();const backup=await downloadPromise;const backupPath=await backup.path();const saved=JSON.parse(fs.readFileSync(backupPath,'utf8'));assert.equal(saved.format,'cartola-backup-v1');assert.match(saved.records.historico.sha256,/^[a-f0-9]{64}$/);
   const corrupted=structuredClone(saved);corrupted.records.historico.data[0].pontos+=1;await upload(page,'backupFile',corrupted);await textHas(page,'backupStatus','SHA-256 divergente');
   assert.equal(await page.evaluate(()=>H[0].pontos),fixture.history[0].pontos);
-  console.log('PASS: SHA-256, exportação, rejeição de backup adulterado e concorrência entre abas');
+  // Modify a persisted envelope directly to simulate accidental corruption (not a permitted app write).
+  await page.evaluate(async()=>{const db=await dbOpen();await new Promise((resolve,reject)=>{const tx=db.transaction('bases','readwrite'),store=tx.objectStore('bases'),r=store.get('historico');r.onsuccess=()=>{const corrupt=r.result;corrupt.data[0].pontos+=1;store.put(corrupt,'historico')};tx.oncomplete=resolve;tx.onerror=reject})});
+  await page.reload();await textHas(page,'integrityState','SHA-256 divergente');await textHas(page,'feedState','Nenhuma fonte autorizada configurada');
+  assert.equal(await page.locator('#hist').textContent(),'0');
+  const blocked=page.waitForEvent('dialog').then(async d=>{assert.match(d.message(),/integridade indisponível/);await d.accept()});await upload(page,'file',fixture.history);await blocked;
+  const recover=page.waitForEvent('dialog').then(d=>d.accept());await upload(page,'backupFile',saved);await recover;await textHas(page,'backupStatus','Backup importado e verificado');
+  assert.equal(await page.evaluate(()=>H[0].pontos),fixture.history[0].pontos);await textHas(page,'integrityState','SHA-256 verificado');
+  console.log('PASS: SHA-256, exportação, rejeição de adulteração, recuperação e concorrência entre abas');
   console.log('PASS: IndexedDB após reload e nova aba; arquivo inválido preserva base');
   await page.getByText('Sincronização automática — fonte autorizada',{exact:true}).click();
   await page.locator('#feedHistory').fill(origin+'/historico.json');await page.locator('#feedMarket').fill(origin+'/mercado.json');
