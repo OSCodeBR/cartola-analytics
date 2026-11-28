@@ -37,7 +37,7 @@ async function main(){
   const missingAssets=[];page.on('response',r=>{if(r.url().startsWith(url+'assets/')&&r.status()!==200)missingAssets.push(r.url())});
   await page.goto(url);
   assert.deepEqual(missingAssets,[]);
-  assert.equal(await page.locator('script[src]').count(),25);
+  assert.equal(await page.locator('script[src]').count(),27);
   assert.equal(await page.locator('link[rel=stylesheet]').count(),3);
   assert.ok(await page.evaluate(()=>typeof optimize==='function'&&typeof simulateTeam==='function'&&typeof calibrateModels==='function'));
   console.log('PASS: arquitetura modular, carregamento dos ativos e APIs dos motores');
@@ -54,6 +54,11 @@ async function main(){
   console.log('PASS: acessibilidade direcionada, 24 pares de cores, rótulos e link de salto por teclado');
   await textHas(page,'cacheSummary','Armazenamento local disponível');
   await textHas(page,'feedState','Nenhuma fonte autorizada configurada');
+  await textHas(page,'readinessStatus','Operação oficial de 2027 não verificada');
+  assert.equal(await page.locator('#readinessChecks li').count(),6);assert.equal(await page.locator('#readinessExternal li').count(),4);
+  assert.equal(await page.evaluate(()=>currentReadiness().officialStatus),'not-verified');
+  const readinessDl=page.waitForEvent('download');await page.locator('#readinessExport').click();const readinessFile=await readinessDl;const readiness=JSON.parse(fs.readFileSync(await readinessFile.path(),'utf8'));assert.equal(readiness.appVersion,'V1.0.0');assert.equal(readiness.localStatus,'local-checks-pending');assert.equal(readiness.external.length,4);assert.ok(!JSON.stringify(readiness).includes('https://'));
+  console.log('PASS: prontidão inicial, diagnóstico agregado e bloqueadores externos explícitos');
   const injection=await page.evaluate(()=>{const original=M;const fake=structuredClone(M);const payload='<img src=x onerror="window.__cartolaInjection=1">';fake[0].x[0]=payload;try{M=fake;renderMatches();const node=document.querySelector('#grid .player');node.click();return {literal:node.textContent.includes(payload),profile:document.querySelector('#grid .detail').textContent.includes(payload),images:document.querySelectorAll('#grid img').length,executed:!!window.__cartolaInjection}}finally{M=original;renderMatches()}});
   assert.deepEqual(injection,{literal:true,profile:true,images:0,executed:false});
   console.log('PASS: texto externo exibido literalmente nos campinhos e perfil, sem injeção HTML');
@@ -492,7 +497,7 @@ async function main(){
   assert.notEqual(check.active,0);assert.notEqual(check.p,check.base);assert.equal(check.p,check.expected);
   await page.locator('#teamBudget').fill('150');await page.locator('#teamFormation').selectOption('4-3-3');await page.locator('#teamGenerate').click();await textHas(page,'teamResult','pontos estimados');assert.equal(await page.locator('#teamResult table tr').count(),13);
   await page.getByText('Registro de previsão da equipe e conferência posterior',{exact:true}).click();
-  const forecastDl=page.waitForEvent('download');await page.locator('#forecastCapture').click();const forecastFile=await forecastDl;const forecast=JSON.parse(fs.readFileSync(await forecastFile.path(),'utf8'));assert.equal(forecast.payload.team.length,12);assert.equal(forecast.payload.rodada,37);assert.equal(forecast.payload.probabilities.length,4);
+  const forecastDl=page.waitForEvent('download');await page.locator('#forecastCapture').click();const forecastFile=await forecastDl;const forecast=JSON.parse(fs.readFileSync(await forecastFile.path(),'utf8'));assert.equal(forecast.payload.appVersion,'V1.0.0');assert.equal(forecast.payload.rulesVerified,false);assert.equal(forecast.payload.team.length,12);assert.equal(forecast.payload.rodada,37);assert.equal(forecast.payload.probabilities.length,4);
   const altered=structuredClone(forecast);altered.payload.mean+=1;await upload(page,'forecastFile',altered);await textHas(page,'forecastReview','SHA-256 divergente');assert.equal(await page.locator('#forecastEvaluate').isDisabled(),true);
   await upload(page,'forecastFile',forecast);await textHas(page,'forecastReview','Registro íntegro');await page.locator('#forecastActual').fill('100');await page.locator('#forecastEvaluate').click();assert.equal(await page.locator('#forecastScoreRows tr').count(),4);assert.equal(await page.locator('#forecastScoreRows tr').nth(2).locator('td').nth(2).textContent(),'Não');
   console.log('PASS: registro local de previsão, hash, adulteração e conferência de meta estrita');
@@ -511,6 +516,10 @@ async function main(){
   await page.locator('#mode').selectOption('transition');assert.deepEqual(await page.evaluate(()=>{const valid=M.find(m=>m.v),invalid=M.find(m=>!m.v);return {valid:calc(valid.a,valid.x[0],roles[0],valid.b),invalid:calc(invalid.a,invalid.x[0],roles[0],invalid.b)}}),{valid:3,invalid:null});
   await page.locator('#transitionPreview').click();assert.equal(await page.locator('#transitionTeamRows tr').count(),11);await textHas(page,'transitionResult','sem técnico');
   await visualShot(page,'#transitionCenter','visual-season-transition.png');
+  const readiness2027=await page.evaluate(()=>currentReadiness());assert.equal(readiness2027.season,2027);assert.equal(readiness2027.round,1);assert.equal(readiness2027.officialStatus,'not-verified');assert.equal(readiness2027.checks.find(c=>c.id==='integrity').status,'ok');assert.equal(readiness2027.checks.find(c=>c.id==='market').status,'attention');assert.equal(readiness2027.checks.find(c=>c.id==='history').status,'pending');
+  await visualShot(page,'#readinessCenter','visual-operational-readiness.png');
+  const oldForecast=structuredClone(forecast);oldForecast.payload.appVersion='V0.9.9';oldForecast.sha256=await page.evaluate(async p=>(await digestData(p)).sha256,oldForecast.payload);await upload(page,'forecastFile',oldForecast);await textHas(page,'forecastReview','Registro íntegro');
+  console.log('PASS: prontidão R1, ressalvas de mercado e compatibilidade de previsões anteriores');
   await page.locator('#seasonSelect').selectOption('2026');assert.equal(await page.locator('#mode').inputValue(),'calibrated');assert.equal(await page.locator('#transitionPreview').isDisabled(),true);
   console.log('PASS: transição R1, isolamento de temporadas, indicador experimental, onze atletas e retorno a 2026');
   assert.deepEqual(errors,[]);

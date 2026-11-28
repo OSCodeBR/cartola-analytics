@@ -1,0 +1,14 @@
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const assess=new Function(fs.readFileSync('assets/js/core/readiness.js','utf8')+'\nreturn assessReadiness;')();
+const now=Date.parse('2027-04-01T12:00:00Z'),hash='a'.repeat(64);
+const base={season:2027,round:7,current:true,storage:true,integrityError:'',hashes:{historico:hash,mercado:hash,calendario:hash},historyRows:1320,historyRounds:6,validGames:10,market:{compatible:true,collectedAt:'2027-04-01T11:00:00Z'},feeds:['manifest'],feedErrors:[],managedMatches:true,now};
+const r=assess(base),status=(x,k)=>assess({...base,...x}).checks.find(c=>c.id===k).status;
+assert.equal(r.localStatus,'local-checks-passed');assert.equal(r.officialStatus,'not-verified');assert.equal(r.external.length,4);assert.ok(r.external.every(x=>x.status==='pending'));
+assert.equal(status({integrityError:'corruption'},'integrity'),'pending');assert.equal(status({hashes:{historico:hash}},'integrity'),'pending');assert.equal(status({storage:false},'integrity'),'pending');
+assert.equal(status({current:false},'context'),'attention');assert.equal(status({validGames:0},'calendar'),'pending');
+assert.equal(status({historyRows:0,historyRounds:0},'history'),'pending');assert.equal(status({historyRounds:5},'history'),'attention');
+assert.equal(status({market:{compatible:false}},'market'),'pending');assert.equal(status({market:{compatible:true,collectedAt:'2027-04-01T13:00:00Z'}},'market'),'attention');assert.equal(status({market:{compatible:true,collectedAt:'2027-03-31T12:00:00Z'}},'market'),'attention');assert.equal(status({market:{compatible:true,collectedAt:'invalid'}},'market'),'attention');
+assert.equal(status({feeds:[]},'feeds'),'pending');assert.equal(status({feeds:['historico']},'feeds'),'attention');assert.equal(status({managedMatches:false},'feeds'),'attention');assert.equal(status({feedErrors:['lote']},'feeds'),'attention');assert.equal(status({feeds:['calendario','historico','mercado']},'feeds'),'ok');
+assert.equal(assess({...base,round:1,historyRows:0,historyRounds:0}).officialStatus,'not-verified');
+assert.deepEqual(r,assess(base));assert.throws(()=>assess({...base,round:39}));
+fs.mkdirSync('qa-results',{recursive:true});fs.writeFileSync('qa-results/quality-operational-readiness.json',JSON.stringify({fixture:'sintética',checks:r.checks,external:r.external,officialStatus:r.officialStatus},null,2));console.log('PASS: prontidão operacional offline, cenários de integridade, mercado, fonte e não liberação oficial');

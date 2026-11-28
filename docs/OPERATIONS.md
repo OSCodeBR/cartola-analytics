@@ -1,12 +1,12 @@
 # Operação e rollback
 ## Uso seguro
-1. Abra https://oscodebr.github.io/cartola-analytics/; confira versão, temporada e rodada.
+1. Abra https://oscodebr.github.io/cartola-analytics/; confira versão, temporada e rodada. No Portal > Prontidão operacional, consulte as verificações locais e requisitos externos. Não confunda diagnóstico local com operação oficial.
 2. Importe apenas JSON autorizado, em Central de Dados/Calendário. Confira integridade, cobertura e compatibilidade do mercado. Sem dados não há recomendação válida.
 3. Exporte o backup verificado JSON antes de importar novas bases. Guarde fora do navegador em local autorizado. Não envie dados brutos ao repositório público.
 4. Para fontes autorizadas, configure HTTPS/CORS sem credenciais; confira a integridade e os alertas. Fonte incompleta ou rodada incompatível cancela o lote configurado. Em outra aba, recarregue antes de gravar.
 5. Para falha de integridade, desative sincronização, recupere conjunto anterior ou importe backup verificado. A recuperação substitui o conjunto e desativa feeds. Limpeza só com backup exportado ou se aceitar perda dos dados.
 ## Rollback de código
-Baseline V0.9.5f.4: 2bfe90b92acf3fb4be12bf22a69c64a2bb5aad09; [run aprovado](https://github.com/OSCodeBR/cartola-analytics/actions/runs/46110012474).
+Baseline imediatamente anterior à V1.0.0: V0.9.9, 906ccd861b6a1bff342a9efa3c881acc0c8097f7; [run aprovado](https://github.com/OSCodeBR/cartola-analytics/actions/runs/46111984294). O schema IndexedDB permanece compatível; exporte backup antes do rollback.
 - Identifique o commit problemático e preserve o backup local primeiro. Rollback de código não restaura dados nem arquivos exportados.
 - Em checkout atualizado de main, use git revert do commit específico ou sequência de commits (do mais novo para o mais antigo); revise diff e testes, crie PR ou push conforme regras do repositório. Nunca force-push ou reset destrutivo de main.
 - Aguarde a execução completa de static.yml e confirme build/deploy, artefato, versão visível, ausência de erros e funcionamento dos dados. Se houver incompatibilidade de esquema, não execute versões antigas sobre bases novas sem exportar e revisar compatibilidade.

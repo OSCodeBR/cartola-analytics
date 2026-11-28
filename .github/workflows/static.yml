@@ -45,6 +45,8 @@ jobs:
           mkdir -p qa-results
           set -o pipefail
           node tests/engines.cjs | tee qa-results/quality-engines.log
+      - name: Testar prontidão operacional offline
+        run: node tests/operational-readiness.cjs
       - name: Testar transição de temporada offline
         run: node tests/season-transition.cjs
       - name: Testar calibração probabilística offline
