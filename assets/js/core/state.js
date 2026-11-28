@@ -1,5 +1,5 @@
 // Estado e utilitários compartilhados.
-const APP_VERSION='V1.1.1';
+const APP_VERSION='V1.1.2';
 let H=[]; const broad=r=>({LD:"LAT",LE:"LAT","Z D":"ZAG","Z E":"ZAG",VOL:"MEI",MC:"MEI",PD:"ATA",PE:"ATA",CA:"ATA"}[r]||r); 
 const $=x=>document.getElementById(x);const avg=a=>a.reduce((s,v)=>s+v,0)/a.length;const fmt=x=>x==null?'—':x.toFixed(2).replace('.',',');const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let CALENDAR=defaultCalendar, activeRound=baseRound, followCurrent=true;

@@ -16,7 +16,7 @@
     },
     {
       "id": "strikerapi",
-      "status": "documented-not-tested",
+      "status": "aggregate-benchmark-completed",
       "rawDistribution": "prohibited",
       "coverage": "Brazil Serie A; documented player box scores, events and shot maps",
       "freeCreditsMonthly": 500,
@@ -28,7 +28,7 @@
         "https://strikerapi.com/docs/list-games",
         "https://strikerapi.com/docs/timing-and-rights"
       ],
-      "test": "account/key and provider rights review required; no raw feed publication"
+      "test": "R27: 10 games, 317 eligible player-match rows; player equivalence untested."
     },
     {
       "id": "api-dados-futebol",
@@ -70,6 +70,46 @@
       "coverage": "possible scout supplier; no verified open API",
       "docs": [],
       "test": "ask about licensing"
+    },
+    {
+      "id": "cbf-sumula",
+      "status": "single-match-manual-review",
+      "rawDistribution": "not-approved",
+      "coverage": "official match identity, goals and discipline",
+      "docs": [
+        "https://conteudo.cbf.com.br/sumulas/2026/142261se.pdf"
+      ],
+      "test": "Manual inspection of R27 Flamengo vs Corinthians; automated ingestion not enabled."
+    },
+    {
+      "id": "scoretable",
+      "status": "single-match-manual-review",
+      "rawDistribution": "not-approved",
+      "coverage": "secondary event listing; one observed missing yellow card",
+      "docs": [
+        "https://www.scoretable.live/pt/futebol/partida/1492375-flamengo-x-corinthians"
+      ],
+      "test": "Manual inspection of R27 Flamengo vs Corinthians; automated ingestion not enabled."
+    },
+    {
+      "id": "soccerway",
+      "status": "single-match-manual-review",
+      "rawDistribution": "not-approved",
+      "coverage": "provider-specific team shots and xG",
+      "docs": [
+        "https://www.soccerway.com/match/corinthians-QBGfQbSe/flamengo-rj-WjxY29qB/summary/stats/"
+      ],
+      "test": "Manual inspection of R27 Flamengo vs Corinthians; automated ingestion not enabled."
+    },
+    {
+      "id": "xgscore",
+      "status": "single-match-manual-review",
+      "rawDistribution": "not-approved",
+      "coverage": "provider-specific team xG",
+      "docs": [
+        "https://xgscore.io/brazil-serie-a/flamengo-corinthians/xg-statistics"
+      ],
+      "test": "Manual inspection of R27 Flamengo vs Corinthians; automated ingestion not enabled."
     }
   ],
   "fields": [

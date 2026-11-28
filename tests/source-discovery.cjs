@@ -6,3 +6,25 @@ const r=auditStriker(fixture);assert.equal(r.games,10);assert.equal(r.scoreAgree
 const mutate=fn=>{const x=structuredClone(fixture);fn(x);return x};
 assert.throws(()=>auditStriker(fixture.slice(1)),/dez jogos/);assert.throws(()=>auditStriker(mutate(x=>x[1].key=x[0].key)),/repetido/);assert.throws(()=>auditStriker(mutate(x=>x[0].confirmedHome='other')),/Vínculo/);assert.throws(()=>auditStriker(mutate(x=>x[0].response.game.starts_at='2026-01-01T00:00:00Z')),/Data divergente/);assert.throws(()=>auditStriker(mutate(x=>x[0].response.players.push(x[0].response.players[0]))),/duplicado/);assert.equal(auditStriker(mutate(x=>x[0].response.game.home.score+=1)).scoreAgreements,9);
 fs.mkdirSync('qa-results',{recursive:true});fs.writeFileSync('qa-results/quality-source-discovery.json',JSON.stringify({fixture:'sintética',actualOpenFootballAudit:plan.audit,benchmark:r},null,2));console.log('PASS: catálogo, plano de dez partidas e cobertura offline com zero/nulo/inválido separados');
+
+const {compareScouts} = require('../tools/scout-comparison.cjs');
+const mappings = fixture.map((g,i) => ({key:g.key, home:'H'+i, away:'A'+i, links:[{provider:'1',cartola:String(i)}]}));
+const history = mappings.map((m,i) => ({rodada:27,clube:m.home,adversario:m.away,mando:'casa',atleta_id:i,scouts:{G:i===0?1:0,CA:2}}));
+const games = structuredClone(fixture);
+games[0].response.players[0].yellow_cards=2;
+games[1].response.players[0].yellow_cards=-1;
+delete history[1].scouts.G;
+mappings[9].links=[];
+const comparison=compareScouts(games,history,mappings);
+assert.equal(comparison.matched,9);
+assert.equal(comparison.unmatchedProvider,11);
+assert.equal(comparison.unmatchedOfficial,1);
+assert.deepEqual(comparison.fields.G,{compared:8,equal:7,different:1,positivePairs:1,equalPositive:0,missing:1,invalid:0});
+assert.deepEqual(comparison.fields.CA,{compared:1,equal:1,different:0,positivePairs:1,equalPositive:1,missing:7,invalid:1});
+const wrongClub=structuredClone(mappings);
+wrongClub[0].links[0].provider='2';
+assert.throws(()=>compareScouts(games,history,wrongClub),/clube/);
+const duplicate=structuredClone(mappings);
+duplicate[0].links.push(duplicate[0].links[0]);
+assert.throws(()=>compareScouts(games,history,duplicate),/duplicada/);
+console.log('PASS: comparação privada G/CA, pares positivos, vínculos, ausências e divergências');
