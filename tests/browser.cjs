@@ -37,7 +37,7 @@ async function main(){
   const missingAssets=[];page.on('response',r=>{if(r.url().startsWith(url+'assets/')&&r.status()!==200)missingAssets.push(r.url())});
   await page.goto(url);
   assert.deepEqual(missingAssets,[]);
-  assert.equal(await page.locator('script[src]').count(),21);
+  assert.equal(await page.locator('script[src]').count(),23);
   assert.equal(await page.locator('link[rel=stylesheet]').count(),3);
   assert.ok(await page.evaluate(()=>typeof optimize==='function'&&typeof simulateTeam==='function'&&typeof calibrateModels==='function'));
   console.log('PASS: arquitetura modular, carregamento dos ativos e APIs dos motores');
@@ -472,6 +472,11 @@ async function main(){
   assert.equal(stats.n,23*44);assert.equal(stats.ready,17);assert.equal(stats.cutoff,37);assert.match(stats.hash,/^[a-f0-9]{64}$/);
   const dlPromise=page.waitForEvent('download');await page.locator('#statExport').click();const dl=await dlPromise;const exported=JSON.parse(fs.readFileSync(await dl.path(),'utf8'));assert.equal(exported.protocol,'walk-forward-v1');assert.equal(exported.evaluated,stats.n);assert.equal(exported.historySha256,stats.hash);assert.equal(await page.evaluate(()=>modelState.active),stats.active);
   await visualShot(page,'#statisticalCenter','visual-statistical-validation.png');
+  await page.locator('#probRun').click();assert.equal(await page.locator('#probModelRows tr').count(),3);assert.equal(await page.locator('#probBinRows tr').count(),20);
+  const prob=await page.evaluate(()=>({n:probabilityReport.n,folds:probabilityReport.folds.length,hash:probabilityReport.historySha256,active:modelState.active}));assert.equal(prob.n,25*44);assert.equal(prob.folds,25);assert.equal(prob.active,stats.active);assert.equal(prob.hash,stats.hash);
+  const probDl=page.waitForEvent('download');await page.locator('#probExport').click();const probFile=await probDl;assert.equal(JSON.parse(fs.readFileSync(await probFile.path(),'utf8')).protocol,'probability-calibration-v1');
+  await visualShot(page,'#probabilityCenter','visual-probability-calibration.png');await page.locator('#probEvent').selectOption('gt10');assert.equal(await page.locator('#probExport').isDisabled(),true);
+  console.log('PASS: calibração probabilística, diagrama, exportação e isolamento operacional');
   console.log('PASS: avaliação walk-forward, amostra comum, exportação agregada e modelo operacional preservado');
   assert.equal(await page.locator('#predictiveRows tr').count(),6);
   assert.equal(await page.locator('#modelLab .lab-model-row').count(),6);
@@ -486,7 +491,12 @@ async function main(){
   const check=await page.evaluate(()=>{const candidate=teamPool().find(p=>p.pos!=='TEC'),rows=byId.get(candidate.id),m=M.find(x=>x.a===candidate.club||x.b===candidate.club),mando=m.a===candidate.club?'casa':'fora',o=mando==='casa'?m.b:m.a;return {active:modelState.active,p:candidate.pe,base:pointsMean(rows),expected:operationalPrediction(rows,candidate.pos,o,mando)}});
   assert.notEqual(check.active,0);assert.notEqual(check.p,check.base);assert.equal(check.p,check.expected);
   await page.locator('#teamBudget').fill('150');await page.locator('#teamFormation').selectOption('4-3-3');await page.locator('#teamGenerate').click();await textHas(page,'teamResult','pontos estimados');assert.equal(await page.locator('#teamResult table tr').count(),13);
-  await page.locator('#roundSelect').selectOption('7');await textHas(page,'predictiveState','M01 Média histórica');assert.equal(await page.locator('#statExport').isDisabled(),true);await page.locator('#statRun').click();await textHas(page,'statReport','Amostra insuficiente');
+  await page.getByText('Registro de previsão da equipe e conferência posterior',{exact:true}).click();
+  const forecastDl=page.waitForEvent('download');await page.locator('#forecastCapture').click();const forecastFile=await forecastDl;const forecast=JSON.parse(fs.readFileSync(await forecastFile.path(),'utf8'));assert.equal(forecast.payload.team.length,12);assert.equal(forecast.payload.rodada,37);assert.equal(forecast.payload.probabilities.length,4);
+  const altered=structuredClone(forecast);altered.payload.mean+=1;await upload(page,'forecastFile',altered);await textHas(page,'forecastReview','SHA-256 divergente');assert.equal(await page.locator('#forecastEvaluate').isDisabled(),true);
+  await upload(page,'forecastFile',forecast);await textHas(page,'forecastReview','Registro íntegro');await page.locator('#forecastActual').fill('100');await page.locator('#forecastEvaluate').click();assert.equal(await page.locator('#forecastScoreRows tr').count(),4);assert.equal(await page.locator('#forecastScoreRows tr').nth(2).locator('td').nth(2).textContent(),'Não');
+  console.log('PASS: registro local de previsão, hash, adulteração e conferência de meta estrita');
+  await page.locator('#roundSelect').selectOption('7');await textHas(page,'predictiveState','M01 Média histórica');assert.equal(await page.locator('#probExport').isDisabled(),true);await page.locator('#probRun').click();await textHas(page,'probReport','Amostra insuficiente');assert.equal(await page.locator('#statExport').isDisabled(),true);await page.locator('#statRun').click();await textHas(page,'statReport','Amostra insuficiente');
   console.log('PASS: seis modelos, promoção temporal, integração do modelo ao Smart Team e fallback em rodada anterior');
   assert.deepEqual(errors,[]);
   console.log('PASS: limpeza persistente e ausência de erros JavaScript');
