@@ -324,6 +324,15 @@ async function main(){
   await textHas(page,'cacheSummary','Histórico: salvo neste navegador');await textHas(page,'cacheSummary','Mercado: salvo neste navegador');
   const invalid=page.waitForEvent('dialog').then(async d=>{assert.match(d.message(),/inválido/);await d.accept()});
   await upload(page,'file',[]);await invalid;assert.equal(await page.locator('#hist').textContent(),'1320');
+  assert.match(await page.locator('#integrityState').textContent(),/SHA-256 verificado/);
+  const stale=await context.newPage();watch(stale);await stale.goto(url);await textHas(stale,'feedState','Nenhuma fonte autorizada configurada');
+  await upload(page,'file',fixture.history);await textHas(page,'cacheSummary','Base importada e salva localmente.');
+  const staleDialog=stale.waitForEvent('dialog').then(async d=>{assert.match(d.message(),/Outra aba/);await d.accept()});
+  await upload(stale,'file',fixture.history);await staleDialog;await stale.close();
+  const downloadPromise=page.waitForEvent('download');await page.locator('#backupExport').click();const backup=await downloadPromise;const backupPath=await backup.path();const saved=JSON.parse(fs.readFileSync(backupPath,'utf8'));assert.equal(saved.format,'cartola-backup-v1');assert.match(saved.records.historico.sha256,/^[a-f0-9]{64}$/);
+  const corrupted=structuredClone(saved);corrupted.records.historico.data[0].pontos+=1;await upload(page,'backupFile',corrupted);await textHas(page,'backupStatus','SHA-256 divergente');
+  assert.equal(await page.evaluate(()=>H[0].pontos),fixture.history[0].pontos);
+  console.log('PASS: SHA-256, exportação, rejeição de backup adulterado e concorrência entre abas');
   console.log('PASS: IndexedDB após reload e nova aba; arquivo inválido preserva base');
   await page.getByText('Sincronização automática — fonte autorizada',{exact:true}).click();
   await page.locator('#feedHistory').fill(origin+'/historico.json');await page.locator('#feedMarket').fill(origin+'/mercado.json');
@@ -331,11 +340,15 @@ async function main(){
   assert.equal(await page.evaluate(()=>MARKET.atletas[0].preco),6);
   const calls=marketCalls;await page.reload();await textHas(page,'feedState','mercado: atualizado');assert.ok(marketCalls>calls&&historyCalls>=2);
   await page.getByText('Sincronização automática — fonte autorizada',{exact:true}).click();
+  const beforeFailure=await page.evaluate(()=>({hash:integrityMeta.historico.sha256,points:H[0].pontos}));
+  fixture.history[0].pontos+=123;
   for(const [m,expected] of [['error','HTTP 503'],['old','Snapshot mais antigo'],['wrong','Rodada incompatível']]){
    mode=m;await page.locator('#feedRefresh').click();await textHas(page,'feedState',expected);
    assert.equal(await page.evaluate(()=>MARKET.atletas[0].preco),6);
    assert.equal(await page.evaluate(()=>MARKET.rodada),37);
+   assert.deepEqual(await page.evaluate(()=>({hash:integrityMeta.historico.sha256,points:H[0].pontos})),beforeFailure);
   }
+  fixture.history[0].pontos-=123;
   // Trigger the same callback used by the periodic visible-page timer.
   mode='ok';const beforeTick=marketCalls;
   await page.evaluate(()=>{lastAttempt=Date.now()-FEED_INTERVAL;feedTick()});
