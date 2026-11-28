@@ -34,6 +34,17 @@ async function main(){
   await page.goto(url);
   await textHas(page,'cacheSummary','Armazenamento local disponível');
   await textHas(page,'feedState','Nenhuma fonte autorizada configurada');
+  assert.equal(await page.locator('#portalRound').textContent(),'37');
+  assert.equal(await page.locator('#portalSeason').textContent(),'2026');
+  assert.equal(await page.locator('#portalExpected').textContent(),'—');
+  assert.equal(await page.locator('#portalProbability').textContent(),'—');
+  assert.equal(await page.locator('#portalCaptain').textContent(),'—');
+  assert.equal(await page.locator('#portalLuxury').textContent(),'—');
+  assert.equal(await page.locator('#portalHistory').textContent(),'0');
+  assert.equal(await page.locator('#portalGames .portal-game').count(),10);
+  assert.equal(await page.locator('#portalGames .invalid').count(),3);
+  await textHas(page,'portalAlerts','Sem fonte autorizada configurada');
+  await textHas(page,'portalAlerts','Mercado indisponível para a rodada');
   // Verify the two-tier anchor navigation and responsive layout without changing analytical state.
   await page.setViewportSize({width:1440,height:900});
   assert.equal(await page.locator('#primaryNav a').count(),6);
@@ -84,6 +95,10 @@ async function main(){
   await upload(page,'file',fixture.history);await textHas(page,'cacheSummary','Histórico: salvo neste navegador');
   await upload(page,'marketFile',fixture.market);await textHas(page,'cacheSummary','Mercado: salvo neste navegador');
   await textHas(page,'identitySummary','220/220');
+  await textHas(page,'portalHistory','1.320');
+  await textHas(page,'portalHistoryNote','6/36');
+  await textHas(page,'portalModel','M01');
+  assert.ok(await page.locator('#portalOpportunities .portal-opportunity').count()<=5);
   await page.locator('#mode').selectOption('calibrated');
   await textHas(page,'coverage','220/220');
   await page.locator('#grid .player').first().click();await textHas(page,'grid','ID');
@@ -175,7 +190,32 @@ async function main(){
 
 
 
+  await page.locator('#teamBudget').fill('150');
+  await page.locator('#teamGenerate').click();
+  const teamView=await page.evaluate(()=>({expected:fmt(portalResults.team.expected),balance:fmt(portalResults.team.balance)}));
+  assert.equal(await page.locator('#portalExpected').textContent(),teamView.expected);
+  assert.equal(await page.locator('#portalBalance').textContent(),'Saldo C$ '+teamView.balance);
+  await page.locator('#mcRun').click();
+  const chance=await page.evaluate(()=>fmt(portalResults.mc.prob*100)+'%');
+  assert.equal(await page.locator('#portalProbability').textContent(),chance);
+  await page.locator('#captainRun').click();
+  assert.equal(await page.locator('#portalCaptain').textContent(),await page.evaluate(()=>captainState.rank[0].p.name));
+  await page.locator('#reserveRun').click();
+  assert.equal(await page.locator('#portalLuxury').textContent(),await page.evaluate(()=>portalResults.reserve.name||'Nenhum'));
+  await page.locator('#primaryNav a[data-module="portal"]').click();
+  await page.waitForFunction(()=>location.hash==='#portal');
+  await page.screenshot({path:'qa-results/visual-portal-populated.png'});
+  await page.locator('#mcSeed').fill('2027');
+  await page.locator('#mcSeed').press('Tab');
+  assert.equal(await page.locator('#portalProbability').textContent(),'—');
+  assert.equal(await page.locator('#portalCaptain').textContent(),'—');
+  assert.equal(await page.locator('#portalLuxury').textContent(),'—');
+  assert.equal(await page.locator('#portalExpected').textContent(),teamView.expected);
+  await page.locator('#mcSeed').fill('2026');await page.locator('#mcSeed').press('Tab');
   await page.locator('#teamBudget').fill('59');await page.locator('#teamGenerate').click();await textHas(page,'teamResult','Nenhuma escalação completa');
+  assert.equal(await page.locator('#portalExpected').textContent(),'—');
+  assert.equal(await page.locator('#portalBudget').textContent(),'C$ 59,00');
+  console.log('PASS: Portal Dashboard, KPIs, alertas, resultados reais dos motores e invalidação');
   console.log('PASS: importação, IDs, projeções, ranking, backtest, sete formações e orçamento');
   await page.reload();await textHas(page,'cacheSummary','Mercado: salvo neste navegador');await textHas(page,'identitySummary','220/220');
   await page.close();page=await context.newPage();watch(page);await page.goto(url);
@@ -232,6 +272,9 @@ async function main(){
   await page.locator('#feedMarket').fill(origin+'/mercado.json');
   await page.locator('#feedSave').click();await textHas(page,'feedState','mercado: atualizado');
   await textHas(page,'seasonTitle','2027');await textHas(page,'roundTitle','Rodada 7');
+  assert.equal(await page.locator('#portalSeason').textContent(),'2027');
+  assert.equal(await page.locator('#portalRound').textContent(),'7');
+  assert.equal(await page.locator('#portalExpected').textContent(),'—');
   await page.locator('#mode').selectOption('calibrated');
   assert.equal(await page.evaluate(()=>calc(M[0].a,M[0].x[0],roles[0],M[0].b)),2);
   assert.equal(await page.evaluate(()=>currentHistory().length),1320);
