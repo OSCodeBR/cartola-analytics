@@ -143,6 +143,15 @@ async function main(){
    assert.equal(await page.locator('#teamResult table tr').count(),13,formation);
    assert.equal(await page.locator('#teamResult table').getByText('★',{exact:false}).count(),1,formation);
    await textHas(page,'teamResult','C$ 60,00');
+   assert.equal(await page.locator('#squadVisual .squad-player[data-player-id]').count(),11,formation);
+   assert.equal(await page.locator('#squadVisual .squad-player.is-captain').count(),1,formation);
+   const rows=await page.locator('#squadVisual .squad-band').evaluateAll(els=>els.map(el=>el.querySelectorAll('.squad-player').length));
+   assert.deepEqual(rows,[...formation.split('-').map(Number).reverse(),1],formation);
+   const quota=await page.evaluate(()=>{const [l,z,m,a]=formations[$('teamFormation').value];return {ATA:a,MEI:m,LAT:l,ZAG:z,GOL:1}});
+   for(const [pos,count] of Object.entries(quota))assert.equal(await page.locator('#squadVisual .squad-player[data-pos="'+pos+'"]').count(),count,formation);
+   const ids=await page.locator('#squadVisual .squad-player[data-player-id]').evaluateAll(els=>els.map(el=>el.dataset.playerId));
+   assert.equal(new Set(ids).size,11);
+   assert.equal(await page.locator('#squadVisual .squad-player.is-captain').getAttribute('data-player-id'),await page.evaluate(()=>visualTeam.ans.captain));
   }
   for(const strategy of ['balanced','conservative','aggressive','value']){
    await page.locator('#teamStrategy').selectOption(strategy);
@@ -153,6 +162,8 @@ async function main(){
   }
   await page.locator('#teamCompare').click();
   assert.equal(await page.locator('#teamComparison > div table tbody tr').count(),4);
+  assert.equal(await page.locator('#teamComparison .strategy-tile').count(),4);
+  assert.equal(await page.locator('#teamComparison .strategy-tile.selected').count(),1);
   assert.equal(await page.locator('#teamComparison details').count(),4);
   await textHas(page,'teamComparison','Trocas vs. equilibrado');
   await page.locator('#teamComparison details').first().locator('summary').click();
@@ -220,6 +231,19 @@ async function main(){
   assert.equal(await page.locator('#portalCaptain').textContent(),await page.evaluate(()=>captainState.rank[0].p.name));
   await page.locator('#reserveRun').click();
   assert.equal(await page.locator('#portalLuxury').textContent(),await page.evaluate(()=>portalResults.reserve.name||'Nenhum'));
+  assert.equal(await page.locator('#squadVisual .squad-player[data-player-id]').count(),11);
+  assert.equal(await page.locator('#squadVisual .squad-player.is-recommended').getAttribute('data-player-id'),await page.evaluate(()=>captainState.rank[0].p.id));
+  assert.equal(await page.locator('#squadVisual .squad-reserve').count(),5);
+  assert.equal(await page.locator('#squadVisual .squad-reserve[data-player-id]').count(),await page.evaluate(()=>visualBank.result.groups.filter(g=>g.chosen).length));
+  assert.equal(await page.locator('#squadVisual .squad-reserve.luxury').count(),await page.evaluate(()=>visualBank.result.luxury?1:0));
+  await page.locator('#squadVisual').scrollIntoViewIfNeeded();
+  await page.screenshot({path:'qa-results/visual-smart-team.png'});
+  await page.setViewportSize({width:390,height:844});
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),'Smart Team sem overflow global mobile');
+  await page.locator('#squadVisual .squad-pitch').scrollIntoViewIfNeeded();
+  await page.screenshot({path:'qa-results/visual-smart-team-mobile.png'});
+  await page.setViewportSize({width:1440,height:900});
+  console.log('PASS: Smart Team Experience, sete formações, quotas, capitão, banco e responsividade');
   await page.locator('#primaryNav a[data-module="portal"]').click();
   await page.waitForFunction(()=>location.hash==='#portal');
   await page.screenshot({path:'qa-results/visual-portal-populated.png'});
@@ -229,10 +253,14 @@ async function main(){
   assert.equal(await page.locator('#portalCaptain').textContent(),'—');
   assert.equal(await page.locator('#portalLuxury').textContent(),'—');
   assert.equal(await page.locator('#portalExpected').textContent(),teamView.expected);
+  assert.equal(await page.locator('#squadVisual .squad-player[data-player-id]').count(),11);
+  assert.equal(await page.locator('#squadVisual .squad-player.is-recommended').count(),0);
+  assert.equal(await page.locator('#squadVisual .squad-reserve[data-player-id]').count(),0);
   await page.locator('#mcSeed').fill('2026');await page.locator('#mcSeed').press('Tab');
   await page.locator('#teamBudget').fill('59');await page.locator('#teamGenerate').click();await textHas(page,'teamResult','Nenhuma escalação completa');
   assert.equal(await page.locator('#portalExpected').textContent(),'—');
   assert.equal(await page.locator('#portalBudget').textContent(),'C$ 59,00');
+  assert.equal(await page.locator('#squadVisual .squad-player[data-player-id]').count(),0);
   console.log('PASS: Portal Dashboard, KPIs, alertas, resultados reais dos motores e invalidação');
   console.log('PASS: importação, IDs, projeções, ranking, backtest, sete formações e orçamento');
   await page.reload();await textHas(page,'cacheSummary','Mercado: salvo neste navegador');await textHas(page,'identitySummary','220/220');
