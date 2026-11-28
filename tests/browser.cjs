@@ -416,6 +416,13 @@ async function main(){
   const marketUrl=new URL(m.files.mercado.path,managedUrl).href;const good=managedResponses.get(marketUrl);managedResponses.set(marketUrl,good.replace(/"preco":([0-9])/,(_,n)=>'"preco":'+(n==='9'?'8':'9')));await page.locator('#feedRefresh').click();await textHas(page,'feedState','divergente no lote');assert.equal(await page.evaluate(()=>integrityMeta.historico.sha256),savedHash);managedResponses.set(marketUrl,good);
   managedResponses.set(managedUrl,JSON.stringify({...m,version:'b'.repeat(32),publishedAt:'2026-11-27T12:00:00Z',files:Object.fromEntries(Object.entries(m.files).map(([k,v])=>[k,{...v,path:'releases/'+'b'.repeat(32)+'/'+k+'.json'}]))}));await page.locator('#feedRefresh').click();await textHas(page,'feedState','Manifesto anterior');managedResponses.set(managedUrl,JSON.stringify(m));
   await page.reload();await textHas(page,'feedState','Lote gerenciado atualizado');await textHas(page,'managedStatus','aaaaaaaaaaaa');
+  await page.getByText('Sincronização automática — fonte autorizada',{exact:true}).click();
+  await upload(page,'marketFile',batch.mercado);
+  await textHas(page,'managedStatus','nenhum lote confirmado');
+  assert.equal(await page.evaluate(()=>currentReadiness().checks.find(c=>c.id==='feeds').status),'attention');
+  await page.locator('#feedRefresh').click();
+  await textHas(page,'managedStatus','aaaaaaaaaaaa');
+  await page.getByText('Sincronização automática — fonte autorizada',{exact:true}).click();
   const clearManaged=page.waitForEvent('dialog').then(d=>d.accept());await page.locator('#clearCache').click();await clearManaged;await textHas(page,'cacheSummary','Bases locais removidas');await textHas(page,'managedStatus','Nenhum lote gerenciado');
   console.log('PASS: manifesto gerenciado, hashes de bytes, rejeição de replay, persistência e limpeza');
   // Round engine: synthetic calendar for two rounds in 2027 and same player IDs.
@@ -516,7 +523,7 @@ async function main(){
   await page.locator('#mode').selectOption('transition');assert.deepEqual(await page.evaluate(()=>{const valid=M.find(m=>m.v),invalid=M.find(m=>!m.v);return {valid:calc(valid.a,valid.x[0],roles[0],valid.b),invalid:calc(invalid.a,invalid.x[0],roles[0],invalid.b)}}),{valid:3,invalid:null});
   await page.locator('#transitionPreview').click();assert.equal(await page.locator('#transitionTeamRows tr').count(),11);await textHas(page,'transitionResult','sem técnico');
   await visualShot(page,'#transitionCenter','visual-season-transition.png');
-  const readiness2027=await page.evaluate(()=>currentReadiness());assert.equal(readiness2027.season,2027);assert.equal(readiness2027.round,1);assert.equal(readiness2027.officialStatus,'not-verified');assert.equal(readiness2027.checks.find(c=>c.id==='integrity').status,'ok');assert.equal(readiness2027.checks.find(c=>c.id==='market').status,'attention');assert.equal(readiness2027.checks.find(c=>c.id==='history').status,'pending');
+  const readiness2027=await page.evaluate(()=>currentReadiness());assert.equal(readiness2027.season,2027);assert.equal(readiness2027.round,1);assert.equal(readiness2027.officialStatus,'not-verified');assert.equal(readiness2027.checks.find(c=>c.id==='integrity').status,'ok');assert.equal(readiness2027.checks.find(c=>c.id==='market').status,'attention');assert.equal(readiness2027.checks.find(c=>c.id==='history').status,'ok');
   await visualShot(page,'#readinessCenter','visual-operational-readiness.png');
   const oldForecast=structuredClone(forecast);oldForecast.payload.appVersion='V0.9.9';oldForecast.sha256=await page.evaluate(async p=>(await digestData(p)).sha256,oldForecast.payload);await upload(page,'forecastFile',oldForecast);await textHas(page,'forecastReview','Registro íntegro');
   console.log('PASS: prontidão R1, ressalvas de mercado e compatibilidade de previsões anteriores');

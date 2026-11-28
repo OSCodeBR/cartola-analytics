@@ -5,6 +5,13 @@ class MemoryStore{constructor(){this.files=new Map();this.pointer=null;this.etag
 (async()=>{const store=new MemoryStore(),a=fixture(),opts=(n,day)=>({version:n.repeat(32),now:'2027-03-0'+day+'T12:00:00Z'});const first=await publish(store,a,opts('a',3));assert.equal(first.status,'published');assert.equal(store.files.size,3);assert.deepEqual((await loadPrevious(store)).records,a);assert.equal((await publish(store,a,opts('b',4))).status,'unchanged');assert.equal(store.files.size,3);
 const before=Buffer.from(store.pointer),b=fixture(8);store.fail=true;await assert.rejects(publish(store,b,opts('c',4)),/fixture failure/);assert.deepEqual(store.pointer,before);store.fail=false;store.race=true;await assert.rejects(publish(store,b,opts('d',4)),/CAS conflict/);assert.deepEqual(store.pointer,before);store.race=false;await publish(store,b,opts('e',4));assert.equal((await loadPrevious(store)).manifest.rodada,8);assert.equal(store.files.size,11);
 await assert.rejects(publish(store,a,opts('f',5)),/anterior|incompleto/);const bad=fixture(8);bad.historico=[{...bad.historico[0],atleta_id:'2'}];await assert.rejects(publish(store,bad,opts('f',5)),/registro ausente/);const future=fixture(8);future.historico[0].rodada=8;assert.throws(()=>planRelease(future),/atual ou futura/);const wrong=fixture(8);wrong.mercado.rodada=7;assert.throws(()=>planRelease(wrong),/incompatível/);
+const opening = fixture();
+opening.calendario.atual.rodada = opening.calendario.rodadas[0].rodada = opening.mercado.rodada = 1;
+opening.historico = [];
+const openingStore = new MemoryStore();
+await publish(openingStore, opening);
+assert.deepEqual((await loadPrevious(openingStore)).records.historico, []);
+assert.throws(()=>planRelease({...fixture(),historico:[]}), /rodada 1/);
 const entry=(await loadPrevious(store)).manifest.files.historico;store.files.set(entry.path,Buffer.from('corrompido'));await assert.rejects(loadPrevious(store),/divergente/);
 const urls={calendario:'https://fixture.invalid/c',historico:'https://fixture.invalid/h',mercado:'https://fixture.invalid/m'},map={c:a.calendario,h:a.historico,m:a.mercado};const from=await fetchSources(urls,async u=>new Response(JSON.stringify(map[u.at(-1)])));assert.deepEqual(from,a);await assert.rejects(fetchSources({...urls,calendario:'http://fixture.invalid/c'},async()=>{throw Error('must not fetch')}),/HTTPS/);await assert.rejects(fetchSources(urls,async()=>new Response('',{status:503})),/HTTP 503/);
 assert.throws(()=>s3Store({bucket:'abc',prefix:'data',region:'us-east-1',cli:()=>JSON.stringify({Status:'Suspended'})}),/versionamento/);

@@ -15,3 +15,9 @@ Baseline imediatamente anterior à V1.0.0: V0.9.9, 906ccd861b6a1bff342a9efa3c881
 Node 22, Python 3 e Chromium do Playwright. npm install --package-lock-only --ignore-scripts --no-audit; npm audit --audit-level=high; npm ci --ignore-scripts --no-audit; npx playwright install chromium. npm test; python3 -m unittest discover -s tests -p 'test_collectors.py' -v; npm run browser. Simule pacote com mkdir -p _site; cp index.html _site/; cp -r assets _site/; node tests/release.cjs. Execute em checkout limpo. Nenhum teste exige API Cartola.
 ## Limites
 Não há backend permanente, automação real autorizada ou validação prospectiva. O hash não autentica a origem. Backups integrados não incluem configuração de feeds. Não publique dados brutos nem habilite CARTOLA_DATA_AUTHORIZED sem autorização expressa.
+
+### Coleta de encerramento e abertura
+
+Na coleta legada de 2026, confira o resumo da execução e a auditoria por rodada. Se alguma rodada esperada falhar ou voltar sem registros verificáveis, a execução termina com erro e preserva os arquivos para diagnóstico. Na R38, o coletor inclui a R37 e só incorpora a própria R38 quando a resposta de pontuação da rodada traz `finalizada: true`.
+
+Na abertura de uma temporada sem histórico anterior, importe o calendário da R1 antes do histórico vazio (`[]`) ou sincronize os três arquivos em um lote gerenciado. As projeções continuam condicionadas à amostra de cada motor. Uma importação manual após a sincronização retira a confirmação do lote ativo até que as três bases voltem a pertencer à mesma versão gerenciada.

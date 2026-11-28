@@ -1,7 +1,7 @@
 // Readiness report contains only aggregate counts/status; no source URL or athlete data.
 function currentReadiness(){
  const rows=currentHistory(),keys=['manifest','calendario','historico','mercado'];
- return assessReadiness({season:activeRound.temporada,round:activeRound.rodada,current:roundKey(activeRound)===roundKey(CALENDAR.atual),storage:dbReady,integrityError,hashes:Object.fromEntries(BASE_KEYS.map(k=>[k,integrityMeta[k]?.sha256||null])),historyRows:rows.length,historyRounds:new Set(rows.map(r=>r.rodada)).size,validGames:M.filter(m=>m.v).length,market:MARKET?{compatible:marketCompatible(),collectedAt:MARKET.coletado_em}:null,feeds:keys.filter(k=>feedConfig[k]),feedErrors:[...keys,'lote'].filter(k=>feedAudit[k]?.error),managedMatches:!!feedConfig.manifest&&managedRelease?.url===feedConfig.manifest,now:Date.now()});
+ return assessReadiness({season:activeRound.temporada,round:activeRound.rodada,current:roundKey(activeRound)===roundKey(CALENDAR.atual),storage:dbReady,integrityError,hashes:Object.fromEntries(BASE_KEYS.map(k=>[k,integrityMeta[k]?.sha256||null])),historyRows:rows.length,historyRounds:new Set(rows.map(r=>r.rodada)).size,validGames:M.filter(m=>m.v).length,market:MARKET?{compatible:marketCompatible(),collectedAt:MARKET.coletado_em}:null,feeds:keys.filter(k=>feedConfig[k]),feedErrors:[...keys,'lote'].filter(k=>feedAudit[k]?.error),managedMatches:managedBasesActive(),now:Date.now()});
 }
 function renderReadiness(){
  const r=currentReadiness(),labels={ok:'Disponível',attention:'Atenção',pending:'Pendente'};
