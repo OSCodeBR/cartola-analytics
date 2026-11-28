@@ -86,6 +86,22 @@ async function main(){
    assert.equal(await page.evaluate(()=>MARKET.atletas[0].preco),6);
    assert.equal(await page.evaluate(()=>MARKET.rodada),37);
   }
+  // Trigger the same callback used by the periodic visible-page timer.
+  mode='ok';const beforeTick=marketCalls;
+  await page.evaluate(()=>{lastAttempt=Date.now()-FEED_INTERVAL;feedTick()});
+  await textHas(page,'feedState','mercado: atualizado');assert.ok(marketCalls>beforeTick);
+  await textHas(page,'feedHealth','último sucesso');
+  const restoreConfirm=page.waitForEvent('dialog').then(d=>d.accept());
+  await page.locator('#backupRestore').click();await restoreConfirm;
+  await textHas(page,'feedState','Versão anterior recuperada');
+  assert.equal(await page.evaluate(()=>MARKET.atletas[0].preco),5);
+  const afterRestore=marketCalls;await page.reload();
+  await textHas(page,'feedState','Nenhuma fonte autorizada configurada');
+  assert.equal(marketCalls,afterRestore);assert.equal(await page.evaluate(()=>MARKET.atletas[0].preco),5);
+  await page.getByText('Sincronização automática — fonte autorizada',{exact:true}).click();
+  await page.locator('#feedHistory').fill(origin+'/historico.json');await page.locator('#feedMarket').fill(origin+'/mercado.json');
+  await page.locator('#feedSave').click();await textHas(page,'feedState','mercado: atualizado');
+  console.log('PASS: atualização periódica, auditoria e restauração persistente da versão anterior');
   await page.locator('#feedRemove').click();await textHas(page,'feedState','Sincronização desativada');
   const last=marketCalls;await page.reload();await textHas(page,'feedState','Nenhuma fonte autorizada configurada');assert.equal(marketCalls,last);
   console.log('PASS: sincronização simulada, restauração e rejeição de 503, snapshot antigo e rodada incompatível');
