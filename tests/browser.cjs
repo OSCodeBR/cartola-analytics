@@ -416,6 +416,7 @@ async function main(){
   const marketUrl=new URL(m.files.mercado.path,managedUrl).href;const good=managedResponses.get(marketUrl);managedResponses.set(marketUrl,good.replace(/"preco":([0-9])/,(_,n)=>'"preco":'+(n==='9'?'8':'9')));await page.locator('#feedRefresh').click();await textHas(page,'feedState','divergente no lote');assert.equal(await page.evaluate(()=>integrityMeta.historico.sha256),savedHash);managedResponses.set(marketUrl,good);
   managedResponses.set(managedUrl,JSON.stringify({...m,version:'b'.repeat(32),publishedAt:'2026-11-27T12:00:00Z',files:Object.fromEntries(Object.entries(m.files).map(([k,v])=>[k,{...v,path:'releases/'+'b'.repeat(32)+'/'+k+'.json'}]))}));await page.locator('#feedRefresh').click();await textHas(page,'feedState','Manifesto anterior');managedResponses.set(managedUrl,JSON.stringify(m));
   await page.reload();await textHas(page,'feedState','Lote gerenciado atualizado');await textHas(page,'managedStatus','aaaaaaaaaaaa');
+  await page.getByText('Sincronização automática — fonte autorizada',{exact:true}).click();
   await upload(page,'marketFile',batch.mercado);
   await textHas(page,'managedStatus','nenhum lote confirmado');
   assert.equal(await page.evaluate(()=>currentReadiness().checks.find(c=>c.id==='feeds').status),'attention');
