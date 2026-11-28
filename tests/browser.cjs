@@ -145,6 +145,8 @@ async function main(){
   assert.equal(await matchCard.locator('.player').count(),22);
   assert.equal(await matchCard.locator('.player[aria-pressed=true]').count(),1);
   assert.equal(await detail.locator('.profile-kpi').count(),6);
+  await matchCard.locator('.match-profile-jump').click();
+  assert.ok(await detail.evaluate(el=>document.activeElement===el));
   assert.equal(await detail.locator('.profile-chart svg rect').count(),5);
   await matchCard.locator('.match-expand').click();
   assert.equal(await matchCard.locator('.match-expand').getAttribute('aria-expanded'),'true');
@@ -280,6 +282,17 @@ async function main(){
   await visualShot(page,'#squadVisual .squad-pitch','visual-smart-team-mobile.png');
   await page.setViewportSize({width:1440,height:900});
   console.log('PASS: Smart Team Experience, sete formações, quotas, capitão, banco e responsividade');
+  const preserved=await page.evaluate(()=>({team:portalResults.team,mc:portalResults.mc,cap:portalResults.captain,res:portalResults.reserve}));
+  await page.locator('#filter').selectOption('valid');
+  assert.equal(await page.locator('#grid .pitch').count(),7);
+  await page.locator('#search').fill('ZZZZ inexistente');
+  await textHas(page,'grid','Nenhuma partida corresponde');
+  await page.locator('#search').fill('');
+  await page.locator('#filter').selectOption('all');
+  await page.locator('#mode').selectOption('mean');
+  assert.deepEqual(await page.evaluate(()=>({team:portalResults.team,mc:portalResults.mc,cap:portalResults.captain,res:portalResults.reserve})),preserved);
+  await page.locator('#mode').selectOption('calibrated');
+  console.log('PASS: filtros e indicadores preservam resultados analíticos; busca sem resultados e perfil acessível');
   await page.locator('#primaryNav a[data-module="portal"]').click();
   await page.waitForFunction(()=>location.hash==='#portal');
   await visualShot(page,'#portal','visual-portal-populated.png');
