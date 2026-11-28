@@ -1,0 +1,33 @@
+name: StrikerAPI — Benchmark R27 (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Confirmo termos de uso, autorização aplicável, relatório agregado público e até 52 créditos por tentativa'
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: striker-benchmark-r27
+  cancel-in-progress: false
+jobs:
+  benchmark:
+    if: ${{ github.ref == 'refs/heads/main' && inputs.confirm == true }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '22'
+      - name: Verificar piloto offline
+        run: node tests/striker-pilot.cjs
+      - name: Executar benchmark autorizado (somente agregados)
+        env:
+          STRIKER_API_KEY: ${{ secrets.STRIKER_API_KEY }}
+          STRIKER_BENCHMARK_CONFIRMED: 'true'
+        run: node tools/striker-pilot.cjs

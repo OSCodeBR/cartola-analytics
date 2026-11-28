@@ -170,6 +170,9 @@ A interface inicia com o snapshot da rodada 37 de 2026 e aceita calendários mul
 - StrikerAPI é primeira candidata de teste; dados brutos proibidos de redistribuir. Auditor offline local de respostas privadas, sem rede, com cobertura, zeros/nulos/inválidos e divergência de placar. Nenhuma API autenticada consultada, nenhuma chave criada, nenhuma coleta ativada. Ver [SOURCE-DISCOVERY](docs/SOURCE-DISCOVERY.md).
 - Arquitetura atual de manifesto anônimo não aceita dados brutos licenciados para uso privado. Nova infraestrutura privada será avaliada após benchmark; nenhuma migração dos motores.
 
+## V1.1.2 — piloto de benchmark (preparação)
+- Workflow manual StrikerAPI — Benchmark R27, até 52 créditos por tentativa, sem retry e sem arquivos brutos; exige secret e confirmação explícita. Relatório agregado em logs do repositório público, não executar se direitos não permitirem. Sem alteração do número da versão da interface até o benchmark real. [Instruções](docs/STRIKER-PILOT.md).
+
 ## Publicação e testes
 - As quatro workflows usam ações fixadas por SHA imutável, com versão de referência em comentário. Runtime das ações Node.js 24; aplicação/testes permanecem Node.js 22. upload-pages-artifact v5 atualiza também a dependência transitiva de upload. Não foram alteradas as guardas de autorização; workflows de coleta real permanecem condicionais.
 GitHub Pages usa .github/workflows/static.yml. O deploy exige testes de regressão Node, compilação Python e homologação Playwright em Chromium; publica index.html e assets estáticos, sem bases locais, dados brutos, coletores ou testes.

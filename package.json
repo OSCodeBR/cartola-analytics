@@ -7,7 +7,7 @@
     "playwright": "1.56.1"
   },
   "scripts": {
-    "test": "node tests/smoke.cjs && node tests/engines.cjs && node tests/data-automation.cjs && node tests/statistical-validation.cjs && node tests/probability-calibration.cjs && node tests/season-transition.cjs && node tests/operational-readiness.cjs && node tests/authorization-preflight.cjs && node tests/source-discovery.cjs",
+    "test": "node tests/smoke.cjs && node tests/engines.cjs && node tests/data-automation.cjs && node tests/statistical-validation.cjs && node tests/probability-calibration.cjs && node tests/season-transition.cjs && node tests/operational-readiness.cjs && node tests/authorization-preflight.cjs && node tests/source-discovery.cjs && node tests/striker-pilot.cjs",
     "browser": "node tests/browser.cjs"
   }
 }

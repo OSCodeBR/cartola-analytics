@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict');
+const {runPilot}=require('../tools/striker-pilot.cjs');
+const plan=require('../research/benchmark-round27.json');
+const games=plan.matches.map((m,i)=>({game_id:String(i),season:2026,league:'brazil',status:'final',starts_at:m.date+'T18:00:00Z',home:{team_id:'h'+i,name:m.home,score:m.score[0]},away:{team_id:'a'+i,name:m.away,score:m.score[1]}}));
+let calls=[];
+const fetcher=async(url,options)=>{calls.push(url);assert.equal(options.headers['x-api-key'],'fixture-key');assert.equal(options.redirect,'error');const body=JSON.parse(options.body);let data;if(url.endsWith('list_games')){assert.equal(body.league,'brazil');assert.equal(body.season,2026);data={games,next_offset:null}}else{assert.equal(body.league,'brazil');const game=games.find(g=>g.game_id===body.game_id);data={game,players:[{player_id:'p',team_id:game.home.team_id,starter:true,goals:1}],odds:[{private:'not-exported'}]}}return new Response(JSON.stringify({data}))};
+(async()=>{const args={apiKey:'fixture-key',confirmed:true,fetcher,delay:async()=>{}};
+ await assert.rejects(runPilot({...args,confirmed:false}),/Confirmação/);await assert.rejects(runPilot({...args,apiKey:''}),/Secret/);assert.equal(calls.length,0);
+ const r=await runPilot(args);assert.equal(r.status,'completed');assert.equal(r.estimatedMaxCredits,52);assert.equal(r.calls,11);assert.equal(r.report.games,10);assert.equal(r.report.scoreAgreements,10);assert.equal(calls.length,11);assert.ok(!JSON.stringify(r).includes('fixture-key'));assert.ok(!JSON.stringify(r).includes('not-exported'));assert.ok(!JSON.stringify(r).includes('player_id'));
+ let partial=0;const p=await runPilot({...args,fetcher:async()=>{partial++;return new Response(JSON.stringify({data:{games:games.slice(1),next_offset:null}}))}});assert.equal(p.status,'mapping-incomplete');assert.equal(partial,1);assert.equal(p.estimatedMaxCredits,2);
+ let failed=0;await assert.rejects(runPilot({...args,fetcher:async()=>{failed++;return new Response('',{status:401})}}),/HTTP 401/);assert.equal(failed,1);
+ await assert.rejects(runPilot({...args,fetcher:async()=>new Response(JSON.stringify({data:{games,next_offset:50}}))}),/paginada/);
+ console.log('PASS: piloto StrikerAPI offline, confirmação, segredo, limite de 52 créditos, mapeamento e interrupção sem retry');
+})().catch(e=>{console.error(e);process.exitCode=1});
