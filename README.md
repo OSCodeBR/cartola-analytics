@@ -98,7 +98,7 @@ A interface inicia com o snapshot da rodada 37 de 2026 e aceita calendários mul
 - Modos compacto, padrão e detalhado com preferência local persistida; ajustes de espaçamento, tipografia, contraste de texto auxiliar, foco visível, rótulos de filtros e link de salto ao conteúdo. Teste de overflow em 320, 390, 768, 1440 e 1920 px nas três densidades. Não constitui certificação integral de acessibilidade.
 - Monte Carlo movido para o Laboratório, com atalhos nos módulos de capitão e reserva. Mesmos IDs, controles e motores. Ajustes táticos positivos abaixo da precisão de apresentação não são exibidos como +0,00; ruído numérico abaixo de 1e-9 é descartado no destaque.
 - Identidade própria com siglas e iniciais: fotografias e escudos externos não incorporados sem autorização comprovada. Sem nova coleta de dados. Candidato de release visual, não V1.0 operacional.
-- Capturas adicionais de densidade e navegação, com dados sintéticos. Homologação Chromium e inspeção das novas imagens pendentes.
+- Capturas adicionais de densidade e navegação, com dados sintéticos. A execução 46108061325 detectou overflow dos campinhos em 320 px no modo compacto: a largura automática herdava a altura mínima através do aspect-ratio. Correção: largura explícita limitada ao contêiner, box-sizing e altura mobile independente; teste de 320 px preservado, agora com diagnóstico de largura e verificação de cada campo. Nova homologação Chromium e inspeção das imagens pendentes.
 
 ## Publicação e testes
 GitHub Pages usa .github/workflows/static.yml. O deploy exige testes de regressão Node, compilação Python e homologação Playwright em Chromium; publica apenas index.html.

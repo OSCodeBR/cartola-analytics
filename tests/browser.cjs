@@ -84,7 +84,9 @@ async function main(){
     await page.setViewportSize({width,height:900});
     for(const mode of ['compact','standard','detail']){
       await page.locator('#densitySelect').selectOption(mode);
-      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),width+' '+mode+' overflow');
+      const layout=await page.evaluate(()=>({width:window.innerWidth,scroll:document.documentElement.scrollWidth,pitches:[...document.querySelectorAll('#grid .pitch')].map(p=>({width:p.getBoundingClientRect().width,parent:p.parentElement.getBoundingClientRect().width})),overflow:[...document.querySelectorAll('main *')].filter(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.right>window.innerWidth+1&&!el.closest('table, [style*="overflow"], .detail')}).slice(0,12).map(el=>({tag:el.tagName,id:el.id,cls:typeof el.className==='string'?el.className:'svg',right:Math.round(el.getBoundingClientRect().right)}))}));
+      assert.ok(layout.scroll<=layout.width+1,width+' '+mode+' overflow: '+JSON.stringify(layout));
+      assert.ok(layout.pitches.every(p=>p.width<=p.parent+1),width+' '+mode+' pitch exceeds container');
     }
   }
   await page.setViewportSize({width:1440,height:900});
