@@ -162,6 +162,26 @@ async function main(){
   await upload(page,'calendarFile',{...calendarFixture,rodadas:[r7,r7,r8]});await invalidCalendar;
   await textHas(page,'roundTitle','Rodada 8');
   console.log('PASS: calendário sincronizado, transição entre rodadas e temporadas, isolamento temporal e restauração');
+  await textHas(page,'predictiveState','M01 Média histórica');
+  await page.getByText('Sincronização automática — fonte autorizada',{exact:true}).click();
+  await page.locator('#feedRemove').click();await textHas(page,'feedState','Sincronização desativada');
+  const full=legacy.filter(x=>x.rodada===1&&[matches[3].a,matches[3].b,matches[4].a,matches[4].b].includes(x.clube));
+  assert.equal(full.length,44);
+  const learning=Array.from({length:36},(_,i)=>i+1).flatMap(rd=>full.map((x,i)=>({...x,temporada:2027,rodada:rd,pontos:i/20+rd/2})));
+  const r37={temporada:2027,rodada:37,coletado_em:'2027-11-27T10:00:00Z',jogos:matches};
+  await upload(page,'calendarFile',{atual:{temporada:2027,rodada:37},rodadas:[r7,r8,r37]});
+  await textHas(page,'roundTitle','Rodada 37');
+  await upload(page,'file',learning);await textHas(page,'predictiveState','Alternativo aprovado');
+  await textHas(page,'predictiveCoverage','verificação 264/264');
+  assert.equal(await page.locator('#predictiveRows tr').count(),6);
+  await upload(page,'marketFile',{...fixture.market,rodada:37,coletado_em:'2027-11-27T12:00:00Z'});
+  await textHas(page,'teamCoverage','Candidatos elegíveis');
+  await page.locator('#mode').selectOption('predictive');
+  const check=await page.evaluate(()=>{const candidate=teamPool().find(p=>p.pos!=='TEC'),rows=byId.get(candidate.id),m=M.find(x=>x.a===candidate.club||x.b===candidate.club),mando=m.a===candidate.club?'casa':'fora',o=mando==='casa'?m.b:m.a;return {active:modelState.active,p:candidate.pe,base:pointsMean(rows),expected:operationalPrediction(rows,candidate.pos,o,mando)}});
+  assert.notEqual(check.active,0);assert.notEqual(check.p,check.base);assert.equal(check.p,check.expected);
+  await page.locator('#teamBudget').fill('150');await page.locator('#teamFormation').selectOption('4-3-3');await page.locator('#teamGenerate').click();await textHas(page,'teamResult','pontos estimados');assert.equal(await page.locator('#teamResult table tr').count(),13);
+  await page.locator('#roundSelect').selectOption('7');await textHas(page,'predictiveState','M01 Média histórica');
+  console.log('PASS: seis modelos, promoção temporal, integração do modelo ao Smart Team e fallback em rodada anterior');
   assert.deepEqual(errors,[]);
   console.log('PASS: limpeza persistente e ausência de erros JavaScript');
  }catch(e){fs.mkdirSync('qa-results',{recursive:true});await page.screenshot({path:'qa-results/failure.png',fullPage:true}).catch(()=>{});throw e}
