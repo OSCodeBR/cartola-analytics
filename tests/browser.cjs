@@ -130,6 +130,21 @@ async function main(){
   await page.locator('#captainObjective').selectOption('strategy');
   assert.equal(await page.locator('#captainResult').textContent(),'');
   console.log('PASS: Smart Captain, onze candidatos, cenários pareados, objetivos e comparação manual');
+  await page.locator('#mcCount').selectOption('1000');
+  await page.locator('#teamFormation').selectOption('4-3-3');
+  await page.locator('#reserveRun').click();await textHas(page,'reserveResult','Banco recomendado');
+  assert.equal(await page.locator('#reserveResult > div table tbody tr').count(),5);
+  assert.equal(await page.locator('#reserveResult details').count(),5);
+  await textHas(page,'reserveResult','Custo inicial dos titulares e técnico');
+  const reserveFirst=await page.locator('#reserveResult').innerHTML();
+  await page.locator('#reserveRun').click();assert.equal(await page.locator('#reserveResult').innerHTML(),reserveFirst);
+  await page.locator('#teamFormation').selectOption('3-4-3');assert.equal(await page.locator('#reserveResult').textContent(),'');
+  await page.locator('#reserveRun').click();assert.equal(await page.locator('#reserveResult > div table tbody tr').count(),4);
+  assert.equal(await page.locator('#reserveResult details').count(),4);
+  await page.locator('#teamFormation').selectOption('4-3-3');
+  await page.locator('#mcCount').selectOption('10000');
+  console.log('PASS: Smart Reserve, elegibilidade, cinco/quatro posições, ranking e reprodutibilidade');
+
 
 
   await page.locator('#teamBudget').fill('59');await page.locator('#teamGenerate').click();await textHas(page,'teamResult','Nenhuma escalação completa');
