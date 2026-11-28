@@ -34,6 +34,31 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual((rows[0]['atleta_id'],rows[0]['mando'],rows[0]['adversario'],rows[0]['pontos']),('10','casa','BBB',-2.5))
         self.assertEqual((rows[1]['clube'],rows[1]['mando'],rows[1]['adversario']),('BBB','fora','AAA'))
         self.assertEqual(self.read('coleta/auditoria.json')['1']['registros'],2)
+    def test_shared_nickname_different_ids(self):
+        self.history({'rodada':1,'atletas':{'10':PLAYER,'11':PLAYER}})
+        self.assertEqual([r['atleta_id'] for r in self.read('coleta/historico.json')], ['10','11'])
+
+    def test_partial_run_preserves_diagnostics_and_fails(self):
+        with self.assertRaises(SystemExit):
+            self.history({'rodada':1,'atletas':{'10':PLAYER}}, current=3)
+        self.assertEqual(len(self.read('coleta/historico.json')), 1)
+        self.assertIn('erro', self.read('coleta/auditoria.json')['2'])
+
+    def test_last_round_requires_explicit_final_score(self):
+        for final in (False, None, True):
+            def response(path):
+                if path == 'clubes': return CLUBS
+                if path == 'mercado/status': return {'rodada_atual':38}
+                rd = int(path.split('/')[-1])
+                if path.startswith('partidas/'): return {**MATCH,'rodada':rd}
+                payload = {'rodada':rd,'atletas':{'10':PLAYER}}
+                if final is not None: payload['finalizada'] = rd < 38 or final
+                return payload
+            with self.subTest(final=final), patch.object(coletar, 'P', self.root), patch.object(coletar,'get',side_effect=response), patch.object(coletar.time,'sleep'):
+                coletar.main()
+                expected_last = 38 if final is True else 37
+                self.assertEqual([r['rodada'] for r in self.read('coleta/historico.json')], list(range(1,expected_last+1)))
+
     def test_wrong_round(self):
         with self.assertRaises(SystemExit): self.history({'rodada':2,'atletas':{'10':PLAYER}})
         self.assertIn('rodada',self.read('coleta/auditoria.json')['1']['erro'])
