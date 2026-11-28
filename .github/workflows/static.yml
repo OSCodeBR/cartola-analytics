@@ -56,6 +56,13 @@ jobs:
           path: qa-results/
           if-no-files-found: ignore
           retention-days: 7
+      - name: Guardar evidências visuais da homologação
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-qa-${{ github.run_id }}-${{ github.run_attempt }}
+          path: qa-results/visual-*.png
+          if-no-files-found: error
+          retention-days: 7
       - name: Preparar apenas arquivos públicos do site
         run: |
           mkdir -p _site
