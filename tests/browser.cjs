@@ -6,6 +6,7 @@ const html=fs.readFileSync('index.html','utf8');
 const server=http.createServer((req,res)=>{if(req.url==='/'||req.url==='/index.html'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end(html)}else{res.writeHead(404);res.end()}});
 const textHas=(page,id,value)=>page.waitForFunction(([id,value])=>document.getElementById(id).textContent.includes(value),[id,value]);
 const upload=(page,id,data)=>page.locator('#'+id).setInputFiles({name:id+'.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))});
+async function visualShot(page,selector,path){await page.locator(selector).evaluate(el=>{document.activeElement?.blur();const shell=document.querySelector('.app-shell');window.scrollTo(0,Math.max(0,window.scrollY+el.getBoundingClientRect().top-shell.getBoundingClientRect().height-12))});await page.waitForTimeout(500);await page.screenshot({path:'qa-results/'+path})}
 async function main(){
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const url='http://127.0.0.1:'+server.address().port+'/';
@@ -72,6 +73,27 @@ async function main(){
   assert.ok(await page.locator('#grid .pitch').first().evaluate(el=>el.getBoundingClientRect().width<=window.innerWidth),'Campinho responsivo');
   await page.setViewportSize({width:1440,height:900});
   await page.locator('#primaryNav a[data-module="portal"]').click();
+  await page.locator('#densitySelect').selectOption('compact');
+  assert.equal(await page.locator('body').getAttribute('data-density'),'compact');
+  await visualShot(page,'#portal','visual-density-compact.png');
+  await page.reload();await page.waitForFunction(()=>document.body.dataset.density==='compact');
+  await page.locator('#densitySelect').selectOption('detail');
+  assert.equal(await page.locator('body').getAttribute('data-density'),'detail');
+  await visualShot(page,'#portal','visual-density-detail.png');
+  for(const width of [320,390,768,1440,1920]){
+    await page.setViewportSize({width,height:900});
+    for(const mode of ['compact','standard','detail']){
+      await page.locator('#densitySelect').selectOption(mode);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),width+' '+mode+' overflow');
+    }
+  }
+  await page.setViewportSize({width:1440,height:900});
+  await page.locator('#densitySelect').selectOption('standard');
+  await visualShot(page,'#monteCarloCenter','visual-lab-navigation.png');
+  await page.waitForFunction(()=>document.querySelector('#primaryNav [aria-current=true]')?.dataset.module==='lab');
+  await page.locator('#primaryNav a[data-module="portal"]').click();
+  await page.waitForFunction(()=>location.hash==='#portal');
+  console.log('PASS: Final Polish, três densidades persistentes, cinco larguras e navegação por rolagem');
   console.log('PASS: navegação em dois níveis, seis módulos, sincronização acessível e viewport móvel');
   assert.equal(await page.locator('#grid .pitch').count(),10);
   assert.equal(await page.locator('#grid .player').count(),220);
@@ -125,13 +147,13 @@ async function main(){
   await matchCard.locator('.match-expand').click();
   assert.equal(await matchCard.locator('.match-expand').getAttribute('aria-expanded'),'true');
   assert.ok(await matchCard.evaluate(el=>el.classList.contains('is-expanded')));
-  await page.screenshot({path:'qa-results/visual-match-center.png'});
+  await visualShot(page,'#grid .match-card:nth-child(4)','visual-match-center.png');
   await matchCard.locator('.match-expand').click();
   assert.equal(await matchCard.locator('.match-expand').getAttribute('aria-expanded'),'false');
   await page.setViewportSize({width:390,height:844});
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),'Match Center sem overflow global mobile');
   await matchCard.scrollIntoViewIfNeeded();
-  await page.screenshot({path:'qa-results/visual-match-mobile.png'});
+  await visualShot(page,'#grid .match-card:nth-child(4)','visual-match-mobile.png');
   await page.setViewportSize({width:1440,height:900});
   console.log('PASS: Match Center, 22 atletas, perfil, gráfico histórico, expansão e mobile');
   console.log('PASS: inteligência tática, filtros, amostra mínima, ranking e painel de scouts');
@@ -190,10 +212,10 @@ async function main(){
   assert.equal(await page.locator('#mcOverview svg circle').count(),4);
   assert.equal(await page.locator('#mcOverview .lab-risk-legend div').count(),4);
   await page.locator('#mcOverview').scrollIntoViewIfNeeded();
-  await page.screenshot({path:'qa-results/visual-analytics-lab.png'});
+  await visualShot(page,'#mcOverview','visual-analytics-lab.png');
   await page.setViewportSize({width:390,height:844});
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),'Analytics Lab sem overflow global mobile');
-  await page.screenshot({path:'qa-results/visual-analytics-mobile.png'});
+  await visualShot(page,'#mcOverview','visual-analytics-mobile.png');
   await page.setViewportSize({width:1440,height:900});
   await textHas(page,'mcResult','Bônus médio');await textHas(page,'mcResult','Blocos conjuntos');
   await page.locator('#mcSeed').fill('-1');await page.locator('#mcRun').click();await textHas(page,'mcResult','semente inteira');await textHas(page,'mcOverview','Execute Monte Carlo');
@@ -249,16 +271,16 @@ async function main(){
   assert.equal(await page.locator('#squadVisual .squad-reserve[data-player-id]').count(),await page.evaluate(()=>visualBank.result.groups.filter(g=>g.chosen).length));
   assert.equal(await page.locator('#squadVisual .squad-reserve.luxury').count(),await page.evaluate(()=>visualBank.result.luxury?1:0));
   await page.locator('#squadVisual').scrollIntoViewIfNeeded();
-  await page.screenshot({path:'qa-results/visual-smart-team.png'});
+  await visualShot(page,'#squadVisual','visual-smart-team.png');
   await page.setViewportSize({width:390,height:844});
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),'Smart Team sem overflow global mobile');
   await page.locator('#squadVisual .squad-pitch').scrollIntoViewIfNeeded();
-  await page.screenshot({path:'qa-results/visual-smart-team-mobile.png'});
+  await visualShot(page,'#squadVisual .squad-pitch','visual-smart-team-mobile.png');
   await page.setViewportSize({width:1440,height:900});
   console.log('PASS: Smart Team Experience, sete formações, quotas, capitão, banco e responsividade');
   await page.locator('#primaryNav a[data-module="portal"]').click();
   await page.waitForFunction(()=>location.hash==='#portal');
-  await page.screenshot({path:'qa-results/visual-portal-populated.png'});
+  await visualShot(page,'#portal','visual-portal-populated.png');
   await page.locator('#mcSeed').fill('2027');
   await page.locator('#mcSeed').press('Tab');
   assert.equal(await page.locator('#portalProbability').textContent(),'—');
@@ -371,7 +393,7 @@ async function main(){
   assert.equal(await page.locator('#modelLab .lab-model-row.active').count(),1);
   assert.equal(await page.locator('#modelLab .lab-model-bar').count(),12);
   await page.locator('#modelLab').scrollIntoViewIfNeeded();
-  await page.screenshot({path:'qa-results/visual-model-comparison.png'});
+  await visualShot(page,'#modelLab','visual-model-comparison.png');
   console.log('PASS: Analytics Lab, histogramas, percentis, frequências, risco-retorno, seis modelos e mobile');
   await upload(page,'marketFile',{...fixture.market,rodada:37,coletado_em:'2027-11-27T12:00:00Z'});
   await textHas(page,'teamCoverage','Candidatos elegíveis');
