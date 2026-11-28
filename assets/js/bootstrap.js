@@ -1,0 +1,1 @@
+render();restoreBases().then(initFeeds);

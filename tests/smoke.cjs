@@ -1,6 +1,9 @@
 const fs=require('node:fs');
 const html=fs.readFileSync('index.html','utf8');
-const js=html.split('<script>')[1].split('</script>')[0];
+const scriptPaths=[...html.matchAll(/<script src="([^"]+)" defer><\/script>/g)].map(m=>m[1]);
+if(!scriptPaths.length||scriptPaths.at(-1)!=='assets/js/ui/navigation.js'||scriptPaths.at(-2)!=='assets/js/bootstrap.js')throw Error('Ordem de inicialização inválida');
+for(const path of scriptPaths)new Function(fs.readFileSync(path,'utf8'));
+const js=scriptPaths.slice(0,-1).map(path=>fs.readFileSync(path,'utf8')).join('\n');
 new Function(js);
 const marker="render();restoreBases().then(initFeeds);";
 if(!js.endsWith(marker))throw Error('Inicialização inesperada');

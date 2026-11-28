@@ -67,6 +67,9 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html _site/index.html
+          cp -r assets _site/assets
+          test -f _site/assets/js/bootstrap.js
+          test -f _site/assets/css/design-system.css
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Definir nome exclusivo do artefato

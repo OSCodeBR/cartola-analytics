@@ -3,7 +3,8 @@ const assert=require('node:assert/strict');
 const http=require('node:http');
 const fs=require('node:fs');
 const html=fs.readFileSync('index.html','utf8');
-const server=http.createServer((req,res)=>{if(req.url==='/'||req.url==='/index.html'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end(html)}else{res.writeHead(404);res.end()}});
+const assetPaths=new Set([...html.matchAll(/(?:src|href)="(assets\/(?:js|css)\/[^"]+)"/g)].map(m=>m[1]));
+const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http://localhost').pathname;if(pathname==='/'||pathname==='/index.html'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end(html);return}const path=pathname.slice(1);if(assetPaths.has(path)){res.writeHead(200,{'Content-Type':path.endsWith('.css')?'text/css; charset=utf-8':'text/javascript; charset=utf-8'});res.end(fs.readFileSync(path));return}res.writeHead(404);res.end()});
 const textHas=(page,id,value)=>page.waitForFunction(([id,value])=>document.getElementById(id).textContent.includes(value),[id,value]);
 const upload=(page,id,data)=>page.locator('#'+id).setInputFiles({name:id+'.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))});
 async function visualShot(page,selector,path){await page.locator(selector).evaluate(el=>{document.activeElement?.blur();const shell=document.querySelector('.app-shell');window.scrollTo(0,Math.max(0,window.scrollY+el.getBoundingClientRect().top-shell.getBoundingClientRect().height-12))});await page.waitForTimeout(500);await page.screenshot({path:'qa-results/'+path})}
@@ -32,7 +33,13 @@ async function main(){
   return route.abort();
  });
  try{
+  const missingAssets=[];page.on('response',r=>{if(r.url().startsWith(url+'assets/')&&r.status()!==200)missingAssets.push(r.url())});
   await page.goto(url);
+  assert.deepEqual(missingAssets,[]);
+  assert.equal(await page.locator('script[src]').count(),18);
+  assert.equal(await page.locator('link[rel=stylesheet]').count(),3);
+  assert.ok(await page.evaluate(()=>typeof optimize==='function'&&typeof simulateTeam==='function'&&typeof calibrateModels==='function'));
+  console.log('PASS: arquitetura modular, carregamento dos ativos e APIs dos motores');
   await textHas(page,'cacheSummary','Armazenamento local disponível');
   await textHas(page,'feedState','Nenhuma fonte autorizada configurada');
   assert.equal(await page.locator('#portalRound').textContent(),'37');
