@@ -83,6 +83,22 @@ async function main(){
    assert.equal(await page.locator('#teamResult table').getByText('★',{exact:false}).count(),1,formation);
    await textHas(page,'teamResult','C$ 60,00');
   }
+  for(const strategy of ['balanced','conservative','aggressive','value']){
+   await page.locator('#teamStrategy').selectOption(strategy);
+   await page.locator('#teamGenerate').click();
+   assert.equal(await page.locator('#teamResult table tr').count(),13);
+   await textHas(page,'teamResult','Objetivo estratégico');
+   await textHas(page,'teamResult','11/11 jogadores');
+  }
+  await page.locator('#teamCompare').click();
+  assert.equal(await page.locator('#teamComparison > div table tbody tr').count(),4);
+  assert.equal(await page.locator('#teamComparison details').count(),4);
+  await textHas(page,'teamComparison','Trocas vs. equilibrado');
+  await page.locator('#teamComparison details').first().locator('summary').click();
+  assert.equal(await page.locator('#teamComparison details').first().locator('table tr').count(),13);
+  await page.locator('#teamStrategy').selectOption('balanced');
+  assert.equal(await page.locator('#teamComparison').textContent(),'');
+  console.log('PASS: quatro estratégias, comparação, métricas de risco e composição');
   await page.locator('#teamBudget').fill('59');await page.locator('#teamGenerate').click();await textHas(page,'teamResult','Nenhuma escalação completa');
   console.log('PASS: importação, IDs, projeções, ranking, backtest, sete formações e orçamento');
   await page.reload();await textHas(page,'cacheSummary','Mercado: salvo neste navegador');await textHas(page,'identitySummary','220/220');
