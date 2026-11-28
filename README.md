@@ -1,17 +1,26 @@
-# Cartola Analytics V0.4
-Laboratório independente, temporada 2026. Interface congelada na rodada 37; a automação atualiza somente o histórico das rodadas 1–36, não as escalações futuras.
+# Cartola Analytics V0.9.0b — auditoria e operação
+Laboratório independente de análise fantasy. Site: https://oscodebr.github.io/cartola-analytics/
+A interface é um snapshot da rodada 37 de 2026; não é um serviço de dados em tempo real.
 
-## Publicação
-Crie um repositório público vazio em https://github.com/new com nome cartola-analytics. No Windows, extraia este ZIP e abra o terminal na pasta. Execute:
+## Uso
+1. Abra o site. Importe os arquivos JSON de histórico e mercado que você tem autorização para utilizar. As bases ficam no IndexedDB do navegador.
+2. Escolha o modo de pontuação, clique nos jogadores para ver comparações e use a auditoria de IDs para identificar pendências.
+3. No Smart Team Builder, informe orçamento, formação e disponibilidade. O otimizador maximiza a soma das médias históricas, com técnico estimado pela média oficial e capitão 1,5x. Não considera banco, risco ou ajustes táticos.
+4. Para sincronização automática, configure URLs HTTPS de JSON de fonte autorizada, com CORS. Não inclua credenciais. O site consulta ao abrir ou ao clicar em sincronizar. Não há fonte pré-configurada.
 
-```powershell
-git init -b main
-git add .
-git commit -m "Cartola Analytics v0.4"
-git remote add origin https://github.com/OSCodeBR/cartola-analytics.git
-git push -u origin main
-```
-No GitHub, Settings > Pages > Deploy from a branch > main > / (root) > Save. Em Actions, selecione Coletar histórico Cartola 2026 > Run workflow. A rotina diária ocorre às 10:15 UTC (07:15 Brasília), sujeito a atrasos do GitHub. O Pages lê historico.json automaticamente; localmente use o importador da página ou python -m http.server 8000.
+## Publicação e testes
+GitHub Pages usa .github/workflows/static.yml. O deploy exige testes de regressão Node e compilação Python; publica apenas index.html.
+Teste local: node tests/smoke.cjs. Usa dados sintéticos, DOM simulado, sete formações, identificação, projeção, duplicidades, backtest, orçamento. Não substitui teste em navegador com IndexedDB real.
+Teste dos coletores: python -m py_compile coletar.py mercado.py (não acessa rede).
 
-## Limitações
-O endpoint histórico é documentado por projeto terceiro e não foi confirmado ao vivo. Respostas sem identificação explícita de rodada são rejeitadas para evitar duplicar pontuações atuais. A coleta não garante completude nem posições táticas detalhadas. Sem dados históricos, a interface mantém médias/projeções de referência e não oferece backtest válido. Verifique a auditoria na aba Actions. O arquivo CSV de modelo permite importar fonte alternativa, após validação. Não há integração automática com Cartola Brasil nesta versão. Não há garantia de que a API permita publicação/redistribuição dos dados: revise os termos antes de tornar o banco público.
+## Coleta e direitos de uso
+Os termos oficiais do Cartola restringem acesso automatizado e extração/redistribuição: https://ajuda.globo/cartola/termos-e-politicas/faq/termo-de-uso.ghtml
+Os workflows coletar.yml e mercado.yml agora exigem variável CARTOLA_DATA_AUTHORIZED igual a true, somente após autorização expressa da fonte. Não habilite para contornar restrições. Resultados anteriores eram artefatos com retenção de sete dias; não são armazenamento definitivo nem alimentam Pages diretamente. Mantenha backup autorizado separado, não publique dados brutos no repositório público.
+
+## Estado e pendências
+- Rodada, confrontos e escalações hardcoded; próximos jogos exigem feed de calendário/escalações autorizado e configuração de temporada.
+- Histórico 1–36: 10.695 registros, 721 IDs, 865 zeros com scout vazio (participação desconhecida), cobertura de 36 rodadas não certifica completude. Mercado 37: 783 atletas; 625 IDs comuns. Auditoria local das regras de vínculo: 189/220 identificados, 137/154 válidos com >=5 registros.
+- Backtest descritivo por ID usa apenas rodadas anteriores; a avaliação anterior por nome não valida os novos vínculos. Recalibrar com holdout temporal e minutos/titularidade.
+- Histórico genérico por categoria; não há duelos individuais observados, xG/xA ou posições táticas históricas.
+- Não há banco SQLite integrado à aplicação publicada; IndexedDB é o banco operacional local.
+- Falta sincronização de fonte real, atualização de rodada e testes completos de navegador, IndexedDB, CORS e publicação. Fotos, escudos, reservas, risco, valorização e integração de fontes complementares estão pendentes.
