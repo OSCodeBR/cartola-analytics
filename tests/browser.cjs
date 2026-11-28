@@ -40,6 +40,17 @@ async function main(){
   assert.equal(await page.locator('link[rel=stylesheet]').count(),3);
   assert.ok(await page.evaluate(()=>typeof optimize==='function'&&typeof simulateTeam==='function'&&typeof calibrateModels==='function'));
   console.log('PASS: arquitetura modular, carregamento dos ativos e APIs dos motores');
+  await page.keyboard.press('Tab');
+  assert.equal(await page.evaluate(()=>document.activeElement?.className),'skip-link');
+  await page.keyboard.press('Enter');
+  assert.equal(await page.evaluate(()=>document.activeElement?.id),'mainContent');
+  await page.evaluate(()=>{document.activeElement.blur();window.scrollTo(0,0)});
+  const contrast=await page.evaluate(()=>{const css=getComputedStyle(document.documentElement),lum=hex=>{const c=hex.trim().slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]},pairs=[];for(const fg of ['--text','--muted','--aux','--green','--blue','--purple','--gold','--danger'])for(const bg of ['--bg','--nav','--panel']){const a=lum(css.getPropertyValue(fg)),b=lum(css.getPropertyValue(bg));pairs.push({fg,bg,ratio:(Math.max(a,b)+.05)/(Math.min(a,b)+.05)})}return pairs});
+  assert.ok(contrast.every(x=>x.ratio>=4.5),JSON.stringify(contrast.filter(x=>x.ratio<4.5)));
+  const unnamed=await page.evaluate(()=>[...document.querySelectorAll('main input,main select')].filter(e=>!e.getAttribute('aria-label')&&!e.getAttribute('aria-labelledby')&&!e.labels?.length).map(e=>e.id));
+  assert.deepEqual(unnamed,[]);
+  fs.mkdirSync('qa-results',{recursive:true});fs.writeFileSync('qa-results/quality-accessibility.json',JSON.stringify({scope:'tokens de cor, nomes de controles estáticos e teclado; não é conformidade WCAG integral',contrast,unnamed},null,2));
+  console.log('PASS: acessibilidade direcionada, 24 pares de cores, rótulos e link de salto por teclado');
   await textHas(page,'cacheSummary','Armazenamento local disponível');
   await textHas(page,'feedState','Nenhuma fonte autorizada configurada');
   assert.equal(await page.locator('#portalRound').textContent(),'37');
@@ -339,6 +350,11 @@ async function main(){
   const blocked=page.waitForEvent('dialog').then(async d=>{assert.match(d.message(),/integridade indisponível/);await d.accept()});await upload(page,'file',fixture.history);await blocked;
   const recover=page.waitForEvent('dialog').then(d=>d.accept());await upload(page,'backupFile',saved);await recover;await textHas(page,'backupStatus','Backup importado e verificado');
   assert.equal(await page.evaluate(()=>H[0].pontos),fixture.history[0].pontos);await textHas(page,'integrityState','SHA-256 verificado');
+  const abortCheck=await page.evaluate(async()=>{const before=await readStore(['generation','historico','mercado','backup:bundle']);const changed=structuredClone(H);changed[0].pontos+=99;const r=await envelope('historico',changed,'fixture');const original=IDBObjectStore.prototype.put;let rejected=false;IDBObjectStore.prototype.put=function(value,key){if(key==='generation')throw new DOMException('fixture quota','QuotaExceededError');return original.call(this,value,key)};try{await atomicWrite({updates:{historico:r}})}catch(e){rejected=e.name==='QuotaExceededError'}finally{IDBObjectStore.prototype.put=original}const after=await readStore(['generation','historico','mercado','backup:bundle']);return {rejected,same:JSON.stringify(before)===JSON.stringify(after)}});
+  assert.deepEqual(abortCheck,{rejected:true,same:true});
+  const limitCheck=await page.evaluate(async()=>{try{await limitedFile({size:98*1024*1024,text:()=>{throw Error('must not read')}});return false}catch(e){return e.message.includes('limite')}});
+  assert.ok(limitCheck);
+  console.log('PASS: rollback de transação abortada, limite de arquivo e preservação de geração');
   console.log('PASS: SHA-256, exportação, rejeição de adulteração, recuperação e concorrência entre abas');
   console.log('PASS: IndexedDB após reload e nova aba; arquivo inválido preserva base');
   await page.getByText('Sincronização automática — fonte autorizada',{exact:true}).click();
@@ -447,6 +463,22 @@ async function main(){
   console.log('PASS: seis modelos, promoção temporal, integração do modelo ao Smart Team e fallback em rodada anterior');
   assert.deepEqual(errors,[]);
   console.log('PASS: limpeza persistente e ausência de erros JavaScript');
+  const profile=fs.mkdtempSync(require('node:path').join(require('node:os').tmpdir(),'cartola-qa-'));
+  let persistent;
+  try{
+   persistent=await chromium.launchPersistentContext(profile,{headless:true});
+   await persistent.route('**/*',r=>r.request().url().startsWith(url)?r.continue():r.abort());
+   let p=persistent.pages()[0]||await persistent.newPage();await p.goto(url);await textHas(p,'feedState','Nenhuma fonte autorizada configurada');
+   await upload(p,'file',legacy);await textHas(p,'cacheSummary','Histórico: salvo neste navegador');
+   const hash=await p.evaluate(()=>integrityMeta.historico.sha256);
+   await persistent.close();persistent=null;
+   persistent=await chromium.launchPersistentContext(profile,{headless:true});
+   await persistent.route('**/*',r=>r.request().url().startsWith(url)?r.continue():r.abort());
+   p=persistent.pages()[0]||await persistent.newPage();await p.goto(url);await textHas(p,'feedState','Nenhuma fonte autorizada configurada');
+   assert.equal(await p.evaluate(()=>integrityMeta.historico.sha256),hash);
+   assert.equal(await p.evaluate(()=>H.length),legacy.length);
+   console.log('PASS: persistência IndexedDB e SHA-256 após encerramento completo e reabertura do Chromium');
+  }finally{if(persistent)await persistent.close();fs.rmSync(profile,{recursive:true,force:true})}
  }catch(e){fs.mkdirSync('qa-results',{recursive:true});await page.screenshot({path:'qa-results/failure.png',fullPage:true}).catch(()=>{});throw e}
  finally{await browser.close();server.close()}
 }
