@@ -1,12 +1,20 @@
-# Cartola Analytics V0.9.0d — sincronização e recuperação
+# Cartola Analytics V0.9.0e — motor dinâmico de rodadas
 Laboratório independente de análise fantasy. Site: https://oscodebr.github.io/cartola-analytics/
-A interface é um snapshot da rodada 37 de 2026; não é um serviço de dados em tempo real.
+A interface inicia com o snapshot da rodada 37 de 2026 e aceita calendários multitemporada autorizados. Não é um serviço de dados em tempo real sem fonte configurada.
 
 ## Uso
-1. Abra o site. Importe os arquivos JSON de histórico e mercado que você tem autorização para utilizar. As bases ficam no IndexedDB do navegador.
+1. Abra o site. Importe os arquivos JSON de calendário, histórico e mercado que você tem autorização para utilizar. As bases ficam no IndexedDB do navegador.
 2. Escolha o modo de pontuação, clique nos jogadores para ver comparações e use a auditoria de IDs para identificar pendências.
 3. No Smart Team Builder, informe orçamento, formação e disponibilidade. O otimizador maximiza a soma das médias históricas, com técnico estimado pela média oficial e capitão 1,5x. Não considera banco, risco ou ajustes táticos.
 4. Para sincronização automática, configure URLs HTTPS de JSON de fonte autorizada, com CORS. Não inclua credenciais. O site consulta ao abrir, manualmente ou a cada 15 minutos enquanto visível (verificação a cada minuto e retorno à aba/conexão quando vencido o intervalo). Exibe último sucesso por fonte, falhas e alerta para mercado com mais de 24 horas. Guarda a versão anterior local de cada base em IndexedDB; recuperar desativa a sincronização. Não há fonte pré-configurada nem armazenamento permanente em servidor. Para uso permanente, mantenha backup externo autorizado.
+
+## Contrato de dados e rodadas
+- Calendário: objeto JSON com atual: {temporada: 2027, rodada: 7} e rodadas: array de objetos {temporada, rodada, coletado_em, jogos}. Cada jogo possui a (sigla mandante), b (sigla visitante), v (0/1, validade para Cartola), x e y (arrays de 11 nomes em ordem 4-3-3: GOL, LD, Z D, Z E, LE, VOL, MC, MEI, PD, CA, PE). São permitidos 1–10 jogos por rodada e cada clube só pode aparecer uma vez. A rodada atual deve existir no calendário.
+- O calendário da fonte deve ser cumulativo, sem remover rodadas já recebidas ou retroceder a rodada atual. A referência embutida de 2026 permanece disponível se não estiver no calendário.
+- Histórico: registros com temporada (inteiro; omitido significa 2026 para compatibilidade), rodada 1–38, atleta_id, clube, jogador, posicao, adversario, mando, pontos, scouts. A sincronização exige que não haja redução de contagem por temporada/rodada. O modelo usa apenas registros da temporada selecionada estritamente anteriores à rodada escolhida.
+- Mercado: formato já aceito, acrescido de temporada (omitido significa 2026). Somente o snapshot operacional mais recente é mantido, além de um backup. A temporada e a rodada devem coincidir com o calendário selecionado para preço/status/otimização. Não existe arquivo completo de snapshots antigos.
+- Seleção manual permite navegar pelas rodadas cadastradas; o botão Seguir rodada atual da fonte volta ao modo automático. Ao recarregar, o sistema segue a rodada atual do calendário restaurado. A referência externa inicial só se aplica ao snapshot embutido; nas demais rodadas usa-se o histórico disponível.
+- O coletor legado continua limitado a 2026. Não configure URLs sem autorização nem invente escalações para completar a estrutura.
 
 ## Publicação e testes
 GitHub Pages usa .github/workflows/static.yml. O deploy exige testes de regressão Node, compilação Python e homologação Playwright em Chromium; publica apenas index.html.
@@ -18,9 +26,9 @@ Os termos oficiais do Cartola restringem acesso automatizado e extração/redist
 Os workflows coletar.yml e mercado.yml agora exigem variável CARTOLA_DATA_AUTHORIZED igual a true, somente após autorização expressa da fonte. Não habilite para contornar restrições. Resultados anteriores eram artefatos com retenção de sete dias; não são armazenamento definitivo nem alimentam Pages diretamente. Mantenha backup autorizado separado, não publique dados brutos no repositório público.
 
 ## Estado e pendências
-- Rodada, confrontos e escalações hardcoded; próximos jogos exigem feed de calendário/escalações autorizado e configuração de temporada.
+- Motor de calendário e seleção implementado. Próximas rodadas exigem dados autorizados; sem eles, apenas o snapshot inicial está disponível.
 - Histórico 1–36: 10.695 registros, 721 IDs, 865 zeros com scout vazio (participação desconhecida), cobertura de 36 rodadas não certifica completude. Mercado 37: 783 atletas; 625 IDs comuns. Auditoria local das regras de vínculo: 189/220 identificados, 137/154 válidos com >=5 registros.
 - Backtest descritivo por ID usa apenas rodadas anteriores; a avaliação anterior por nome não valida os novos vínculos. Recalibrar com holdout temporal e minutos/titularidade.
 - Histórico genérico por categoria; não há duelos individuais observados, xG/xA ou posições táticas históricas.
 - Não há banco SQLite integrado à aplicação publicada; IndexedDB é o banco operacional local.
-- V0.9.0c: homologação Chromium e publicação aprovadas no run 46099030947. V0.9.0d: novos testes de sincronização e backup ainda precisam ser aprovados no CI. Falta fonte real autorizada, armazenamento permanente externo, persistência após reinício completo do navegador e rodada dinâmica. Fotos, escudos, reservas, risco, valorização e integração de fontes complementares estão pendentes.
+- V0.9.0c: homologação Chromium e publicação aprovadas no run 46099030947. V0.9.0d: homologação e publicação aprovadas no run 46099316664. V0.9.0e: smoke tests aprovados com transição entre temporadas; homologação Chromium de novos cenários pendente. Falta fonte real autorizada, armazenamento permanente externo, persistência após reinício completo do navegador e calendário oficial automatizado. Fotos, escudos, reservas, risco, valorização e integração de fontes complementares estão pendentes.
