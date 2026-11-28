@@ -53,20 +53,14 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_collectors.py' -v 2>&1 | tee qa-results/quality-collectors.log
       - name: Instalar Playwright
         run: |
-          npm install --no-save --no-package-lock playwright@1.56.1
+          npm install --package-lock-only --ignore-scripts --no-audit
+          npm audit --audit-level=high --json > qa-results/quality-npm-audit.json
+          npm ci --ignore-scripts --no-audit
           npx playwright install --with-deps chromium
       - name: Homologar em navegador Chromium
         run: |
           set -o pipefail
           node tests/browser.cjs 2>&1 | tee qa-results/quality-browser.log
-      - name: Guardar relatório de qualidade
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: quality-report-${{ github.run_id }}-${{ github.run_attempt }}
-          path: qa-results/quality-*
-          if-no-files-found: warn
-          retention-days: 7
       - name: Guardar evidência de falha
         if: failure()
         uses: actions/upload-artifact@v4
@@ -89,6 +83,16 @@ jobs:
           cp -r assets _site/assets
           test -f _site/assets/js/bootstrap.js
           test -f _site/assets/css/design-system.css
+      - name: Verificar pacote de release
+        run: node tests/release.cjs
+      - name: Guardar relatório de qualidade
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quality-report-${{ github.run_id }}-${{ github.run_attempt }}
+          path: qa-results/quality-*
+          if-no-files-found: warn
+          retention-days: 7
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Definir nome exclusivo do artefato

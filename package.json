@@ -1,0 +1,13 @@
+{
+  "name": "cartola-analytics-qa",
+  "version": "0.9.5",
+  "private": true,
+  "description": "Test tooling only; not shipped to Pages",
+  "devDependencies": {
+    "playwright": "1.56.1"
+  },
+  "scripts": {
+    "test": "node tests/smoke.cjs && node tests/engines.cjs",
+    "browser": "node tests/browser.cjs"
+  }
+}

@@ -1,0 +1,17 @@
+# Operação e rollback
+## Uso seguro
+1. Abra https://oscodebr.github.io/cartola-analytics/; confira versão, temporada e rodada.
+2. Importe apenas JSON autorizado, em Central de Dados/Calendário. Confira integridade, cobertura e compatibilidade do mercado. Sem dados não há recomendação válida.
+3. Exporte o backup verificado JSON antes de importar novas bases. Guarde fora do navegador em local autorizado. Não envie dados brutos ao repositório público.
+4. Para fontes autorizadas, configure HTTPS/CORS sem credenciais; confira a integridade e os alertas. Fonte incompleta ou rodada incompatível cancela o lote configurado. Em outra aba, recarregue antes de gravar.
+5. Para falha de integridade, desative sincronização, recupere conjunto anterior ou importe backup verificado. A recuperação substitui o conjunto e desativa feeds. Limpeza só com backup exportado ou se aceitar perda dos dados.
+## Rollback de código
+Baseline V0.9.5f.4: 2bfe90b92acf3fb4be12bf22a69c64a2bb5aad09; [run aprovado](https://github.com/OSCodeBR/cartola-analytics/actions/runs/46110012474).
+- Identifique o commit problemático e preserve o backup local primeiro. Rollback de código não restaura dados nem arquivos exportados.
+- Em checkout atualizado de main, use git revert do commit específico ou sequência de commits (do mais novo para o mais antigo); revise diff e testes, crie PR ou push conforme regras do repositório. Nunca force-push ou reset destrutivo de main.
+- Aguarde a execução completa de static.yml e confirme build/deploy, artefato, versão visível, ausência de erros e funcionamento dos dados. Se houver incompatibilidade de esquema, não execute versões antigas sobre bases novas sem exportar e revisar compatibilidade.
+- RC e baseline V0.9.5f.4 usam o mesmo esquema de envelopes/IndexedDB; versões anteriores à V0.9.5f.3 não oferecem as mesmas proteções e não são rollback recomendado.
+## Teste local
+Node 22, Python 3 e Chromium do Playwright. npm install --package-lock-only --ignore-scripts --no-audit; npm audit --audit-level=high; npm ci --ignore-scripts --no-audit; npx playwright install chromium. npm test; python3 -m unittest discover -s tests -p 'test_collectors.py' -v; npm run browser. Simule pacote com mkdir -p _site; cp index.html _site/; cp -r assets _site/; node tests/release.cjs. Execute em checkout limpo. Nenhum teste exige API Cartola.
+## Limites
+Não há backend permanente, automação real autorizada ou validação prospectiva. O hash não autentica a origem. Backups integrados não incluem configuração de feeds. Não publique dados brutos nem habilite CARTOLA_DATA_AUTHORIZED sem autorização expressa.

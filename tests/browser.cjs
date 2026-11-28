@@ -53,6 +53,9 @@ async function main(){
   console.log('PASS: acessibilidade direcionada, 24 pares de cores, rótulos e link de salto por teclado');
   await textHas(page,'cacheSummary','Armazenamento local disponível');
   await textHas(page,'feedState','Nenhuma fonte autorizada configurada');
+  const injection=await page.evaluate(()=>{const original=M;const fake=structuredClone(M);const payload='<img src=x onerror="window.__cartolaInjection=1">';fake[0].x[0]=payload;try{M=fake;renderMatches();const node=document.querySelector('#grid .player');node.click();return {literal:node.textContent.includes(payload),profile:document.querySelector('#grid .detail').textContent.includes(payload),images:document.querySelectorAll('#grid img').length,executed:!!window.__cartolaInjection}}finally{M=original;renderMatches()}});
+  assert.deepEqual(injection,{literal:true,profile:true,images:0,executed:false});
+  console.log('PASS: texto externo exibido literalmente nos campinhos e perfil, sem injeção HTML');
   assert.equal(await page.locator('#portalRound').textContent(),'37');
   assert.equal(await page.locator('#portalSeason').textContent(),'2026');
   assert.equal(await page.locator('#portalExpected').textContent(),'—');
@@ -345,7 +348,7 @@ async function main(){
   assert.equal(await page.evaluate(()=>H[0].pontos),fixture.history[0].pontos);
   // Modify a persisted envelope directly to simulate accidental corruption (not a permitted app write).
   await page.evaluate(async()=>{const db=await dbOpen();await new Promise((resolve,reject)=>{const tx=db.transaction('bases','readwrite'),store=tx.objectStore('bases'),r=store.get('historico');r.onsuccess=()=>{const corrupt=r.result;corrupt.data[0].pontos+=1;store.put(corrupt,'historico')};tx.oncomplete=resolve;tx.onerror=reject})});
-  await page.reload();await textHas(page,'integrityState','SHA-256 divergente');await textHas(page,'feedState','Nenhuma fonte autorizada configurada');
+  await page.reload();await textHas(page,'integrityState','SHA-256 divergente');await textHas(page,'feedState','Nenhuma fonte autorizada configurada');await textHas(page,'portalAlerts','Integridade local: recuperação necessária');
   assert.equal(await page.locator('#hist').textContent(),'0');
   const blocked=page.waitForEvent('dialog').then(async d=>{assert.match(d.message(),/integridade indisponível/);await d.accept()});await upload(page,'file',fixture.history);await blocked;
   const recover=page.waitForEvent('dialog').then(d=>d.accept());await upload(page,'backupFile',saved);await recover;await textHas(page,'backupStatus','Backup importado e verificado');
@@ -354,6 +357,7 @@ async function main(){
   assert.deepEqual(abortCheck,{rejected:true,same:true});
   const limitCheck=await page.evaluate(async()=>{try{await limitedFile({size:98*1024*1024,text:()=>{throw Error('must not read')}});return false}catch(e){return e.message.includes('limite')}});
   assert.ok(limitCheck);
+  await visualShot(page,'#dataCenter','visual-data-integrity.png');
   console.log('PASS: rollback de transação abortada, limite de arquivo e preservação de geração');
   console.log('PASS: SHA-256, exportação, rejeição de adulteração, recuperação e concorrência entre abas');
   console.log('PASS: IndexedDB após reload e nova aba; arquivo inválido preserva base');
