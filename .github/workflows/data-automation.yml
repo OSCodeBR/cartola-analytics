@@ -30,14 +30,14 @@ jobs:
       AWS_REGION: ${{ vars.CARTOLA_AWS_REGION }}
       AWS_EC2_METADATA_DISABLED: 'true'
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: '22'
       - name: Testar pipeline sem rede
         run: node tests/data-automation.cjs
       - name: Configurar identidade AWS temporária via OIDC
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6
         with:
           role-to-assume: ${{ vars.CARTOLA_AWS_ROLE_ARN }}
           aws-region: ${{ vars.CARTOLA_AWS_REGION }}

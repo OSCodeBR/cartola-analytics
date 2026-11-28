@@ -1,5 +1,6 @@
 # Changelog
-## V1.0.0 — 2026-11-28 (homologação pendente)
+## V1.0.0 — 2026-11-28 (homologada e publicada)
+[Run 46112315939](https://github.com/OSCodeBR/cartola-analytics/actions/runs/46112315939) aprovado. Manutenção de infraestrutura: ações Node.js 24 fixadas por SHA; regressão desta manutenção pendente. Sem alteração funcional ou incremento de versão.
 Lançamento técnico: diagnóstico de prontidão, versão consistente, guia de entrada em operação, compatibilidade de previsões e testes. Operação oficial 2027 pendente.
 ## V0.9.9 — Season Transition
 Transferência experimental por ID/nome/posição, ponderação, prévia de onze atletas. Homologação [46111984294](https://github.com/OSCodeBR/cartola-analytics/actions/runs/46111984294); primeira execução falhou por seleção de atleta de jogo inválido na fixture, corrigida.
