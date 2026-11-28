@@ -1,0 +1,31 @@
+name: Coletar histórico Cartola 2026
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 10 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: coleta-cartola-2026
+  cancel-in-progress: false
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validar sintaxe
+        run: python -m py_compile coletar.py
+      - name: Recuperar histórico
+        run: python coletar.py
+      - name: Guardar resultados e auditoria
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coleta-cartola-2026
+          path: coleta/
+          retention-days: 7
+          if-no-files-found: warn
