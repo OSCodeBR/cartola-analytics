@@ -34,6 +34,34 @@ async function main(){
   await page.goto(url);
   await textHas(page,'cacheSummary','Armazenamento local disponível');
   await textHas(page,'feedState','Nenhuma fonte autorizada configurada');
+  // Verify the two-tier anchor navigation and responsive layout without changing analytical state.
+  await page.setViewportSize({width:1440,height:900});
+  assert.equal(await page.locator('#primaryNav a').count(),6);
+  assert.equal(await page.locator('#primaryNav [aria-current=true]').textContent(),'Portal');
+  fs.mkdirSync('qa-results',{recursive:true});
+  await page.screenshot({path:'qa-results/visual-desktop.png'});
+  for(const [module,target] of [['games','matchCenter'],['athletes','athletes'],['team','smartTeam'],['lab','predictive'],['data','dataCenter']]){
+    await page.locator('#primaryNav a[data-module="'+module+'"]').click();
+    await page.waitForFunction(t=>location.hash==='#'+t,target);
+    assert.equal(await page.locator('#primaryNav [aria-current=true]').getAttribute('data-module'),module);
+    assert.ok(await page.locator('#secondaryNav a').count()>=2);
+  }
+  await page.locator('#secondaryNav a[href="#syncCenter"]').click();
+  await page.waitForFunction(()=>location.hash==='#syncCenter');
+  assert.equal(await page.locator('#syncCenter').evaluate(el=>el.open),true);
+  await page.locator('#syncCenter summary').click();
+  await page.locator('#primaryNav a[data-module="portal"]').click();
+  await page.waitForFunction(()=>location.hash==='#portal');
+  await page.setViewportSize({width:390,height:844});
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),'Sem rolagem horizontal global em 390px');
+  await page.screenshot({path:'qa-results/visual-mobile.png'});
+  await page.locator('#primaryNav a[data-module="games"]').click();
+  await page.waitForFunction(()=>location.hash==='#matchCenter');
+  assert.equal(await page.locator('#grid .pitch').count(),10);
+  assert.ok(await page.locator('#grid .pitch').first().evaluate(el=>el.getBoundingClientRect().width<=window.innerWidth),'Campinho responsivo');
+  await page.setViewportSize({width:1440,height:900});
+  await page.locator('#primaryNav a[data-module="portal"]').click();
+  console.log('PASS: navegação em dois níveis, seis módulos, sincronização acessível e viewport móvel');
   assert.equal(await page.locator('#grid .pitch').count(),10);
   assert.equal(await page.locator('#grid .player').count(),220);
   assert.equal(await page.locator('#teamGenerate').isDisabled(),true);
