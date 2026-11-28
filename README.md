@@ -1,4 +1,4 @@
-# Cartola Analytics V0.9.0b — auditoria e operação
+# Cartola Analytics V0.9.0c — homologação automatizada
 Laboratório independente de análise fantasy. Site: https://oscodebr.github.io/cartola-analytics/
 A interface é um snapshot da rodada 37 de 2026; não é um serviço de dados em tempo real.
 
@@ -9,8 +9,8 @@ A interface é um snapshot da rodada 37 de 2026; não é um serviço de dados em
 4. Para sincronização automática, configure URLs HTTPS de JSON de fonte autorizada, com CORS. Não inclua credenciais. O site consulta ao abrir ou ao clicar em sincronizar. Não há fonte pré-configurada.
 
 ## Publicação e testes
-GitHub Pages usa .github/workflows/static.yml. O deploy exige testes de regressão Node e compilação Python; publica apenas index.html.
-Teste local: node tests/smoke.cjs. Usa dados sintéticos, DOM simulado, sete formações, identificação, projeção, duplicidades, backtest, orçamento. Não substitui teste em navegador com IndexedDB real.
+GitHub Pages usa .github/workflows/static.yml. O deploy exige testes de regressão Node, compilação Python e homologação Playwright em Chromium; publica apenas index.html.
+Teste local: node tests/smoke.cjs. Usa dados sintéticos, DOM simulado, sete formações, identificação, projeção, duplicidades, backtest, orçamento. Complementado pelo teste de navegador: npm install --no-save --no-package-lock playwright@1.56.1; npx playwright install chromium; node tests/browser.cjs. Testa UI, IndexedDB após recarga e nova aba, importações inválidas, ranking, backtest, sete formações, orçamento e fontes simuladas com respostas HTTP 503, snapshot antigo e rodada divergente. A rede externa é interceptada; nenhuma API real é consultada. Em falha, o CI tenta guardar screenshot como artefato qa-browser-failure.
 Teste dos coletores: python -m py_compile coletar.py mercado.py (não acessa rede).
 
 ## Coleta e direitos de uso
@@ -23,4 +23,4 @@ Os workflows coletar.yml e mercado.yml agora exigem variável CARTOLA_DATA_AUTHO
 - Backtest descritivo por ID usa apenas rodadas anteriores; a avaliação anterior por nome não valida os novos vínculos. Recalibrar com holdout temporal e minutos/titularidade.
 - Histórico genérico por categoria; não há duelos individuais observados, xG/xA ou posições táticas históricas.
 - Não há banco SQLite integrado à aplicação publicada; IndexedDB é o banco operacional local.
-- Falta sincronização de fonte real, atualização de rodada e testes completos de navegador, IndexedDB, CORS e publicação. Fotos, escudos, reservas, risco, valorização e integração de fontes complementares estão pendentes.
+- Falta confirmar a execução do novo workflow, testar a fonte real autorizada, validar persistência após reinício completo do navegador e atualizar a rodada dinamicamente. Fotos, escudos, reservas, risco, valorização e integração de fontes complementares estão pendentes.
