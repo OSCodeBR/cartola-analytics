@@ -1,0 +1,23 @@
+name: Coletar mercado Cartola
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 10 * * *'
+permissions:
+  contents: read
+jobs:
+  mercado:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m py_compile mercado.py
+      - run: python mercado.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mercado-cartola
+          path: mercado/mercado.json
+          retention-days: 7
