@@ -37,7 +37,7 @@ async function main(){
   const missingAssets=[];page.on('response',r=>{if(r.url().startsWith(url+'assets/')&&r.status()!==200)missingAssets.push(r.url())});
   await page.goto(url);
   assert.deepEqual(missingAssets,[]);
-  assert.equal(await page.locator('script[src]').count(),19);
+  assert.equal(await page.locator('script[src]').count(),21);
   assert.equal(await page.locator('link[rel=stylesheet]').count(),3);
   assert.ok(await page.evaluate(()=>typeof optimize==='function'&&typeof simulateTeam==='function'&&typeof calibrateModels==='function'));
   console.log('PASS: arquitetura modular, carregamento dos ativos e APIs dos motores');
@@ -464,6 +464,15 @@ async function main(){
   await textHas(page,'roundTitle','Rodada 37');
   await upload(page,'file',learning);await textHas(page,'predictiveState','Alternativo aprovado');
   await textHas(page,'predictiveCoverage','verificação 264/264');
+  await page.locator('#statRun').click();
+  assert.equal(await page.locator('#statModelRows tr').count(),7);
+  assert.equal(await page.locator('#statFoldRows tr').count(),23);
+  assert.equal(await page.locator('#statExport').isDisabled(),false);
+  const stats=await page.evaluate(()=>({n:statisticalReport.evaluated,folds:statisticalReport.folds.length,ready:statisticalReport.policyReady,cutoff:statisticalReport.cutoff,hash:statisticalReport.historySha256,active:modelState.active}));
+  assert.equal(stats.n,23*44);assert.equal(stats.ready,17);assert.equal(stats.cutoff,37);assert.match(stats.hash,/^[a-f0-9]{64}$/);
+  const dlPromise=page.waitForEvent('download');await page.locator('#statExport').click();const dl=await dlPromise;const exported=JSON.parse(fs.readFileSync(await dl.path(),'utf8'));assert.equal(exported.protocol,'walk-forward-v1');assert.equal(exported.evaluated,stats.n);assert.equal(exported.historySha256,stats.hash);assert.equal(await page.evaluate(()=>modelState.active),stats.active);
+  await visualShot(page,'#statisticalCenter','visual-statistical-validation.png');
+  console.log('PASS: avaliação walk-forward, amostra comum, exportação agregada e modelo operacional preservado');
   assert.equal(await page.locator('#predictiveRows tr').count(),6);
   assert.equal(await page.locator('#modelLab .lab-model-row').count(),6);
   assert.equal(await page.locator('#modelLab .lab-model-row.active').count(),1);
@@ -477,7 +486,7 @@ async function main(){
   const check=await page.evaluate(()=>{const candidate=teamPool().find(p=>p.pos!=='TEC'),rows=byId.get(candidate.id),m=M.find(x=>x.a===candidate.club||x.b===candidate.club),mando=m.a===candidate.club?'casa':'fora',o=mando==='casa'?m.b:m.a;return {active:modelState.active,p:candidate.pe,base:pointsMean(rows),expected:operationalPrediction(rows,candidate.pos,o,mando)}});
   assert.notEqual(check.active,0);assert.notEqual(check.p,check.base);assert.equal(check.p,check.expected);
   await page.locator('#teamBudget').fill('150');await page.locator('#teamFormation').selectOption('4-3-3');await page.locator('#teamGenerate').click();await textHas(page,'teamResult','pontos estimados');assert.equal(await page.locator('#teamResult table tr').count(),13);
-  await page.locator('#roundSelect').selectOption('7');await textHas(page,'predictiveState','M01 Média histórica');
+  await page.locator('#roundSelect').selectOption('7');await textHas(page,'predictiveState','M01 Média histórica');assert.equal(await page.locator('#statExport').isDisabled(),true);await page.locator('#statRun').click();await textHas(page,'statReport','Amostra insuficiente');
   console.log('PASS: seis modelos, promoção temporal, integração do modelo ao Smart Team e fallback em rodada anterior');
   assert.deepEqual(errors,[]);
   console.log('PASS: limpeza persistente e ausência de erros JavaScript');

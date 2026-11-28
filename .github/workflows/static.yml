@@ -45,6 +45,8 @@ jobs:
           mkdir -p qa-results
           set -o pipefail
           node tests/engines.cjs | tee qa-results/quality-engines.log
+      - name: Testar validação estatística offline
+        run: node tests/statistical-validation.cjs
       - name: Testar Data Automation offline
         run: |
           set -o pipefail
