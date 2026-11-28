@@ -17,10 +17,11 @@ async function main(){
  function watch(p){p.on('pageerror',e=>errors.push(e.message))}
  watch(page);
  const origin='https://fixture.example.invalid';
- let mode='ok', marketCalls=0, historyCalls=0, fixture, calendarFixture=null;
+ let mode='ok', marketCalls=0, historyCalls=0, fixture, calendarFixture=null;const managedResponses=new Map();
  await context.route('**/*',async route=>{
   const u=route.request().url();
   if(u.startsWith(url))return route.continue();
+  if(managedResponses.has(u))return route.fulfill({body:managedResponses.get(u),contentType:'application/json',headers:{'Access-Control-Allow-Origin':'*'}});
   if(u===origin+'/calendario.json')return route.fulfill({json:calendarFixture,headers:{'Access-Control-Allow-Origin':'*'}});
   if(u===origin+'/historico.json'){historyCalls++;return route.fulfill({json:fixture.history,headers:{'Access-Control-Allow-Origin':'*'}})}
   if(u===origin+'/mercado.json'){marketCalls++;
@@ -36,7 +37,7 @@ async function main(){
   const missingAssets=[];page.on('response',r=>{if(r.url().startsWith(url+'assets/')&&r.status()!==200)missingAssets.push(r.url())});
   await page.goto(url);
   assert.deepEqual(missingAssets,[]);
-  assert.equal(await page.locator('script[src]').count(),18);
+  assert.equal(await page.locator('script[src]').count(),19);
   assert.equal(await page.locator('link[rel=stylesheet]').count(),3);
   assert.ok(await page.evaluate(()=>typeof optimize==='function'&&typeof simulateTeam==='function'&&typeof calibrateModels==='function'));
   console.log('PASS: arquitetura modular, carregamento dos ativos e APIs dos motores');
@@ -399,6 +400,19 @@ async function main(){
   await page.locator('#clearCache').click();await confirm;await textHas(page,'cacheSummary','Bases locais removidas');
   await page.reload();await textHas(page,'cacheSummary','Mercado: não carregado');assert.equal(await page.locator('#hist').textContent(),'0');
   assert.equal(await page.locator('#teamGenerate').isDisabled(),true);
+  // Managed immutable batch: one manifest, three verified files and replay rejection.
+  const crypto=require('node:crypto'),managedUrl=origin+'/managed/latest.json';
+  const batch={calendario:await page.evaluate(()=>structuredClone(defaultCalendar)),historico:fixture.history,mercado:fixture.market};
+  const m={format:'cartola-data-v1',version:'a'.repeat(32),publishedAt:'2026-11-28T12:00:00Z',temporada:2026,rodada:37,files:{}};
+  for(const k of ['calendario','historico','mercado']){const raw=JSON.stringify(batch[k]),path='releases/'+m.version+'/'+k+'.json';m.files[k]={path,bytes:Buffer.byteLength(raw),sha256:crypto.createHash('sha256').update(raw).digest('hex')};managedResponses.set(new URL(path,managedUrl).href,raw)}
+  managedResponses.set(managedUrl,JSON.stringify(m));
+  await page.getByText('Sincronização automática — fonte autorizada',{exact:true}).click();await page.locator('#feedManifest').fill(managedUrl);await page.locator('#feedSave').click();await textHas(page,'feedState','Lote gerenciado atualizado');await textHas(page,'managedStatus','aaaaaaaaaaaa');
+  const savedHash=await page.evaluate(()=>integrityMeta.historico.sha256);
+  const marketUrl=new URL(m.files.mercado.path,managedUrl).href;const good=managedResponses.get(marketUrl);managedResponses.set(marketUrl,good+' ');await page.locator('#feedRefresh').click();await textHas(page,'feedState','divergente no lote');assert.equal(await page.evaluate(()=>integrityMeta.historico.sha256),savedHash);managedResponses.set(marketUrl,good);
+  managedResponses.set(managedUrl,JSON.stringify({...m,version:'b'.repeat(32),publishedAt:'2026-11-27T12:00:00Z',files:Object.fromEntries(Object.entries(m.files).map(([k,v])=>[k,{...v,path:'releases/'+'b'.repeat(32)+'/'+k+'.json'}]))}));await page.locator('#feedRefresh').click();await textHas(page,'feedState','Manifesto anterior');managedResponses.set(managedUrl,JSON.stringify(m));
+  await page.reload();await textHas(page,'feedState','Lote gerenciado atualizado');await textHas(page,'managedStatus','aaaaaaaaaaaa');
+  const clearManaged=page.waitForEvent('dialog').then(d=>d.accept());await page.locator('#clearCache').click();await clearManaged;await textHas(page,'cacheSummary','Bases locais removidas');await textHas(page,'managedStatus','Nenhum lote gerenciado');
+  console.log('PASS: manifesto gerenciado, hashes de bytes, rejeição de replay, persistência e limpeza');
   // Round engine: synthetic calendar for two rounds in 2027 and same player IDs.
   const matches=await page.evaluate(()=>structuredClone(initialGames));
   const r7={temporada:2027,rodada:7,coletado_em:'2027-03-01T10:00:00Z',jogos:matches};
