@@ -1,13 +1,13 @@
 {
   "name": "cartola-analytics-qa",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "Test tooling only; not shipped to Pages",
   "devDependencies": {
     "playwright": "1.56.1"
   },
   "scripts": {
-    "test": "node tests/smoke.cjs && node tests/engines.cjs && node tests/data-automation.cjs && node tests/statistical-validation.cjs && node tests/probability-calibration.cjs && node tests/season-transition.cjs && node tests/operational-readiness.cjs && node tests/authorization-preflight.cjs",
+    "test": "node tests/smoke.cjs && node tests/engines.cjs && node tests/data-automation.cjs && node tests/statistical-validation.cjs && node tests/probability-calibration.cjs && node tests/season-transition.cjs && node tests/operational-readiness.cjs && node tests/authorization-preflight.cjs && node tests/source-discovery.cjs",
     "browser": "node tests/browser.cjs"
   }
 }

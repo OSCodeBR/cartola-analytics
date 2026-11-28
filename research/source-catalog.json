@@ -1,0 +1,196 @@
+{
+  "schema": "source-discovery-v1",
+  "checkedOn": "2026-11-28",
+  "providers": [
+    {
+      "id": "openfootball",
+      "status": "inspected-open-data",
+      "license": "CC0-1.0",
+      "rawDistribution": "license-declared-open",
+      "coverage": "fixture/results; no individual scouts",
+      "docs": [
+        "https://github.com/openfootball/football.json",
+        "https://github.com/openfootball/football.json/blob/master/LICENSE.md"
+      ],
+      "test": "actual file inspected; no claim of official validity"
+    },
+    {
+      "id": "strikerapi",
+      "status": "documented-not-tested",
+      "rawDistribution": "prohibited",
+      "coverage": "Brazil Serie A; documented player box scores, events and shot maps",
+      "freeCreditsMonthly": 500,
+      "gameCredits": 5,
+      "listCredits": 2,
+      "docs": [
+        "https://strikerapi.com/brazil-serie-a",
+        "https://strikerapi.com/docs/get-game",
+        "https://strikerapi.com/docs/list-games",
+        "https://strikerapi.com/docs/timing-and-rights"
+      ],
+      "test": "account/key and provider rights review required; no raw feed publication"
+    },
+    {
+      "id": "api-dados-futebol",
+      "status": "documented-not-tested",
+      "rawDistribution": "prohibited",
+      "coverage": "Brazil Serie A; individual match endpoint ULTRA; player history PRO",
+      "docs": [
+        "https://www.apidadosfutebol.com/precos",
+        "https://www.apidadosfutebol.com/docs/metricas",
+        "https://www.apidadosfutebol.com/termos"
+      ],
+      "test": "plan and account required; storage duration and downstream rights confirm"
+    },
+    {
+      "id": "football-data-org",
+      "status": "documented-not-tested",
+      "rawDistribution": "review-required",
+      "coverage": "Brazil Serie A free fixture/results",
+      "docs": [
+        "https://www.football-data.org/coverage",
+        "https://www.football-data.org/terms"
+      ],
+      "test": "account and terms review"
+    },
+    {
+      "id": "sofascore",
+      "status": "not-approved",
+      "rawDistribution": "not-approved",
+      "coverage": "rich stats but no authorized API established",
+      "docs": [
+        "https://www.sofascore.com/"
+      ],
+      "test": "no scraping without permission"
+    },
+    {
+      "id": "footstats",
+      "status": "contact-required",
+      "rawDistribution": "not-approved",
+      "coverage": "possible scout supplier; no verified open API",
+      "docs": [],
+      "test": "ask about licensing"
+    }
+  ],
+  "fields": [
+    {
+      "scout": "G",
+      "striker": "goals",
+      "dados": "goals",
+      "method": "candidate",
+      "note": "Eventos de gol; confirmar exclusão de gol contra."
+    },
+    {
+      "scout": "A",
+      "striker": "assists",
+      "dados": "assists",
+      "method": "proxy",
+      "note": "Critério de assistência pode divergir."
+    },
+    {
+      "scout": "DS",
+      "striker": null,
+      "dados": "tackles",
+      "method": "proxy",
+      "note": "Não usar tackles de equipe como desarmes individuais; definição Footstats distinta."
+    },
+    {
+      "scout": "FD",
+      "striker": "shots_on_target",
+      "dados": "shots_on_target",
+      "method": "derived",
+      "note": "Não igualar chutes no alvo a defesas; descontar gols e verificar classificação."
+    },
+    {
+      "scout": "FF",
+      "striker": null,
+      "dados": "shots_off_target",
+      "method": "proxy",
+      "note": "Verificar bloqueios e trave; não deduzir de total sem categorias exaustivas."
+    },
+    {
+      "scout": "FT",
+      "striker": null,
+      "dados": "shots_woodwork",
+      "method": "candidate",
+      "note": "Verificar classificação de finalização."
+    },
+    {
+      "scout": "FC",
+      "striker": "fouls_committed",
+      "dados": "fouls_committed",
+      "method": "candidate",
+      "note": "Verificar critério de falta."
+    },
+    {
+      "scout": "FS",
+      "striker": "fouls_suffered",
+      "dados": "fouls_suffered",
+      "method": "candidate",
+      "note": "Verificar critério de falta sofrida."
+    },
+    {
+      "scout": "CA",
+      "striker": "yellow_cards",
+      "dados": "yellow_cards",
+      "method": "candidate",
+      "note": "Confirmar tratamento do segundo amarelo."
+    },
+    {
+      "scout": "CV",
+      "striker": "red_cards",
+      "dados": "red_cards",
+      "method": "candidate",
+      "note": "Confirmar expulsão e segundo amarelo."
+    },
+    {
+      "scout": "DE",
+      "striker": "saves",
+      "dados": "saves",
+      "method": "candidate",
+      "note": "Definição e registros de pênaltis."
+    },
+    {
+      "scout": "SG",
+      "striker": null,
+      "dados": null,
+      "method": "derived",
+      "note": "Exige posição, participação, gols e regra fantasy."
+    },
+    {
+      "scout": "GS",
+      "striker": "goals_conceded",
+      "dados": "goals_conceded",
+      "method": "derived",
+      "note": "Confirmar posição, intervalo de participação e regra."
+    },
+    {
+      "scout": "DP",
+      "striker": null,
+      "dados": "penalties_saved",
+      "method": "candidate",
+      "note": "Evento individual; não inferir de saves."
+    },
+    {
+      "scout": "PP",
+      "striker": null,
+      "dados": "penalties_missed",
+      "method": "candidate",
+      "note": "Não inferir de ausência de gol."
+    },
+    {
+      "scout": "GC",
+      "striker": "own_goals",
+      "dados": null,
+      "method": "candidate",
+      "note": "Verificar evento de gol contra."
+    },
+    {
+      "scout": "I",
+      "striker": "offsides",
+      "dados": "offsides",
+      "method": "candidate",
+      "note": "Verificar definição."
+    }
+  ]
+}
