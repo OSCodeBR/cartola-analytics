@@ -1,8 +1,6 @@
 name: Coletar histórico Cartola 2026
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '15 10 * * *'
 permissions:
   contents: read
 concurrency:
@@ -11,7 +9,7 @@ concurrency:
 jobs:
   coletar:
     # Ative somente após autorização expressa do titular da fonte.
-    if: ${{ vars.CARTOLA_DATA_AUTHORIZED == 'true' }}
+    if: ${{ vars.CARTOLA_DATA_AUTHORIZED == 'true' && vars.CARTOLA_LEGACY_API_AUTHORIZED == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:

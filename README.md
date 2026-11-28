@@ -145,7 +145,7 @@ Teste dos coletores: python -m py_compile coletar.py mercado.py (não acessa red
 
 ## Coleta e direitos de uso
 Os termos oficiais do Cartola restringem acesso automatizado e extração/redistribuição: https://ajuda.globo/cartola/termos-e-politicas/faq/termo-de-uso.ghtml
-Os workflows coletar.yml e mercado.yml agora exigem variável CARTOLA_DATA_AUTHORIZED igual a true, somente após autorização expressa da fonte. Não habilite para contornar restrições. Resultados anteriores eram artefatos com retenção de sete dias; não são armazenamento definitivo nem alimentam Pages diretamente. Mantenha backup autorizado separado, não publique dados brutos no repositório público.
+Os workflows coletar.yml e mercado.yml são exclusivamente manuais e exigem CARTOLA_DATA_AUTHORIZED e CARTOLA_LEGACY_API_AUTHORIZED iguais a true, somente após autorização expressa específica da API direta. Não habilite para contornar restrições. Resultados anteriores eram artefatos com retenção de sete dias; não são armazenamento definitivo nem alimentam Pages diretamente. Mantenha backup autorizado separado, não publique dados brutos no repositório público.
 
 ## Estado e pendências
 - Motor de calendário e seleção implementado. Próximas rodadas exigem dados autorizados; sem eles, apenas o snapshot inicial está disponível.

@@ -1,14 +1,12 @@
 name: Coletar mercado Cartola
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '30 10 * * *'
 permissions:
   contents: read
 jobs:
   mercado:
     # Ative somente após autorização expressa do titular da fonte.
-    if: ${{ vars.CARTOLA_DATA_AUTHORIZED == 'true' }}
+    if: ${{ vars.CARTOLA_DATA_AUTHORIZED == 'true' && vars.CARTOLA_LEGACY_API_AUTHORIZED == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
