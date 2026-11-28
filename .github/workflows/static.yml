@@ -12,6 +12,7 @@ on:
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -22,11 +23,12 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Single deploy job since we're just deploying
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      artifact_name: ${{ steps.artifact.outputs.name }}
     # Playwright 1.56.1 supports Ubuntu 24.04; ubuntu-latest moved to 26.04.
     runs-on: ubuntu-24.04
     steps:
@@ -50,7 +52,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: qa-browser-failure
+          name: qa-browser-failure-${{ github.run_id }}-${{ github.run_attempt }}
           path: qa-results/
           if-no-files-found: ignore
           retention-days: 7
@@ -60,13 +62,58 @@ jobs:
           cp index.html _site/index.html
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      - name: Definir nome exclusivo do artefato
+        id: artifact
+        run: echo "name=github-pages-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: '_site'
-          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+          name: ${{ steps.artifact.outputs.name }}
+          retention-days: 7
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      actions: read
+      pages: write
+      id-token: write
+    steps:
+      - name: Confirmar disponibilidade do artefato
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_NAME: ${{ needs.build.outputs.artifact_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$ARTIFACT_NAME" ]]; then
+            echo '::error::Nome do artefato não recebido do job build.'
+            exit 1
+          fi
+          for attempt in $(seq 1 12); do
+            if payload=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" -f name="$ARTIFACT_NAME" -f per_page=100); then
+              count=$(jq --arg name "$ARTIFACT_NAME" '[.artifacts[] | select(.name == $name and .expired == false and .size_in_bytes > 0)] | length' <<< "$payload")
+              if [[ "$count" == 1 ]]; then
+                echo "Artefato confirmado: $ARTIFACT_NAME"
+                sleep 10
+                exit 0
+              fi
+              if (( count > 1 )); then
+                echo '::error::Mais de um artefato ativo com o mesmo nome.'
+                exit 1
+              fi
+            fi
+            echo "Artefato ainda indisponível (consulta $attempt/12)."
+            if (( attempt < 12 )); then sleep 5; fi
+          done
+          echo '::error::Artefato não confirmado pela API do GitHub; publicação interrompida.'
+          exit 1
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
         with:
-          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+          artifact_name: ${{ needs.build.outputs.artifact_name }}
