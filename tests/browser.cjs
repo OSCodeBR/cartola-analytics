@@ -59,6 +59,21 @@ async function main(){
   await page.locator('#mode').selectOption('calibrated');
   await textHas(page,'coverage','220/220');
   await page.locator('#grid .player').first().click();await textHas(page,'grid','ID');
+  await textHas(page,'tacticalCoverage','140/154');
+  await page.locator('#tacticalPosition').selectOption('ATA');await textHas(page,'tacticalCoverage','42/42');
+  assert.equal(await page.locator('#tacticalRows tr').count(),42);
+  await page.locator('#tacticalSort').selectOption('score');
+  const scores=await page.locator('#tacticalRows tr').evaluateAll(rows=>rows.map(r=>Number(r.cells[7].textContent.replace(',','.'))));
+  assert.ok(scores.every((v,i)=>i===0||scores[i-1]>=v),'Ranking tático ordenado');
+  await page.locator('#tacticalPosition').selectOption('GOL');await textHas(page,'tacticalCoverage','0/14');await textHas(page,'tacticalRows','Sem amostra suficiente');
+  await page.locator('#tacticalPosition').selectOption('all');
+  await page.locator('#grid .pitch').nth(3).locator('.player').nth(8).click();
+  const detail=page.locator('#grid .card').nth(3).locator('.detail');
+  assert.ok((await detail.textContent()).includes('Oportunidade tática'));
+  assert.ok((await detail.textContent()).includes('Scouts cedidos por categoria e mando'));
+  assert.ok((await detail.textContent()).includes('não há eventos de duelos individuais'));
+  assert.ok((await detail.textContent()).includes('Zeros com scouts vazios'));
+  console.log('PASS: inteligência tática, filtros, amostra mínima, ranking e painel de scouts');
   await page.locator('#rankbtn').click();assert.equal(await page.locator('#ranking tr').count(),155);
   await page.locator('#backtest').click();await textHas(page,'validation','220 previsões');
   for(const formation of ['4-3-3','3-4-3','3-5-2','4-4-2','4-5-1','5-3-2','5-4-1']){
