@@ -39,6 +39,20 @@ jobs:
         run: node tests/smoke.cjs
       - name: Validar sintaxe dos coletores
         run: python3 -m py_compile coletar.py mercado.py
+      - name: Instalar Playwright
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Homologar em navegador Chromium
+        run: node tests/browser.cjs
+      - name: Guardar evidência de falha
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-browser-failure
+          path: qa-results/
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Preparar apenas arquivos públicos do site
         run: |
           mkdir -p _site
