@@ -1,11 +1,11 @@
-# Cartola Analytics V0.9.0g — inteligência preditiva
+# Cartola Analytics V0.9.1 — estratégias de escalação
 Laboratório independente de análise fantasy. Site: https://oscodebr.github.io/cartola-analytics/
 A interface inicia com o snapshot da rodada 37 de 2026 e aceita calendários multitemporada autorizados. Não é um serviço de dados em tempo real sem fonte configurada.
 
 ## Uso
 1. Abra o site. Importe os arquivos JSON de calendário, histórico e mercado que você tem autorização para utilizar. As bases ficam no IndexedDB do navegador.
 2. Escolha o modo de pontuação, clique nos jogadores para ver comparações e use a auditoria de IDs para identificar pendências.
-3. No Smart Team Builder, informe orçamento, formação e disponibilidade. O otimizador maximiza a soma das previsões do modelo operacional (média histórica por padrão), com técnico estimado pela média oficial e capitão 1,5x. Não considera banco ou risco; ajustes dependem do modelo aprovado.
+3. No Smart Team Builder, informe orçamento, formação e disponibilidade. O otimizador maximiza o objetivo aditivo da estratégia selecionada, baseado nas previsões do modelo operacional (média histórica por padrão), com técnico estimado pela média oficial e capitão 1,5x. Inclui indicadores descritivos individuais de risco; não considera banco nem correlação entre jogadores.
 4. Para sincronização automática, configure URLs HTTPS de JSON de fonte autorizada, com CORS. Não inclua credenciais. O site consulta ao abrir, manualmente ou a cada 15 minutos enquanto visível (verificação a cada minuto e retorno à aba/conexão quando vencido o intervalo). Exibe último sucesso por fonte, falhas e alerta para mercado com mais de 24 horas. Guarda a versão anterior local de cada base em IndexedDB; recuperar desativa a sincronização. Não há fonte pré-configurada nem armazenamento permanente em servidor. Para uso permanente, mantenha backup externo autorizado.
 
 ## Contrato de dados e rodadas
@@ -32,6 +32,15 @@ A interface inicia com o snapshot da rodada 37 de 2026 e aceita calendários mul
 - Calibração executada automaticamente no navegador ao alterar a base ou a rodada. Modelo Ridge permanece ajustado ao conjunto de treino; não usa a verificação para reajustar parâmetros. A cada rodada, atributos são atualizados com o histórico anterior. O modo "Modelo selecionado por validação" usa a mesma regra do Smart Team. Técnicos continuam com média oficial do mercado como aproximação.
 - No início de uma nova temporada, sem as janelas completas, usa-se M01 com histórico da própria temporada. Transferência de modelo entre temporadas e validação prospectiva ainda pendentes.
 
+## Estratégias de escalação (V0.9.1)
+- Equilibrado (padrão): PE − 0,15 × desvio-padrão − 0,50 × frequência negativa.
+- Conservador: PE − 0,45 × desvio-padrão − 1,50 × frequência negativa.
+- Agressivo: PE + 0,50 × max(0, P80 histórico − média histórica).
+- Custo-benefício: PE − 0,15 ponto por cartoleta gasta. Não estima valorização.
+- Desvio-padrão populacional e P80 interpolado linearmente; frequência negativa em fração de 0 a 1. Somente registros anteriores da temporada, por ID. Técnico usa PE sem ajuste de risco por falta de histórico comparável. Multiplicador de capitão 1,5 incide na utilidade de pontuação/risco, não no custo.
+- Programação dinâmica preserva orçamento, quotas da formação, IDs únicos e um capitão não técnico. Objetivo estratégico é distinto da soma de PE exibida, que inclui o multiplicador do capitão. Comparação simultânea mostra PE, custo, saldo, dispersão individual média, frequência negativa individual média, potencial superior médio e trocas em relação ao equilibrado. Não confundir médias individuais com distribuição de pontos do time; não modela correlação nem participação confirmada. Pesos escolhidos heuristicamente e ainda não calibrados.
+- Testes sintéticos cobrem as 28 combinações de formação/estratégia e escolhas contrastantes, orçamento e separação PE/objetivo.
+
 ## Publicação e testes
 GitHub Pages usa .github/workflows/static.yml. O deploy exige testes de regressão Node, compilação Python e homologação Playwright em Chromium; publica apenas index.html.
 Teste local: node tests/smoke.cjs. Usa dados sintéticos, DOM simulado, sete formações, identificação, projeção, duplicidades, backtest, orçamento. Complementado pelo teste de navegador: npm install --no-save --no-package-lock playwright@1.56.1; npx playwright install chromium; node tests/browser.cjs. Testa UI, IndexedDB após recarga e nova aba, importações inválidas, ranking, backtest, sete formações, orçamento e fontes simuladas com respostas HTTP 503, snapshot antigo e rodada divergente. A rede externa é interceptada; nenhuma API real é consultada. Em falha, o CI tenta guardar screenshot como artefato qa-browser-failure.
@@ -47,4 +56,4 @@ Os workflows coletar.yml e mercado.yml agora exigem variável CARTOLA_DATA_AUTHO
 - Backtest descritivo por ID usa apenas rodadas anteriores; a avaliação anterior por nome não valida os novos vínculos. Recalibrar com holdout temporal e minutos/titularidade.
 - Histórico genérico por categoria; não há duelos individuais observados, xG/xA ou posições táticas históricas.
 - Não há banco SQLite integrado à aplicação publicada; IndexedDB é o banco operacional local.
-- V0.9.0c: homologação Chromium e publicação aprovadas no run 46099030947. V0.9.0d: homologação e publicação aprovadas no run 46099316664. V0.9.0e: homologação e publicação aprovadas no run 46099638001. V0.9.0f: homologação e publicação aprovadas no run 46100007068. V0.9.0g: regressão aprovada com dados sintéticos; nova homologação Chromium e avaliação com histórico real pendentes. Falta fonte real autorizada, armazenamento permanente externo, persistência após reinício completo do navegador e calendário oficial automatizado. Fotos, escudos, reservas, risco, valorização e integração de fontes complementares estão pendentes.
+- V0.9.0c: homologação Chromium e publicação aprovadas no run 46099030947. V0.9.0d: homologação e publicação aprovadas no run 46099316664. V0.9.0e: homologação e publicação aprovadas no run 46099638001. V0.9.0f: homologação e publicação aprovadas no run 46100007068. V0.9.0g: homologação e publicação aprovadas no run 46101370233 (artefato exclusivo por execução/tentativa). V0.9.1: regressão aprovada com dados sintéticos; nova homologação Chromium e avaliação com histórico real pendentes. Falta fonte real autorizada, armazenamento permanente externo, persistência após reinício completo do navegador e calendário oficial automatizado. Fotos, escudos, reservas, risco, valorização e integração de fontes complementares estão pendentes.
